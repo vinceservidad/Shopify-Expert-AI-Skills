@@ -81,7 +81,15 @@ def read_json(path: Path):
 
 def write_json(path: Path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    payload = json.dumps(value, indent=2, ensure_ascii=False) + "\n"
+    fd, tmp_name = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
+    tmp_path = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            handle.write(payload)
+        os.replace(tmp_path, path)
+    finally:
+        tmp_path.unlink(missing_ok=True)
 
 
 def utc():
@@ -499,8 +507,20 @@ def judge_one(packet, model, effort, timeout, attempt_number):
 def judge(blinded: Path, output: Path, model, effort="medium",
           workers=2, timeout=300, retries=1):
     provenance_path = output.with_name(output.stem + ".provenance.json")
-    if output.exists() or provenance_path.exists():
+    if output.exists():
         raise ValueError("Refusing to overwrite existing reviews or provenance")
+    if provenance_path.exists():
+        try:
+            existing_provenance = read_json(provenance_path)
+        except (OSError, ValueError):
+            existing_provenance = None
+        is_failed_run = (
+            isinstance(existing_provenance, dict)
+            and existing_provenance.get("kind") == "judge_provenance"
+            and any(p.get("status") == "failed" for p in existing_provenance.get("packets", []))
+        )
+        if not is_failed_run:
+            raise ValueError("Refusing to overwrite existing reviews or provenance")
     packets = read_json(blinded)
     if "packets" not in packets or not packets["packets"]:
         raise ValueError("Blinded file must contain non-empty packets")
