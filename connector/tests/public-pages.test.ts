@@ -68,7 +68,7 @@ test('product page brand, 4-item header, 3-tab hero setup, bottleneck table, 19-
 
   // Duplicate #how-it-works band removed; 3-tab hero workbench shows click paths above the fold
   assert.ok(!html.includes('id="how-it-works"'), 'duplicate #how-it-works section must be removed');
-  const heroInstallMatch = /<div class="workbench" id="install">[\s\S]*?<\/section>/.exec(html);
+  const heroInstallMatch = /<div class="workbench" id="install" data-tabs="setup">[\s\S]*?<\/section>/.exec(html);
   assert.ok(heroInstallMatch, 'hero workbench missing');
   const heroInstall = heroInstallMatch[0];
   assert.ok(heroInstall.includes('for="wb-claude">Claude</label>'));
@@ -84,7 +84,7 @@ test('product page brand, 4-item header, 3-tab hero setup, bottleneck table, 19-
   const setup = setupMatch[0];
   assert.ok(setup.includes('<h2 id="setup-heading">How to set up</h2>'));
   assert.equal((setup.match(/<ol class="quick-setup">[\s\S]*?<\/ol>/)?.[0].match(/<li>/g) ?? []).length, 3, 'landing quick setup should have 3 steps');
-  for (const step of ['Connect your AI', 'Try one product listing', 'Review before anything goes live']) {
+  for (const step of ['Connect your AI app', 'Try one product listing', 'Review before anything goes live']) {
     assert.ok(setup.includes(`<h3>${step}</h3>`), `Missing setup step: ${step}`);
   }
   assert.ok(!setup.includes('data-copy="https://mktskills.com/mcp/shopify-skills"'), '#setup must not duplicate the hero MCP URL copy button');
@@ -96,9 +96,12 @@ test('product page brand, 4-item header, 3-tab hero setup, bottleneck table, 19-
   assert.ok(html.includes('releases/download/v0.2.4/shopify-va-toolkit-skills-only.plugin'));
   assert.ok(!html.includes('v0.2.2'), 'landing must not link the old v0.2.2 release');
 
-  // Skills section defaults to Catalog (5 skills) with All available as a tab
-  assert.ok(html.includes('data-skill-cat="Catalog" aria-pressed="true"'));
-  assert.ok(html.includes('data-skill-cat="All" aria-pressed="false"'));
+  // Skills section opens on All (19 skills) with the category tabs still available
+  assert.ok(html.includes('data-skill-cat="All" aria-pressed="true"'));
+  assert.ok(html.includes('data-skill-cat="Catalog" aria-pressed="false"'));
+  assert.equal((html.match(/data-skill-cat="[^"]*" aria-pressed="true"/g) ?? []).length, 1, 'exactly one skill tab is selected');
+  assert.ok(html.includes('<span data-skill-status role="status">19 skills</span>'));
+  assert.ok(!html.includes('5 of 19'));
 
   // Sample outputs and 7-stage sequence sections
   assert.ok(html.includes('id="examples"'));
@@ -117,8 +120,17 @@ test('product page brand, 4-item header, 3-tab hero setup, bottleneck table, 19-
   assert.ok(html.includes('<th scope="col">Problem</th>'));
   assert.ok(html.includes('Fix first'));
   assert.ok(html.includes('Check next'));
-  assert.ok(html.includes('id="sidekick"'));
-  assert.ok(html.includes('Shopify Sidekick'));
+  // The store-job / plan-and-draft / make-the-change table was removed
+  assert.ok(!html.includes('id="sidekick"'));
+  assert.ok(!html.includes('What the skills do, and what happens in Shopify'));
+  assert.ok(!html.includes('compare-table'));
+  assert.ok(!html.includes('Make the approved change'));
+  assert.ok(html.includes('Someone with store permissions applies each approved change in Shopify Admin'), 'FAQ must keep the apply-in-Admin boundary');
+  // Common-problems copy buttons are quiet text buttons; the skill grid keeps its outlined ones
+  const bottlenecks = html.slice(html.indexOf('id="bottlenecks"'), html.indexOf('id="skills"'));
+  assert.equal((bottlenecks.match(/<button type="button" class="copy-btn copy-btn-text" data-copy=/g) ?? []).length, 10);
+  assert.ok(!bottlenecks.includes('copy-btn-line'));
+  assert.match(bottlenecks, /aria-label="Copy starter prompt: [^"]+"/);
   assert.ok(html.includes('Chargeback'));
   assert.ok(html.includes('BFCM'));
   assert.ok(html.includes('TikTok Shop'));
@@ -194,7 +206,7 @@ test('product page and help page emit full Open Graph, Twitter Card, and valid J
   assert.ok(ldMatch, 'JSON-LD script missing on product page');
   const parsed = JSON.parse(ldMatch[1]) as { '@graph': Array<Record<string, unknown>> };
   const types = parsed['@graph'].map(node => node['@type']);
-  assert.deepEqual(types, ['Organization', 'WebSite', 'SoftwareApplication', 'FAQPage']);
+  assert.deepEqual(types, ['Organization', 'WebPage', 'BreadcrumbList', 'SoftwareApplication', 'FAQPage']);
 
   const appNode = parsed['@graph'].find(node => node['@type'] === 'SoftwareApplication')!;
   assert.equal(appNode.license, 'https://opensource.org/licenses/MIT');
@@ -225,7 +237,7 @@ test('OG image and llms.txt discovery routes return valid payloads', () => {
   for (const path of ['/llms.txt', '/shopify-va/llms.txt']) {
     const llms = publicContent(path, candidateConfig);
     assert.ok(llms && typeof llms.body === 'string', path);
-    assert.equal(llms.contentType, 'text/markdown; charset=utf-8');
+    assert.equal(llms.contentType, 'text/plain; charset=utf-8');
     assert.ok(llms.body.includes('https://mktskills.com/mcp/shopify-skills'));
     assert.ok(llms.body.includes('merchant-center-next-pmax.md'));
     assert.ok(llms.body.includes('advantage-plus-capi.md'));
@@ -314,25 +326,61 @@ test('public pages exclude AI slop, mid-sentence bold, medical jargon, and stale
   }
 });
 
-test('public pages and styles enforce strict design guardrails (0 webfonts, 13/15/18px body scale, 0 pills/eyebrows/purple/beige)', () => {
+test('public pages and styles enforce strict design guardrails (self-hosted fonts only, 14/16/20px type scale, 0 pills/eyebrows/purple/beige)', () => {
   for (const html of [
     renderProductPage(candidateConfig),
     renderHelpPage(candidateConfig),
     renderPrivacyPage(candidateConfig),
   ]) {
     assert.doesNotMatch(html, /class="[^"]*\b(?:eyebrow|stage-badge|install-tag|term-dots|callout|install-card|job-card)\b/);
-    assert.doesNotMatch(html, /rel="preload"[^>]*as="font"/i);
+    for (const m of html.matchAll(/rel="preload"[^>]*as="font"[^>]*/gi)) assert.match(m[0], /href="\/shopify-va\/assets\/fonts\/[a-z0-9-]+\.woff2"/, 'fonts are preloaded from this origin only');
     assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com/i);
   }
-  assert.doesNotMatch(PUBLIC_STYLES, /@font-face/i);
+  for (const m of PUBLIC_STYLES.matchAll(/src:url\(([^)]+)\)/g)) assert.match(m[1], /^fonts\/[a-z0-9-]+\.woff2$/, 'every @font-face is served from this origin');
   assert.doesNotMatch(PUBLIC_STYLES, /transition\s*:\s*all\b/i);
   assert.doesNotMatch(PUBLIC_STYLES, /border-radius\s*:\s*999px/);
   assert.doesNotMatch(PUBLIC_STYLES, /#(?:f6f4ee|fffefb|e3dfd3|ebe8df|eeebe1|eeebe3|7e3bd0|c9a7ff)/i);
   for (const match of PUBLIC_STYLES.matchAll(/font-size\s*:\s*(\d+(?:\.\d+)?)px/g)) {
     const px = Number(match[1]);
-    assert.ok(px >= 13, `Found font-size < 13px: ${match[0]}`);
-    assert.ok([13, 15, 18].includes(px), `Body font-size must be strictly 13px, 15px, or 18px (got ${match[0]})`);
+    assert.ok(px >= 14, `Found font-size < 14px: ${match[0]}`);
+    assert.ok([14, 16, 20].includes(px), `Fixed font sizes must be 14px, 16px or 20px (got ${match[0]})`);
   }
+});
+
+test('readable type scale: 16px body, nothing under 14px, 16px form fields', () => {
+  const rule = (selector: string) => {
+    const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const m = PUBLIC_STYLES.match(new RegExp(`(?:^|\\n|\\})${escaped}\\{([^}]*)\\}`));
+    assert.ok(m, `missing rule ${selector}`);
+    return m[1];
+  };
+  const size = (selector: string) => Number(rule(selector).match(/font-size:(\d+(?:\.\d+)?)px/)?.[1]);
+  assert.match(PUBLIC_STYLES, /:root\{[^}]*font-size:16px/);
+  assert.ok(size('p,li,dd') >= 16, 'paragraphs, list items and definitions are at least 16px');
+  assert.ok(size('.bottleneck-table td') >= 16, 'table cells are at least 16px');
+  assert.ok(size('.skill-entry p') >= 16, 'skill summaries are at least 16px');
+  assert.ok(size('.skill-filter input') >= 16, 'search input is at least 16px so iOS Safari does not zoom');
+  assert.ok(size('.copy-btn') >= 16 && size('.seg-tab') >= 16 && size('.family-nav') >= 16, 'buttons, tabs and nav links are body size');
+  assert.equal(size('.hero-sub'), 20, 'lead text is 20px');
+  assert.ok(size('.seq-gates a') >= 14 && size('.site-footer') >= 14 && size('.cmd-code') >= 14, 'small and mono text is at least 14px');
+  // No narrower breakpoint may shrink the search field or body text.
+  assert.doesNotMatch(PUBLIC_STYLES, /\.skill-filter input\{[^}]*font-size:1[0-5]px/);
+  for (const m of PUBLIC_STYLES.matchAll(/font-size\s*:\s*(\d+(?:\.\d+)?)px/g)) assert.ok(Number(m[1]) >= 14, m[0]);
+  assert.doesNotMatch(PUBLIC_STYLES, /font-size\s*:\s*[\d.]+(?:rem|em|%)\s*[;}]/, 'no relative sizes that could dip under 14px');
+});
+
+test('design polish: flat buttons, ruled wells and paint-only transitions', () => {
+  assert.match(PUBLIC_STYLES, /--radius-btn:6px/);
+  assert.match(PUBLIC_STYLES, /\.copy-btn\{[^}]*background:var\(--accent\);color:var\(--on-accent\)/);
+  assert.match(PUBLIC_STYLES, /\.copy-btn-line\{border:1px solid var\(--line\);background:transparent;color:var\(--accent\)\}/);
+  assert.doesNotMatch(PUBLIC_STYLES, /--btn-shadow|--well|inset 0 2px/);
+  assert.doesNotMatch(PUBLIC_STYLES, /(?:h1|h2|\.hero-h1)[^{]*\{[^}]*gradient/);
+  for (const m of PUBLIC_STYLES.matchAll(/transition:([^;}]+)/g)) {
+    for (const part of m[1].split(/,(?![^(]*\))/)) {
+      assert.match(part.trim(), /^(?:none|color|background-color|border-color)\b/, `transition on non-paint property: ${part}`);
+    }
+  }
+  assert.match(PUBLIC_STYLES, /prefers-reduced-motion:reduce/);
 });
 
 test('public pages preserve strict CSP invariants while permitting non-executable JSON-LD', () => {
@@ -346,5 +394,49 @@ test('public pages preserve strict CSP invariants while permitting non-executabl
     assert.doesNotMatch(content.body, /\sstyle="/, `${path}: inline style attribute`);
     assert.doesNotMatch(content.body, /\son[a-z]+="/, `${path}: inline event handler`);
     assert.doesNotMatch(content.body, /<style\b/, `${path}: inline style element`);
+  }
+});
+
+test('example panel classes do not collide with the bullet lists inside them', () => {
+  const html = renderProductPage(candidateConfig);
+  // "New listing" uses the panel class ex-list; selecting it must reveal only its own panel, so no other
+  // element may carry that class (a shared class made every panel's bullet list show at once).
+  assert.equal((html.match(/class="[^"]*\bex-list\b[^"]*"/g) ?? []).length, 1);
+  assert.equal((html.match(/<ul class="ex-points">/g) ?? []).length, 3);
+});
+
+/* The owner's anti-AI copy check: the full buzzword list, stock phrases and essay connectors, chatbot openers,
+   "it's not X, it's Y", and colon reveals. Applied to the guide copy of every page and to the guide-written part
+   of the text routes (llms-full.txt is cut before the first skill, because the skill library's text is out of scope). */
+const COPY_CHECK_BANNED = [
+  /\bgame[\s-]?changer|\b(?:unlock|leverag|elevat|delv|robust|streamlin|supercharg|harness|transformative|crucial|seamless|empower)\w*/i,
+  /\b(?:it'?s important to note|worth noting|moreover|furthermore|simply|just|in conclusion|overall,)/i,
+  /\b(?:great question|certainly!|absolutely!|I hope this helps|what do you think\?)/i,
+  /\bit'?s not [^.]{1,60}, it'?s\b/i,
+];
+const COLON_REVEAL = /^[A-Z][\w'’&-]*(?: [\w'’&-]+){0,4}: [a-z]/;
+
+test('anti-AI copy check: no buzzwords, stock phrases, chatbot openers or colon reveals in the guide copy', () => {
+  assert.match('A game-changer that will streamline and harness it. Simply put, it is crucial.', COPY_CHECK_BANNED[0]);
+  assert.match('Moreover, just do it.', COPY_CHECK_BANNED[1]);
+  assert.match('The best part: it learns.', COLON_REVEAL, 'the colon-reveal pattern catches "Word word: clause"');
+  assert.doesNotMatch('Fix first: Product Listings.', COLON_REVEAL, 'a label followed by a name is not a reveal');
+  const pages = { '/shopify-va': renderProductPage(candidateConfig), '/shopify-va/setup': renderHelpPage(candidateConfig), '/shopify-va/privacy': renderPrivacyPage(candidateConfig) };
+  const full = publicContent('/shopify-va/llms-full.txt', candidateConfig)!.body as string;
+  const texts: Record<string, string> = {
+    ...Object.fromEntries(Object.entries(pages).map(([path, html]) => [path, stripToVisibleText(html)])),
+    '/shopify-va/llms.txt': renderLlmsTxt(candidateConfig),
+    '/shopify-va/llms-full.txt (guide part)': full.slice(0, full.indexOf('\n## Skill: ')),
+  };
+  for (const [path, text] of Object.entries(texts)) {
+    for (const pattern of COPY_CHECK_BANNED) assert.doesNotMatch(text, pattern, `${path}: ${pattern}`);
+  }
+  for (const [path, html] of Object.entries(pages)) {
+    const headings = [...html.matchAll(/<(h[1-3]|summary|dt)\b[^>]*>([\s\S]*?)<\/\1>/g)].map(m => stripToVisibleText(m[2]));
+    for (const heading of headings) assert.ok(!heading.includes(': '), `${path}: heading uses a colon: ${heading}`);
+    // A lead is the first paragraph under an h1 or h2 (hero subhead, section intros, page intros).
+    const leads = [...html.matchAll(/<\/h[12]>\s*<p\b[^>]*>([\s\S]*?)<\/p>/g)].map(m => stripToVisibleText(m[1]));
+    assert.ok(leads.length >= 1, `${path}: lead sentences found`);
+    for (const lead of leads) assert.doesNotMatch(lead, COLON_REVEAL, `${path}: colon reveal in lead: ${lead}`);
   }
 });
