@@ -43,7 +43,10 @@ PRIVATE_SUFFIXES = {".pem", ".key", ".p12", ".pfx"}
 ENV_TEMPLATES = {".env.example", ".env.sample", ".env.template"}
 
 
-class UniqueKeyLoader(yaml.SafeLoader):
+_YAML_BASE_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+
+
+class UniqueKeyLoader(_YAML_BASE_LOADER):
     """Reject duplicate/non-string mapping keys instead of silently overwriting."""
 
 
@@ -160,7 +163,7 @@ def validate_skill(skill_dir: Path) -> list[str]:
         errors.append(f"{label}: skill instructions are empty")
     linked_from_entry: set[Path] = set()
     for path in files:
-        if not path.is_file() or path.suffix.lower() != ".md" or excluded(path):
+        if not path.is_file() or path.suffix.lower() != ".md" or excluded(path.relative_to(skill_dir)):
             continue
         content = body if path == entry else read_text(path, errors)
         if content is None:
