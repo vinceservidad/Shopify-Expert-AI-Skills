@@ -27,13 +27,19 @@ export const THEME_SCRIPT = `(function () {
     var copyButtons = document.querySelectorAll('[data-copy]');
     Array.prototype.forEach.call(copyButtons, function (btn) {
       btn.hidden = false;
+      var copyTimer = 0;
+      var prevLabel = btn.textContent;
       btn.addEventListener('click', function () {
         var text = btn.getAttribute('data-copy') || '';
         if (!text) return;
         copyText(text).then(function () {
-          var prev = btn.textContent;
+          if (copyTimer) clearTimeout(copyTimer);
+          else prevLabel = btn.textContent;
           btn.textContent = 'Copied';
-          setTimeout(function () { btn.textContent = prev; }, 1500);
+          copyTimer = setTimeout(function () {
+            btn.textContent = prevLabel;
+            copyTimer = 0;
+          }, 1500);
         }).catch(function () {});
       });
     });

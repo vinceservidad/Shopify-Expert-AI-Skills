@@ -16,13 +16,17 @@ export function createApp(options: AuthOptions & PublicPageConfig & { skillsRoot
   const base = new URL(options.publicUrl), host = base.hostname;
   // The SDK factory parses JSON immediately. Compose its guards explicitly so signed webhooks retain raw bytes.
   const app = express();
-  app.use(hostHeaderValidation([host]), originValidation([host]));
+  const validateOrigin = originValidation([host]);
+  app.use(hostHeaderValidation([host]), (request, response, next) => {
+    if (request.path === '/mcp/shopify-skills') { next(); return; }
+    validateOrigin(request, response, next);
+  });
   app.disable('x-powered-by');
   app.use((request, response, next) => {
     response.set(SECURITY_HEADERS);
     if (request.get('host') !== base.host) { response.status(403).json({ error: 'host_not_allowed' }); return; }
     const origin = request.get('origin');
-    if (origin && origin !== new URL(options.publicUrl).origin) { response.status(403).json({ error: 'origin_not_allowed' }); return; }
+    if (request.path !== '/mcp/shopify-skills' && origin && origin !== base.origin) { response.status(403).json({ error: 'origin_not_allowed' }); return; }
     next();
   });
   const auth = new ShopifyOAuth({ ...options, renderAppHome: options.renderAppHome ?? renderAppHome });

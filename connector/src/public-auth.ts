@@ -114,7 +114,10 @@ export class PublicShopifyAuth {
       try { installation = await this.offline(shop, authorization.generation, authorization.sessionToken); }
       catch (error) {
         if (this.options.store.get<Pairing>(key)?.processing === claim && this.lifecycle(shop).generation === authorization.generation) {
-          this.options.store.put(key, { ...pair, shop }, Math.max(0, (pair.expiresAt - Date.now()) / 1000), shop);
+          const remaining = Math.max(0, (pair.expiresAt - Date.now()) / 1000);
+          this.options.store.put(key, pair, remaining);
+          this.options.store.put(`pending:${pair.pendingId}`, pending, remaining);
+          this.options.store.put(`pairing-request:${pair.pendingId}`, { pairingKey: key }, remaining);
           // App Bridge replays this exact request once with a fresh ID token. Keep its still-valid owner review.
           if (error instanceof PublicAuthError && error.code === 'invalid_session' && review.expiresAt > Date.now()) {
             this.options.store.put(`pairing-review:${hash(parsed.data.review_token)}`, review, (review.expiresAt - Date.now()) / 1000, shop);
@@ -244,8 +247,16 @@ export class PublicShopifyAuth {
 
   private grants(shop: string) { return this.options.store.listByShop<PublicGrant>(shop, 'grant:').filter(({ value }) => typeof value.installationId === 'string'); }
   private removeGrant(shop: string, grantId: string): void {
-    for (const { key, value } of this.options.store.listByShop<{ grantId?: string }>(shop, '')) if (value.grantId === grantId) this.options.store.remove(key);
     this.options.store.remove(`grant:${grantId}`);
+    for (const prefix of ['access:', 'refresh:', 'code:']) {
+      try {
+        for (const { key, value } of this.options.store.listByShop<{ grantId?: string }>(shop, prefix)) {
+          if (value.grantId === grantId) this.options.store.remove(key);
+        }
+      } catch {
+        // Grant is already removed; best-effort credential cleanup must not fail disconnect.
+      }
+    }
   }
   private findPair(id: string): Pairing | undefined {
     const link = this.options.store.get<{ pairingKey: string }>(`pairing-request:${id}`);
@@ -293,10 +304,13 @@ export class PublicShopifyAuth {
     }
   }
   private async offline(shop: string, generation: string, sessionToken?: string): Promise<Installation | undefined> {
-    let flight = this.offlineFlights.get(shop);
+    const flightKey = `${shop}:${generation}:${sessionToken ? 'owner' : 'read'}`;
+    let flight = this.offlineFlights.get(flightKey);
     if (!flight) {
-      flight = this.obtainOffline(shop, generation, sessionToken).finally(() => this.offlineFlights.delete(shop));
-      this.offlineFlights.set(shop, flight);
+      flight = this.obtainOffline(shop, generation, sessionToken).finally(() => {
+        if (this.offlineFlights.get(flightKey) === flight) this.offlineFlights.delete(flightKey);
+      });
+      this.offlineFlights.set(flightKey, flight);
     }
     const installation = await flight;
     if (!installation || !sessionToken) return installation;

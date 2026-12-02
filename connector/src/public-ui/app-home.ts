@@ -243,9 +243,15 @@ export const APP_HOME_SCRIPT = String.raw`(() => {
           if (isOwner) {
             const button = add(card, 's-button', 'Disconnect');
             let confirmed = false;
+            let warning;
             button.addEventListener('click', async () => {
               if (generation !== connectionsGeneration || session !== sessionGeneration) return;
-              if (!confirmed) { confirmed = true; button.textContent = 'Confirm disconnect'; add(card, 'p', 'This stops future access for this connection. Its existing AI conversations remain.'); return; }
+              if (!confirmed) {
+                confirmed = true;
+                button.textContent = 'Confirm disconnect';
+                if (!warning) warning = add(card, 'p', 'This stops future access for this connection. Its existing AI conversations remain.');
+                return;
+              }
               disabled(button, true); status('connections-status', 'Disconnecting the selected client…');
               try {
                 await api('/app/disconnect', {connection_id: connection.id});
@@ -277,6 +283,7 @@ export const APP_HOME_SCRIPT = String.raw`(() => {
       element('owner-guidance').textContent = isOwner ? 'Review the connection request from ChatGPT or Claude before approving read access to this store.' : 'You can view permitted store evidence. Ask the store owner to review connection requests inside this app.';
       disabled(element('inspect-pairing'), !isOwner);
       await showOptionalScopes();
+      if (generation !== sessionGeneration) return;
       await loadConnections();
     } catch (error) { if (generation === sessionGeneration) status('session-status', errorText(error), true); }
     finally { if (generation === sessionGeneration) disabled(element('retry-session'), false); }
@@ -284,26 +291,32 @@ export const APP_HOME_SCRIPT = String.raw`(() => {
   const OPTIONAL_SCOPES = ['read_reports', 'read_discounts', 'read_themes', 'read_customers'];
   const scopesApi = () => (window.shopify && window.shopify.scopes && typeof window.shopify.scopes.query === 'function') ? window.shopify.scopes : undefined;
   async function showOptionalScopes() {
+    const session = sessionGeneration;
     const api_ = scopesApi(), button = element('request-optional-scopes');
     if (!api_) { status('optional-scopes-status', 'This Shopify admin cannot show permission requests here. Update the app from the Shopify admin and try again.', true); disabled(button, true); return; }
     try {
       const current = await api_.query();
+      if (session !== sessionGeneration) return;
       const granted = Array.isArray(current && current.granted) ? current.granted : [];
       const missing = OPTIONAL_SCOPES.filter(scope => !granted.includes(scope));
       status('optional-scopes-status', missing.length ? 'Not granted yet: ' + missing.join(', ') + '.' : 'All extra read permissions are granted.');
       disabled(button, !isOwner || !missing.length);
-    } catch { status('optional-scopes-status', 'Permission status could not be checked. Try again later.', true); disabled(button, true); }
+    } catch {
+      if (session === sessionGeneration) { status('optional-scopes-status', 'Permission status could not be checked. Try again later.', true); disabled(button, true); }
+    }
   }
   element('request-optional-scopes').addEventListener('click', async () => {
+    const session = sessionGeneration;
     const api_ = scopesApi(), button = element('request-optional-scopes');
     if (!api_ || !isOwner) return;
     disabled(button, true); status('optional-scopes-status', 'Waiting for the store owner to answer the Shopify permission request…');
     try {
       const response = await api_.request(OPTIONAL_SCOPES);
+      if (session !== sessionGeneration) return;
       const declined = response && response.detail && Array.isArray(response.detail.declined) ? response.detail.declined : [];
       status('optional-scopes-status', declined.length ? 'Not granted: ' + declined.join(', ') + '. Tools that need them stay unavailable.' : 'Granted. Connected AI apps can use the new reads after their access next refreshes, within about an hour.');
-    } catch { status('optional-scopes-status', 'The permission request did not complete. Nothing was changed.', true); }
-    await showOptionalScopes();
+    } catch { if (session === sessionGeneration) status('optional-scopes-status', 'The permission request did not complete. Nothing was changed.', true); }
+    if (session === sessionGeneration) await showOptionalScopes();
   });
   element('retry-session').addEventListener('click', loadSession);
   element('product-search').addEventListener('submit', event => {event.preventDefault(); read('products', {first: 20, query: element('product-query').value.trim()});});

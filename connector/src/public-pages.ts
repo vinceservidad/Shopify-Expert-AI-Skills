@@ -319,7 +319,14 @@ function mcpEndpoint(config: PublicPageConfig): string {
 }
 
 function openMcpEndpoint(config: PublicPageConfig): string {
-  if (config.openMcpUrl) return config.openMcpUrl;
+  if (config.openMcpUrl) {
+    try {
+      const url = new URL(config.openMcpUrl);
+      if (url.protocol === 'https:' && !url.username && !url.password && !url.port && !url.search && !url.hash && url.origin !== 'null') {
+        return `${url.origin}${url.pathname}`;
+      }
+    } catch { /* fall through */ }
+  }
   if (!config.publicUrl) return DEFAULT_OPEN_MCP_URL;
   try { return `${new URL(config.publicUrl).origin}/mcp/shopify-skills`; } catch { return DEFAULT_OPEN_MCP_URL; }
 }
@@ -328,7 +335,7 @@ function releaseLink(config: PublicPageConfig): string | undefined {
   if (!config.pluginDownloadUrl) return undefined;
   try {
     const url = new URL(config.pluginDownloadUrl);
-    return url.protocol === 'https:' && url.hostname === 'github.com' && !url.username && !url.password
+    return url.protocol === 'https:' && url.hostname === 'github.com' && !url.port && !url.username && !url.password
       && !url.search && !url.hash && /^\/vinceservidad\/Shopify-Expert-AI-Skills\/releases\/download\/[^/]+\/[^/]+\.plugin$/.test(url.pathname)
       ? url.href : undefined;
   } catch { return undefined; }

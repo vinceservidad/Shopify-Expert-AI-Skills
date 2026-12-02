@@ -1,7 +1,7 @@
 import { McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';
 import { listSkills, readSkill, type Skill } from './catalog.js';
-import { Connection, ConnectorError, Fetch, queryShopify } from './shopify.js';
+import { assertSafeOrderQuery, Connection, ConnectorError, Fetch, queryShopify } from './shopify.js';
 import type { ConnectionProvider } from './client-credentials.js';
 import { listWorkflows, prepareWorkflow, WORKFLOW_IDS } from './workflows.js';
 import { customerSummaryVariables, dailyCheckVariables, reportDescriptions, reportQuery, REPORT_IDS, REPORT_PERIODS, summarizeDailyCheck } from './reports.js';
@@ -115,7 +115,7 @@ export function createServer(options: Options): McpServer {
   server.registerTool('shopify_list_order_summaries', {
     description: 'Read a page of order totals and financial status; excludes customer identities, addresses and payment details. Shopify access/window restrictions apply.',
     inputSchema: z.object({ ...page, query: filter }), annotations,
-  }, args => read('orders', args));
+  }, args => safe(() => { assertSafeOrderQuery(args.query); return readEvidence('orders', args); }));
   server.registerTool('shopify_get_order_details', {
     description: 'Read financial/fulfillment status, cancellation state and one line-item page for an Order GID. Excludes customer identities, addresses, payment details and carrier tracking. Fulfilled does not prove delivered; ordinary Shopify order-access limits apply.',
     inputSchema: z.object({ id: gid('Order'), ...page }).strict(), annotations,

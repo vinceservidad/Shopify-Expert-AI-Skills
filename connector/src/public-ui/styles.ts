@@ -162,8 +162,6 @@ p{margin:0 0 14px;max-width:65ch}
 .compare-table td.cmp-job{font-weight:650;color:var(--ink);width:28%}
 .compare-table td.cmp-ours{color:var(--ink);width:38%}
 .compare-table td.cmp-other{color:var(--muted);width:34%}
-.compare-note{margin:18px auto 0;text-align:center}
-.compare-note strong{color:var(--ink)}
 
 /* Connected segmented tabs + search + hairline-ruled 19-playbook index (no boxed cards!) */
 .catalog-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;margin-bottom:28px}
@@ -229,9 +227,9 @@ p{margin:0 0 14px;max-width:65ch}
 .page-body section:last-child{border-bottom:0}
 .page-body .copy-btn{margin-bottom:16px}
 .command,.request{margin:12px 0 16px;padding:14px 16px;border-radius:6px;background:var(--mist);border:1px solid var(--border);color:var(--ink);font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
-.steps,.file-list,.retention-list,.plain-list{padding-left:20px;margin:12px 0 16px}
+.steps,.retention-list{padding-left:20px;margin:12px 0 16px}
 .steps>li{margin-block:10px}
-.file-list li,.retention-list li,.plain-list li{margin-block:8px}
+.retention-list li{margin-block:8px}
 dt{font-weight:650;font-size:15px;color:var(--ink);margin-top:18px}
 dd{margin:6px 0 0}
 

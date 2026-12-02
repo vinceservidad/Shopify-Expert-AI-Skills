@@ -13,12 +13,14 @@ export type PublicRouteResponse = {
   cacheControl?: string;
 };
 
+const STATIC_ASSET_CACHE = 'public, max-age=86400, stale-while-revalidate=604800';
+
 /** These public pages contain guides and release state, never merchant credentials or store results. */
 export function publicContent(path: string, config: PublicPageConfig): PublicRouteResponse | undefined {
-  if (['/assets/public.css', '/shopify-va/assets/public.css'].includes(path)) return { body: PUBLIC_STYLES, contentType: 'text/css; charset=utf-8' };
-  if (['/assets/theme.js', '/shopify-va/assets/theme.js'].includes(path)) return { body: THEME_SCRIPT, contentType: 'text/javascript; charset=utf-8' };
-  if (['/assets/hero.js', '/shopify-va/assets/hero.js'].includes(path)) return { body: HERO_SCRIPT, contentType: 'text/javascript; charset=utf-8' };
-  if (path === '/assets/app-home.js') return { body: APP_HOME_SCRIPT, contentType: 'text/javascript; charset=utf-8' };
+  if (['/assets/public.css', '/shopify-va/assets/public.css'].includes(path)) return { body: PUBLIC_STYLES, contentType: 'text/css; charset=utf-8', cacheControl: STATIC_ASSET_CACHE };
+  if (['/assets/theme.js', '/shopify-va/assets/theme.js'].includes(path)) return { body: THEME_SCRIPT, contentType: 'text/javascript; charset=utf-8', cacheControl: STATIC_ASSET_CACHE };
+  if (['/assets/hero.js', '/shopify-va/assets/hero.js'].includes(path)) return { body: HERO_SCRIPT, contentType: 'text/javascript; charset=utf-8', cacheControl: STATIC_ASSET_CACHE };
+  if (path === '/assets/app-home.js') return { body: APP_HOME_SCRIPT, contentType: 'text/javascript; charset=utf-8', cacheControl: STATIC_ASSET_CACHE };
   if (['/og-shopify-va.png', '/shopify-va/og-shopify-va.png'].includes(path)) {
     return { body: ogImageBytes(), contentType: 'image/png', cacheControl: 'public, max-age=86400' };
   }

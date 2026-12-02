@@ -146,11 +146,21 @@ export class ConnectorError extends Error {
   constructor(public code: string, message: string, public retryable = false) { super(message); }
 }
 
+const ORDER_PII_QUERY = /(?:^|[\s(+!-])(?:billing_|shipping_|customer_)?(?:email|phone|first_name|last_name|name|address|city|province|country|zip|postal_code|company)\s*:|(?:^|[\s(+!-])(?:customer_id|customer|ip_address|browser_ip|credit_card_last4)\s*:/i;
+
+/** Rejects order search operators that could act as a customer PII membership oracle. */
+export function assertSafeOrderQuery(query: unknown): void {
+  if (typeof query === 'string' && ORDER_PII_QUERY.test(query)) {
+    throw new ConnectorError('INVALID_INPUT', 'Order queries cannot filter by customer identity, contact, or address fields.');
+  }
+}
+
 export async function queryShopify(
   connection: Connection, operation: keyof typeof QUERIES,
   variables: Record<string, unknown> = {}, fetcher: Fetch = fetch, signal?: AbortSignal,
 ): Promise<Record<string, unknown>> {
   const shop = shopDomain.parse(connection.shop);
+  if (operation === 'orders') assertSafeOrderQuery(variables.query);
   const missing = OPERATION_SCOPE[operation].filter(scope => !connection.scopes.includes(scope));
   if (missing.length) {
     const optional = missing.every(scope => SHOPIFY_OPTIONAL_SCOPES.includes(scope));

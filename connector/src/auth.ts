@@ -73,8 +73,10 @@ export class ShopifyOAuth {
       const now = Date.now();
       for (const [key, value] of rates) if (value.until < now) rates.delete(key);
       const key = this.options.rateLimitKey?.(request) ?? request.ip ?? 'unknown';
-      const entry = rates.get(key) ?? { until: now + 60000, count: 0 };
-      if (rates.size >= 10000 || ++entry.count > 30) { failures(response, 'rate_limit_exceeded', 429); return; }
+      const existing = rates.get(key);
+      if (!existing && rates.size >= 10000) { failures(response, 'rate_limit_exceeded', 429); return; }
+      const entry = existing ?? { until: now + 60000, count: 0 };
+      if (++entry.count > 30) { failures(response, 'rate_limit_exceeded', 429); return; }
       rates.set(key, entry); next();
     };
     app.use(['/oauth', '/authorize', '/register', '/token', '/revoke', '/app/session', '/app/pairing', '/app/connections', '/app/disconnect'], limit);
@@ -147,13 +149,12 @@ export class ShopifyOAuth {
       const query = z.object({ state: z.string(), shop: shopDomain, code: z.string(), hmac: z.string(), timestamp: z.string() }).safeParse(request.query);
       if (!query.success) { failures(response, 'invalid_request'); return; }
       const q = query.data;
-      const pending = store.get<Pending>(`shopify-state:${q.state}`);
+      const pending = store.take<Pending>(`shopify-state:${q.state}`);
       if (!pending || pending.shop !== q.shop || !this.browserMatches(request, pending)) { failures(response, 'invalid_state'); return; }
       try {
         const signedQuery = new URLSearchParams(new URL(request.originalUrl, base).search);
         if (![...signedQuery.keys()].every(key => signedQuery.getAll(key).length === 1)
             || !await this.shopify.utils.validateHmac(signedQuery)) { failures(response, 'invalid_hmac'); return; }
-        store.remove(`shopify-state:${q.state}`);
         const grant = await this.exchangeShopify(q.shop, { code: q.code });
         const grantId = token();
         store.put(`grant:${grantId}`, { ...grant, authorizationExpiresAt: Date.now() + TTL * 1000 }, TTL, grant.shop);
@@ -203,6 +204,15 @@ export class ShopifyOAuth {
   private issue(record: { clientId: string; grantId: string; resource: string }) {
     const access = token(), refresh = token();
     const shop = this.options.store.get<{ shop: string }>(`grant:${record.grantId}`)?.shop;
+    if (shop) {
+      try {
+        for (const { key, value } of this.options.store.listByShop<Credential>(shop, 'access:')) {
+          if (value.grantId === record.grantId && value.clientId === record.clientId) this.options.store.remove(key);
+        }
+      } catch {
+        // Best-effort pruning; do not fail token issuance if another client hit the shop limit.
+      }
+    }
     this.options.store.put(`access:${hash(access)}`, { ...record, kind: 'access' } satisfies Credential, 3600, shop);
     this.options.store.put(`refresh:${hash(refresh)}`, { ...record, kind: 'refresh' } satisfies Credential, TTL, shop);
     return { access_token: access, refresh_token: refresh, token_type: 'Bearer', expires_in: 3600, scope: MCP_SCOPE };
