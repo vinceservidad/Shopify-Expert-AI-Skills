@@ -160,8 +160,16 @@ test('product page brand, 4-item header, 3-tab hero setup, bottleneck table, 19-
   assert.ok(html.includes('agy plugin install https://github.com/vinceservidad/Shopify-Expert-AI-Skills'));
   assert.ok(html.includes('codex plugin marketplace add vinceservidad/Shopify-Expert-AI-Skills --ref main'));
   assert.ok(html.includes('https://shopify-mcp.mktskills.com/mcp'));
-  assert.ok(html.includes('https://shopify.pxf.io/c/2227499/2974326/13624'));
-  assert.ok(html.includes('rel="sponsored noopener noreferrer"'));
+  // Every affiliate link uses the vanity URL with sponsored rel: setup intro, setup line, below the FAQ, footer.
+  const affiliateLinks = [...html.matchAll(/<a href="https:\/\/shopify\.pxf\.io\/[^"]*"[^>]*>/g)].map(m => m[0]);
+  assert.equal(affiliateLinks.length, 4);
+  for (const link of affiliateLinks) {
+    assert.equal(link, '<a href="https://shopify.pxf.io/vinceservidad" target="_blank" rel="sponsored noopener noreferrer">');
+  }
+  assert.ok(visible.includes('When you\'re ready for a store, start a free Shopify trial (affiliate link).'));
+  assert.ok(visible.includes('If you don\'t have a Shopify store yet, start a free Shopify trial (affiliate link).'));
+  const jsonLd = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)![1]!;
+  assert.doesNotMatch(jsonLd, /pxf\.io/);
   assert.ok(html.includes('waiting for Shopify App Store review'));
   assert.doesNotMatch(html, /https:\/\/apps\.shopify\.com\//);
 });

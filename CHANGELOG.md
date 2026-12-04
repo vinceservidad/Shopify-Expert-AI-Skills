@@ -4,6 +4,12 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Shopify VA guide: affiliate link (2026-12-04)
+
+- The "Start a free Shopify trial" affiliate link now uses `https://shopify.pxf.io/vinceservidad` instead of `https://shopify.pxf.io/c/2227499/2974326/13624`. Both resolve to the same partner ID, and the README uses the new URL too.
+- Two new placements on /shopify-va, each labelled "(affiliate link)": the setup intro ("When you're ready for a store, start a free Shopify trial") and a line under the FAQ ("If you don't have a Shopify store yet, start a free Shopify trial"). The FAQ line sits below the list, not inside an answer, so the FAQPage JSON-LD still matches the visible FAQ text exactly. No affiliate link goes into structured data, `llms.txt` or `llms-full.txt`.
+- One helper, `affiliateLink()`, renders all 5 affiliate anchors (setup intro, setup line, under the FAQ, setup page contact, footer) with `target="_blank" rel="sponsored noopener noreferrer"`. The footer disclosure is unchanged. The product page test checks for 4 links, all with the new URL and sponsored rel, and that the JSON-LD has no affiliate link.
+
 ### Shopify VA guide: anti-AI copy check v2 (2026-11-27)
 
 - Applies the owner's copy check v2 to /shopify-va, /shopify-va/setup, /shopify-va/privacy, the chrome and guide-written leads of every skill and reference page, the skills list, the meta, OG and JSON-LD text, `llms.txt` and the guide part of `llms-full.txt`. The skill library's own text, commands, exact names and the privacy page's legal wording are unchanged (the privacy page had nothing to fix). Facts, counts, layout, behaviour, the CSP and the h1 are unchanged.

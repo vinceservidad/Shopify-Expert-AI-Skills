@@ -30,7 +30,8 @@ const OG_IMAGE_URL = `${SITE_ORIGIN}/shopify-va/og-shopify-va.png`;
 const LOGO_URL = `${SITE_ORIGIN}/brand/mkt-skills-512.png`;
 const REPOSITORY = 'https://github.com/vinceservidad/Shopify-Expert-AI-Skills';
 const AUTHOR = 'https://www.vinceservidad.com/';
-const SHOPIFY_AFFILIATE = 'https://shopify.pxf.io/c/2227499/2974326/13624';
+const SHOPIFY_AFFILIATE = 'https://shopify.pxf.io/vinceservidad';
+const affiliateLink = (text: string) => `<a href="${SHOPIFY_AFFILIATE}" target="_blank" rel="sponsored noopener noreferrer">${text}</a>`;
 const DEFAULT_MCP_URL = 'https://shopify-mcp.mktskills.com/mcp';
 const DEFAULT_OPEN_MCP_URL = 'https://mktskills.com/mcp/shopify-skills';
 const CLI_ADD_CMD = 'npx skills add vinceservidad/Shopify-Expert-AI-Skills';
@@ -418,7 +419,7 @@ function layout(meta: LayoutMeta, content: string, config: PublicPageConfig): st
   const sourceLinks = meta.doc ? '' : `<a href="${REPOSITORY}">GitHub</a><a href="${REPOSITORY}/blob/main/LICENSE">MIT License</a>`;
   const heroScript = meta.hasHero ? `<script src="${pagePath(config, '/assets/hero.js')}" defer></script>` : '';
   const sequenceScript = meta.hasSequence ? `<script src="${pagePath(config, '/assets/sequence.js')}" defer></script>` : '';
-  return `<!doctype html><html lang="en" class="site"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>${escape(title)}</title><meta name="description" content="${escape(description)}"><meta name="author" content="Vince Servidad"><meta name="robots" content="index, follow, max-image-preview:large"><meta name="theme-color" content="#15191a"><meta name="color-scheme" content="dark"><link rel="canonical" href="${escape(canonical)}">${socialTags}<link rel="icon" href="${FAVICON_DATA_URI}" type="image/png" sizes="32x32">${ldTag}<script src="${pagePath(config, '/assets/theme.js')}" defer></script>${heroScript}${sequenceScript}${fontPreloads(config)}<link rel="stylesheet" href="${pagePath(config, '/assets/public.css')}"></head><body${meta.hasHero ? ' class="has-hero"' : ''}><a class="skip-link" href="#main">Skip to content</a><div class="top-bar"><header class="family-header shell"><a class="setup-brand" href="${FAMILY_HOME}">Marketing Skills</a><nav class="family-tabs" aria-label="Marketing Skills products"><a href="${FAMILY_HOME}">marketing/</a><a href="${pagePath(config)}" data-product="va" aria-current="page">shopify-va/</a></nav><nav class="family-nav" aria-label="Site"><a href="${pagePath(config, '#bottlenecks')}">Problems</a><a href="${pagePath(config, '#skills')}">Skills</a><a href="${pagePath(config, '/setup')}"${meta.currentNav === 'setup' ? ' aria-current="page"' : ''}>How to set up</a></nav></header></div><main id="main">${content}</main><div class="footer-band"><footer class="site-footer shell"><p>Independent open-source project by <a href="${AUTHOR}">Vince Servidad</a>. Not affiliated with Shopify. We may earn a commission if you sign up for Shopify through our links.</p><nav aria-label="Footer navigation"><a href="${FAMILY_HOME}">Marketing Skills</a><a href="${SHOPIFY_AFFILIATE}" target="_blank" rel="sponsored noopener noreferrer">Start a free Shopify trial</a><a href="${pagePath(config, '/setup')}">How to set up</a><a href="${pagePath(config, '/privacy')}">Privacy</a><a href="${pagePath(config, '/llms.txt')}">llms.txt</a>${sourceLinks}</nav></footer></div></body></html>`;
+  return `<!doctype html><html lang="en" class="site"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>${escape(title)}</title><meta name="description" content="${escape(description)}"><meta name="author" content="Vince Servidad"><meta name="robots" content="index, follow, max-image-preview:large"><meta name="theme-color" content="#15191a"><meta name="color-scheme" content="dark"><link rel="canonical" href="${escape(canonical)}">${socialTags}<link rel="icon" href="${FAVICON_DATA_URI}" type="image/png" sizes="32x32">${ldTag}<script src="${pagePath(config, '/assets/theme.js')}" defer></script>${heroScript}${sequenceScript}${fontPreloads(config)}<link rel="stylesheet" href="${pagePath(config, '/assets/public.css')}"></head><body${meta.hasHero ? ' class="has-hero"' : ''}><a class="skip-link" href="#main">Skip to content</a><div class="top-bar"><header class="family-header shell"><a class="setup-brand" href="${FAMILY_HOME}">Marketing Skills</a><nav class="family-tabs" aria-label="Marketing Skills products"><a href="${FAMILY_HOME}">marketing/</a><a href="${pagePath(config)}" data-product="va" aria-current="page">shopify-va/</a></nav><nav class="family-nav" aria-label="Site"><a href="${pagePath(config, '#bottlenecks')}">Problems</a><a href="${pagePath(config, '#skills')}">Skills</a><a href="${pagePath(config, '/setup')}"${meta.currentNav === 'setup' ? ' aria-current="page"' : ''}>How to set up</a></nav></header></div><main id="main">${content}</main><div class="footer-band"><footer class="site-footer shell"><p>Independent open-source project by <a href="${AUTHOR}">Vince Servidad</a>. Not affiliated with Shopify. We may earn a commission if you sign up for Shopify through our links.</p><nav aria-label="Footer navigation"><a href="${FAMILY_HOME}">Marketing Skills</a>${affiliateLink('Start a free Shopify trial')}<a href="${pagePath(config, '/setup')}">How to set up</a><a href="${pagePath(config, '/privacy')}">Privacy</a><a href="${pagePath(config, '/llms.txt')}">llms.txt</a>${sourceLinks}</nav></footer></div></body></html>`;
 }
 
 function heroWorkbench(openMcpUrl: string, guideUrl: string): string {
@@ -595,7 +596,7 @@ export function renderProductPage(config: PublicPageConfig = {}): string {
       <div class="shell">
         <div class="section-head">
           <h2 id="setup-heading">How to set up</h2>
-          <p>You can start without a Shopify account or store access.</p>
+          <p>You can start without a Shopify account or store access. When you're ready for a store, ${affiliateLink('start a free Shopify trial')} (affiliate link).</p>
         </div>
         <ol class="quick-setup">
           <li>
@@ -633,7 +634,7 @@ export function renderProductPage(config: PublicPageConfig = {}): string {
             <p class="setup-foot">${releaseNote}</p>
           </div>
         </details>
-        <p class="setup-foot">ZIP files, ChatGPT Projects, and troubleshooting are in <a href="${pagePath(config, '/setup')}">the setup guide</a> · <a href="${SHOPIFY_AFFILIATE}" target="_blank" rel="sponsored noopener noreferrer">Start a free Shopify trial</a> (affiliate link).</p>
+        <p class="setup-foot">ZIP files, ChatGPT Projects, and troubleshooting are in <a href="${pagePath(config, '/setup')}">the setup guide</a> · ${affiliateLink('Start a free Shopify trial')} (affiliate link).</p>
       </div>
     </section>
 
@@ -643,6 +644,7 @@ export function renderProductPage(config: PublicPageConfig = {}): string {
           <h2 id="faq-heading">FAQ</h2>
         </div>
         ${faqSection()}
+        <p class="setup-foot">If you don't have a Shopify store yet, ${affiliateLink('start a free Shopify trial')} (affiliate link).</p>
       </div>
     </section>`,
     config,
@@ -746,7 +748,7 @@ export function renderHelpPage(config: PublicPageConfig = {}): string {
       <section id="contact" class="related">
         <h2>Contact and support</h2>
         <p>Email <a href="mailto:${SUPPORT}">${SUPPORT}</a> for help, or open a <a href="${REPOSITORY}/issues">GitHub issue</a> for public questions. Don't post passwords, keys, or private store data in a public issue.</p>
-        <p><a href="${pagePath(config, '/privacy')}">Privacy notice</a> · <a href="${pagePath(config, '/llms.txt')}">llms.txt</a> · <a href="${SHOPIFY_AFFILIATE}" target="_blank" rel="sponsored noopener noreferrer">Start a free Shopify trial</a></p>
+        <p><a href="${pagePath(config, '/privacy')}">Privacy notice</a> · <a href="${pagePath(config, '/llms.txt')}">llms.txt</a> · ${affiliateLink('Start a free Shopify trial')}</p>
       </section>
     </div>`,
     config,
