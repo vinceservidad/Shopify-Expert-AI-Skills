@@ -62,13 +62,13 @@ test('the hero is a left-aligned split: copy, connector tabs and setup links lef
   const left = hero.slice(main, aside), right = hero.slice(aside);
   for (const part of ['class="hero-h1"', 'class="hero-sub"', 'class="workbench" id="install"', 'class="wb-note"', 'class="wb-links"']) assert.ok(left.includes(part), part);
   assert.ok(right.includes('id="examples"') && right.includes('data-tabs="examples"'), 'the example tabs moved into the hero');
-  for (const tab of ['Messy CSV', 'Chargeback', 'New listing']) assert.ok(right.includes(`>${tab}</label>`), tab);
+  for (const tab of ['Messy CSV', 'Chargeback', 'New listing']) assert.ok(right.includes(`<span data-tab>${tab}</span></label>`), tab);
   assert.equal((html.match(/id="examples"/g) ?? []).length, 1, 'the old examples section is gone');
   assert.ok(!html.includes('<section id="examples"'));
   const css = publicContent('/shopify-va/assets/public.css', config)!.body as string;
   assert.match(css, /\.hero-grid\{display:grid;grid-template-columns:minmax\(0,1fr\);[^}]*text-align:left\}/);
   assert.match(css, /@media\(min-width:1024px\)\{\s*\.hero-grid\{grid-template-columns:minmax\(0,7fr\) minmax\(0,5fr\);/);
   assert.match(css, /@media\(min-width:1024px\)\{[^@]*\.hero-h1\{font-size:clamp\(52px,4\.4vw,64px\)\}/);
-  assert.match(css, /\.hero-sub\{[^}]*max-width:56ch/);
+  assert.match(css, /\.hero-sub\{[^}]*max-width:var\(--measure\)/);
   assert.doesNotMatch(css, /\.hero-inner|\.hero-h1\{[^}]*text-align:center/);
 });

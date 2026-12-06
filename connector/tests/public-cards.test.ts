@@ -83,7 +83,7 @@ test('hover is a plain background or border change and only on interactive rows'
   }
   assert.match(rule('.seq-item.is-lit,.seq-item:target,.seq-item:hover'), /^background:var\(--surface\)$/);
   for (const selector of ['.app-cell:hover', '.wb-row:hover', '.cmd-row:hover', '.ex-col:hover', '.ex-points li:hover']) assert.ok(!css.includes(`${selector}{`), `${selector} is not interactive`);
-  assert.match(css, /a:focus-visible,button:focus-visible,input:focus-visible,label:focus-visible,summary:focus-visible,pre:focus-visible\{outline:2px solid var\(--accent\)/, 'focus rings stay visible');
+  assert.match(css, /a:focus-visible,button:focus-visible,input:focus-visible,label:focus-visible,summary:focus-visible,pre:focus-visible,\.table-wrap:focus-visible\{outline:2px solid var\(--accent\)/, 'focus rings stay visible');
 });
 
 test('no arrow glyphs added to link or button text (UI paths such as Settings → Connectors stay in sentences)', () => {

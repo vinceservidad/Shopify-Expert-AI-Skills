@@ -428,9 +428,9 @@ function heroWorkbench(openMcpUrl: string, guideUrl: string): string {
     <input class="wb-radio" type="radio" name="wb" id="wb-chatgpt">
     <input class="wb-radio" type="radio" name="wb" id="wb-cli">
     <div class="wb-tabs" data-tablist aria-label="Quick setup">
-      <label for="wb-claude">Claude</label>
-      <label for="wb-chatgpt">ChatGPT</label>
-      <label for="wb-cli">Coding agents</label>
+      <label for="wb-claude"><span data-tab>Claude</span></label>
+      <label for="wb-chatgpt"><span data-tab>ChatGPT</span></label>
+      <label for="wb-cli"><span data-tab>Coding agents</span></label>
     </div>
     <div class="wb-panels">
       <div class="wb-panel wb-claude" data-tabpanel>
@@ -456,7 +456,7 @@ function sampleOutputsSection(): string {
   const radios = SAMPLE_OUTPUTS.map(
     (item, index) => `<input class="ex-radio" type="radio" name="ex" id="${item.id}"${index === 0 ? ' checked' : ''}>`,
   ).join('');
-  const labels = SAMPLE_OUTPUTS.map(item => `<label for="${item.id}">${escape(item.tab)}</label>`).join('');
+  const labels = SAMPLE_OUTPUTS.map(item => `<label for="${item.id}"><span data-tab>${escape(item.tab)}</span></label>`).join('');
   const panels = SAMPLE_OUTPUTS.map(
     item => `<div class="ex-panel ${item.id}" data-tabpanel><p class="ex-label">What you paste <span>(${escape(item.skill)})</span></p><p class="ex-input">${escape(item.inputText)}</p><p class="ex-label">What your AI app returns</p><ul class="ex-points">${item.outputPoints.map(point => `<li>${escape(point)}</li>`).join('')}</ul></div>`,
   ).join('');
@@ -467,7 +467,7 @@ function sequenceSection(config: PublicPageConfig): string {
   const rows = SKILL_SEQUENCE.map(
     (row, index) => `<li class="seq-item" id="seq-${index + 1}"><span class="seq-num">${row.step}</span><span class="seq-stage">${escape(row.stage)}</span><span class="seq-skills">${skillNameLinks(row.skills, config)}</span><span class="seq-gate">${escape(row.gate)}</span></li>`,
   ).join('');
-  const gates = SKILL_SEQUENCE.map((row, index) => `<a href="#seq-${index + 1}" data-seq-label aria-label="Stage ${index + 1}: ${escape(row.stage)}">${row.step}</a>`).join('');
+  const gates = SKILL_SEQUENCE.map((row, index) => `<a href="#seq-${index + 1}" data-seq-label aria-label="Stage ${row.step}: ${escape(row.stage)}">${row.step}</a>`).join('');
   const strip = `<div class="seq-strip" data-seq-strip><canvas class="seq-canvas" data-seq-canvas aria-hidden="true"></canvas><nav class="seq-gates" aria-label="Jump to a stage">${gates}</nav></div>`;
   return `${strip}<ol class="sequence-list">${rows}</ol>`;
 }
@@ -486,7 +486,7 @@ const COPY_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"
 
 function bottleneckTable(config: PublicPageConfig): string {
   const rows = BOTTLENECKS.map(
-    row => `<tr><td class="bn-problem">${escape(row.problem)}<span class="bn-sub">Fix first: ${skillNameLinks(row.fixFirst, config)}. Check next: ${skillNameLinks(row.checkNext, config)}.</span></td><td class="bn-first">${skillNameLinks(row.fixFirst, config)}</td><td class="bn-next">${skillNameLinks(row.checkNext, config)}</td><td class="bn-action"><button type="button" class="copy-btn copy-btn-text" data-copy="${escape(row.prompt)}" aria-label="Copy starter prompt: ${escape(row.problem)}">${COPY_ICON}Copy prompt</button></td></tr>`,
+    row => `<tr><td class="bn-problem">${escape(row.problem)}<span class="bn-sub">Fix first: ${skillNameLinks(row.fixFirst, config)}. Check next: ${skillNameLinks(row.checkNext, config)}.</span></td><td class="bn-first">${skillNameLinks(row.fixFirst, config)}</td><td class="bn-next">${skillNameLinks(row.checkNext, config)}</td><td class="bn-action"><button type="button" class="copy-btn copy-btn-text" data-copy="${escape(row.prompt)}" aria-label="Copy prompt: ${escape(row.problem)}">${COPY_ICON}Copy prompt</button></td></tr>`,
   ).join('');
   return `<div class="table-wrap"><table class="bottleneck-table"><thead><tr><th scope="col">Problem</th><th scope="col">Fix first</th><th scope="col">Check next</th><th scope="col">Starter prompt</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
