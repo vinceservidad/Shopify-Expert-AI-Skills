@@ -10,7 +10,10 @@
      no reveal on scroll, no uppercase labels, no one-sided coloured borders, no shadows except the open drawer.
    - Motion: only the hero canvas and the sequence canvas animate, and each plays once then rests still (no loops).
      Interactive rows change background on hover.
-   - Type scale 14/16/20px and up, 16px form fields. The /app light theme (.app-home) keeps its own look. */
+   - Type scale 14/16/20px and up, 16px form fields. The /app light theme (.app-home) keeps its own look.
+   - One reading measure for running text, --measure:52ch (near 70 characters of IBM Plex Sans at any size). Links in
+     paragraphs, list items and definitions are underlined, not only coloured; navigation, crumbs, jump rows, link-row
+     lists, row titles and the "Source on GitHub" line stay plain. */
 export const PUBLIC_STYLES = `
 @font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
@@ -36,6 +39,7 @@ export const PUBLIC_STYLES = `
   --gap-major:128px;
   --gap-related:56px;
   --gap-end:96px;
+  --measure:52ch;
   --ease:cubic-bezier(.2,0,0,1);
   --dur:.15s;
   font-family:var(--sans);
@@ -50,7 +54,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{margin:0;padding:0;background:var(--ground);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:var(--accent);text-underline-offset:4px;text-decoration:none}
 a:hover{text-decoration:underline}
-a:focus-visible,button:focus-visible,input:focus-visible,label:focus-visible,summary:focus-visible,pre:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* Links in paragraphs, list items and definitions are underlined, not only coloured: next to body text the accent is
+   under the 3:1 that colour alone needs (WCAG 1.4.1). Navigation, crumbs, jump rows, link-row lists, row titles and the
+   "Source on GitHub" line (.doc-source) stay plain. */
+:is(p:not(.doc-source),dd,.md-body li,.steps li,.file-list li,.retention-list li,.plain-list li) a{text-decoration:underline;text-decoration-thickness:1px}
+:is(p:not(.doc-source),dd,.md-body li,.steps li,.file-list li,.retention-list li,.plain-list li) a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible,input:focus-visible,label:focus-visible,summary:focus-visible,pre:focus-visible,.table-wrap:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 code,pre{font-family:var(--mono)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
 code{overflow-wrap:anywhere;font-size:inherit}
@@ -81,19 +90,22 @@ body.has-hero .top-bar a:focus-visible,.site-footer a:focus-visible{outline-colo
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:56px;align-items:start;text-align:left}
 .hero-main,.hero-aside{min-width:0;background:var(--ground)}
 .hero-h1{text-wrap:balance;overflow-wrap:break-word;font-family:var(--display);font-size:clamp(36px,8vw,52px);line-height:1.04;font-weight:700;letter-spacing:-.03em;color:var(--ink);margin:0 0 20px}
-.hero-sub{font-size:20px;line-height:1.5;color:var(--ink);max-width:56ch;margin:0 0 32px}
+.hero-sub{font-size:20px;line-height:1.5;color:var(--ink);max-width:var(--measure);margin:0 0 32px}
 
 /* Connector tabs and the copyable link */
 .workbench{max-width:640px;text-align:left}
 .wb-radio{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0;pointer-events:none}
 .wb-tabs,.ex-tabs,.seg-tabs{display:inline-flex;max-width:100%;border:1px solid var(--line);border-radius:var(--radius-btn);overflow:hidden}
 .wb-tabs{margin:0 0 12px}
-.wb-tabs label,.ex-tabs label{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;font-size:16px;font-weight:600;color:var(--muted);cursor:pointer;user-select:none;transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease)}
+.wb-tabs label,.ex-tabs label{display:inline-flex;align-items:stretch;justify-content:center;min-height:44px;font-size:16px;font-weight:600;color:var(--muted);cursor:pointer;user-select:none;transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease)}
+/* The span fills its label, so its focus ring sits where the label's did; it takes role="tab" from the script
+   (a <label> may not carry that role). */
+.wb-tabs [data-tab],.ex-tabs [data-tab]{display:inline-flex;flex:1;align-items:center;justify-content:center;padding:8px 16px}
 .wb-tabs label+label,.ex-tabs label+label{border-left:1px solid var(--line)}
 .wb-tabs label:hover,.ex-tabs label:hover{color:var(--ink);background:var(--surface)}
 #wb-claude:checked ~ .wb-tabs label[for=wb-claude],#wb-chatgpt:checked ~ .wb-tabs label[for=wb-chatgpt],#wb-cli:checked ~ .wb-tabs label[for=wb-cli]{background:var(--accent);color:var(--on-accent)}
-.wb-tabs label:focus-visible,.ex-tabs label:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
-.wb-tabs label[aria-selected=true]:focus-visible,.ex-tabs label[aria-selected=true]:focus-visible{outline-color:var(--on-accent)}
+.wb-tabs [data-tab]:focus-visible,.ex-tabs [data-tab]:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
+.wb-tabs [aria-selected=true]:focus-visible,.ex-tabs [aria-selected=true]:focus-visible{outline-color:var(--on-accent)}
 #wb-claude:focus-visible ~ .wb-tabs label[for=wb-claude],#wb-chatgpt:focus-visible ~ .wb-tabs label[for=wb-chatgpt],#wb-cli:focus-visible ~ .wb-tabs label[for=wb-cli],#ex-csv:focus-visible ~ .ex-tabs-wrap label[for=ex-csv],#ex-cb:focus-visible ~ .ex-tabs-wrap label[for=ex-cb],#ex-list:focus-visible ~ .ex-tabs-wrap label[for=ex-list]{outline:2px solid var(--on-accent);outline-offset:-4px}
 .wb-panels,.ex-panels{display:grid}
 .wb-panel,.ex-panel{grid-area:1/1;visibility:hidden}
@@ -108,7 +120,7 @@ body.has-hero .top-bar a:focus-visible,.site-footer a:focus-visible{outline-colo
 .copy-btn-text{min-height:44px;text-align:inherit;padding:6px 0 6px 8px;border:0;border-radius:0;background:transparent;color:var(--accent);font-weight:600;text-decoration:none}
 .copy-btn-text:hover{background:transparent;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
 .copy-btn-text svg{width:14px;height:14px;margin-right:6px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.wb-note{font-size:14px;line-height:1.5;color:var(--muted);margin:10px 0 0;max-width:56ch}
+.wb-note{font-size:14px;line-height:1.5;color:var(--muted);margin:10px 0 0;max-width:var(--measure)}
 .wb-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:4px 24px;margin-top:4px;font-size:16px}
 .wb-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600}
 
@@ -133,13 +145,13 @@ body.has-hero .top-bar a:focus-visible,.site-footer a:focus-visible{outline-colo
 .band-related{padding:var(--gap-related) 0 var(--gap-related)}
 .band-last{padding-bottom:var(--gap-end)}
 .section-head{text-align:center;max-width:68ch;margin:0 auto 40px}
-.section-head p{margin:0 auto;max-width:40em;font-size:20px;line-height:1.5;color:var(--muted)}
+.section-head p{margin:0 auto;max-width:var(--measure);font-size:20px;line-height:1.5;color:var(--muted)}
 h1,h2,h3{color:var(--ink);margin-top:0;font-family:var(--display)}
 h1,h2{text-wrap:balance}
 h2{font-size:clamp(32px,3.6vw,44px);line-height:1.12;font-weight:650;letter-spacing:-.025em;margin:0 0 16px}
 h3{font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.01em;margin:0 0 6px}
 p,li,dd{font-size:16px;line-height:1.55;color:var(--ink)}
-p{margin:0 0 14px;max-width:65ch;text-wrap:pretty}
+p{margin:0 0 14px;max-width:var(--measure);text-wrap:pretty}
 .muted{font-size:14px;color:var(--muted)}
 
 /* What comes first: the canvas strip, then a ruled list of the seven stages (real sequence numbers 01-07) */
@@ -239,7 +251,7 @@ p{margin:0 0 14px;max-width:65ch;text-wrap:pretty}
 .setup-drawer[open] summary::after{content:'−'}
 .setup-drawer-body{padding:4px 0 24px}
 .setup-drawer .cmd-list,.setup-drawer .apps-matrix,.setup-drawer .cmd-item,.setup-drawer .app-cell{border-color:var(--line)}
-.setup-intro{font-size:16px;line-height:1.55;text-align:left;margin:0;max-width:60ch}
+.setup-intro{font-size:16px;line-height:1.55;text-align:left;margin:0;max-width:var(--measure)}
 .setup-foot{margin:24px auto 0;font-size:14px;color:var(--muted);text-align:center;text-wrap:balance}
 .setup-drawer .setup-foot{text-align:left;margin-left:0}
 
@@ -272,9 +284,12 @@ p{margin:0 0 14px;max-width:65ch;text-wrap:pretty}
 .command,.request{margin:12px 0 16px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius-well);background:var(--surface);color:var(--ink);font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
 .steps,.file-list,.retention-list,.plain-list{padding-left:20px;margin:12px 0 16px}
 .steps>li{margin-block:10px}
+/* Running text keeps to the reading measure; command rows, tables and code keep the full column. */
+:is(.steps,.file-list,.retention-list,.plain-list)>li,.doc-links span{max-width:var(--measure)}
 .file-list li,.retention-list li,.plain-list li{margin-block:8px}
 dt{font-weight:600;font-size:16px;color:var(--ink);margin-top:24px}
 dd{margin:6px 0 0}
+dd:not(:has(.cmd-row)){max-width:var(--measure)}
 
 /* Skill and reference pages (/shopify-va/skills/...): the setup page's reading column, with the skill file rendered as plain type */
 /* Reference headings run up to 86 characters: they step down in size so they stay at 4 lines or fewer on a 320px phone */
@@ -285,7 +300,7 @@ dd{margin:6px 0 0}
 .md-body h3{margin:36px 0 10px}
 .md-body h4,.md-body h5,.md-body h6{font-family:var(--display);font-size:16px;line-height:1.4;font-weight:600;color:var(--ink);margin:28px 0 8px}
 .md-body>:first-child{margin-top:0}
-.md-body ul,.md-body ol{padding-left:22px;margin:10px 0 16px;max-width:65ch}
+.md-body ul,.md-body ol{padding-left:22px;margin:10px 0 16px;max-width:var(--measure)}
 .md-body li{margin-block:6px}
 .md-body li>ul,.md-body li>ol{margin:6px 0}
 .md-body li>p{margin:0 0 8px}
@@ -341,7 +356,8 @@ html:has(body.app-home){background:#f6f6f7;color-scheme:light}
   .hero.stage{padding-top:124px}
   .hero-sub{font-size:20px}
   .ex-tabs{display:flex;width:100%}
-  .ex-tabs label{flex:1 1 auto;padding:8px 8px}
+  .ex-tabs label{flex:1 1 auto}
+  .ex-tabs [data-tab]{padding:8px 8px}
   .page-body section{padding:48px 0 40px}
   .md-table table{min-width:560px}
   .seq-item{grid-template-columns:28px 1fr;gap:4px 12px;padding:16px 12px}
@@ -359,7 +375,8 @@ html:has(body.app-home){background:#f6f6f7;color-scheme:light}
   .site-footer nav{gap:0 20px}
   .site-footer nav a{display:inline-flex;align-items:center}
   .wb-tabs{display:flex;width:100%}
-  .wb-tabs label{flex:1 1 auto;text-align:center;padding:8px 8px}
+  .wb-tabs label{flex:1 1 auto;text-align:center}
+  .wb-tabs [data-tab]{padding:8px 8px}
   .bottleneck-table th:nth-child(2),.bottleneck-table td:nth-child(2),.bottleneck-table th:nth-child(3),.bottleneck-table td:nth-child(3){display:none}
   .bn-sub{display:block;margin-top:4px;font-size:14px;font-weight:400;line-height:1.45;color:var(--muted)}
   .seg-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}

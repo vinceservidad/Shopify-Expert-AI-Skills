@@ -1,7 +1,7 @@
 /** Client interactivity served from 'self' to satisfy the strict CSP:
  *  - Copy buttons with visible and announced feedback (clipboard API, then a legacy fallback)
- *  - Tab groups: the markup works without JavaScript as radio inputs; this adds tab roles,
- *    roving tabindex and arrow, Home and End keys
+ *  - Tab groups: the markup works without JavaScript as radio inputs; this adds tab roles (on the span inside
+ *    each label, since a <label> may not carry role="tab"), roving tabindex and arrow, Home and End keys
  *  - Search + category filter for the 19-playbook catalog, with an empty state
  *  Nothing here animates: sections and rows do not fade or rise in. Only the hero and sequence canvases move. */
 export const THEME_SCRIPT = `(function () {
@@ -80,40 +80,40 @@ export const THEME_SCRIPT = `(function () {
     Array.prototype.forEach.call(document.querySelectorAll('[data-tabs]'), function (group, gi) {
       var list = group.querySelector('[data-tablist]');
       var radios = group.querySelectorAll('input[type=radio]');
-      var labels = list ? list.querySelectorAll('label') : [];
+      var tabs = list ? list.querySelectorAll('[data-tab]') : [];
       var panels = group.querySelectorAll('[data-tabpanel]');
-      if (!list || !radios.length || labels.length !== radios.length || panels.length !== radios.length) return;
+      if (!list || !radios.length || tabs.length !== radios.length || panels.length !== radios.length) return;
       var prefix = 'tabs-' + (group.getAttribute('data-tabs') || gi);
       list.setAttribute('role', 'tablist');
-      Array.prototype.forEach.call(labels, function (label, i) {
-        label.id = prefix + '-tab-' + i;
-        label.setAttribute('role', 'tab');
-        label.setAttribute('aria-controls', prefix + '-panel-' + i);
+      Array.prototype.forEach.call(tabs, function (tab, i) {
+        tab.id = prefix + '-tab-' + i;
+        tab.setAttribute('role', 'tab');
+        tab.setAttribute('aria-controls', prefix + '-panel-' + i);
         panels[i].id = prefix + '-panel-' + i;
         panels[i].setAttribute('role', 'tabpanel');
-        panels[i].setAttribute('aria-labelledby', label.id);
+        panels[i].setAttribute('aria-labelledby', tab.id);
         radios[i].tabIndex = -1;
         radios[i].setAttribute('aria-hidden', 'true');
         radios[i].addEventListener('change', sync);
-        label.addEventListener('keydown', function (event) {
+        tab.addEventListener('keydown', function (event) {
           var next = -1;
-          if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (i + 1) % labels.length;
-          else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (i + labels.length - 1) % labels.length;
+          if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (i + 1) % tabs.length;
+          else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (i + tabs.length - 1) % tabs.length;
           else if (event.key === 'Home') next = 0;
-          else if (event.key === 'End') next = labels.length - 1;
+          else if (event.key === 'End') next = tabs.length - 1;
           else if (event.key === 'Enter' || event.key === ' ') next = i;
           if (next < 0) return;
           event.preventDefault();
           radios[next].checked = true;
           sync();
-          labels[next].focus();
+          tabs[next].focus();
         });
       });
       function sync() {
-        Array.prototype.forEach.call(labels, function (label, i) {
+        Array.prototype.forEach.call(tabs, function (tab, i) {
           var on = radios[i].checked;
-          label.setAttribute('aria-selected', on ? 'true' : 'false');
-          label.tabIndex = on ? 0 : -1;
+          tab.setAttribute('aria-selected', on ? 'true' : 'false');
+          tab.tabIndex = on ? 0 : -1;
         });
       }
       sync();

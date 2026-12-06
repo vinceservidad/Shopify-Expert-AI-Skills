@@ -65,3 +65,12 @@ test('two accents with separate roles: signal marks only the lit stage', async (
   // The embedded /app keeps its own light accent.
   assert.match(PUBLIC_STYLES, /\.app-home\{[^}]*--accent:#007a5c/);
 });
+
+test('links in running text are underlined, not only coloured, and running text keeps one reading measure', () => {
+  const underlined = /:is\(p:not\(\.doc-source\),dd,\.md-body li,\.steps li,\.file-list li,\.retention-list li,\.plain-list li\) a\{text-decoration:underline;/;
+  assert.match(PUBLIC_STYLES, underlined, 'the accent alone is under 3:1 against body text (WCAG 1.4.1)');
+  assert.match(PUBLIC_STYLES, /\na\{color:var\(--accent\);text-underline-offset:4px;text-decoration:none\}/, 'standalone links stay plain');
+  assert.match(PUBLIC_STYLES, /--measure:52ch;/);
+  assert.match(PUBLIC_STYLES, /\np\{margin:0 0 14px;max-width:var\(--measure\);/);
+  assert.doesNotMatch(PUBLIC_STYLES.replace('.section-head{text-align:center;max-width:68ch;', ''), /max-width:\d+(?:ch|em)/, 'no text caps beside the one measure');
+});

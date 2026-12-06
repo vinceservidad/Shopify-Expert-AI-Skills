@@ -72,7 +72,7 @@ test('the Markdown renderer escapes all HTML, passes no raw HTML through and dro
     '| <th> | b |', '|---|---|', '| <td onclick=x> | `|` |',
     '```html', '<style>body{}</style>', '```',
   ].join('\n'), { resolveLink: href => href });
-  assert.doesNotMatch(out.replace(/<div class="table-wrap md-table">/g, ''), /<(?:script|img|iframe|div|style|b|em|th onclick|td onclick)\b/i);
+  assert.doesNotMatch(out.replace(/<div class="table-wrap md-table" role="region" tabindex="0" aria-label="[^"<>]*">/g, ''), /<(?:script|img|iframe|div|style|b|em|th onclick|td onclick)\b/i);
   assert.doesNotMatch(out, /href="(?:javascript|data):|href="\/\//i);
   assert.doesNotMatch(out, /onmouseover="|onerror="/);
   for (const text of ['&lt;script&gt;alert(1)&lt;/script&gt;', '&lt;img src=x onerror=&quot;alert(1)&quot;&gt;', '&lt;iframe', '<code>&lt;code&gt;</code>', '<strong>&lt;em&gt;bold&lt;/em&gt;</strong>', 'click', '&lt;style&gt;body{}&lt;/style&gt;', '<a href="https://example.com/?a=1&amp;b=2">']) assert.ok(out.includes(text), text);
@@ -88,6 +88,9 @@ test('the Markdown renderer covers the subset the skill files use', () => {
   assert.match(out, /<h2 id="section">Section<\/h2>/);
   assert.match(out, /<ol><li>One\n?<ul><li>nested<\/li><\/ul><\/li><li>Two<\/li><\/ol>/);
   assert.match(out, /<table><thead><tr><th scope="col">A<\/th><th scope="col">B<\/th><\/tr><\/thead><tbody><tr><td>1<\/td><td>2<\/td><\/tr><\/tbody><\/table>/);
+  assert.match(out, /<div class="table-wrap md-table" role="region" tabindex="0" aria-label="Section table"><table>/, 'a table that scrolls on a phone is a named region keyboard users can reach');
+  assert.match(renderMarkdown('| Field | Rule |\n|---|---|\n| a | b |'), /aria-label="Table: Field, Rule"/, 'before any heading the region is named by its columns');
+  assert.match(renderMarkdown('## Reconciliation table\n\n| A | B |\n|---|---|\n| 1 | 2 |'), /aria-label="Reconciliation table"/, 'a heading that already ends in "table" is not doubled');
   assert.match(out, /<blockquote><p>quoted<\/p><\/blockquote>/);
   assert.match(out, /<hr>/);
   assert.match(out, /<h3 id="deep">Deep<\/h3>/, 'a #### after a ## renders one level down, never skipping');

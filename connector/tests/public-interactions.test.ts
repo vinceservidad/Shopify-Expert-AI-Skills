@@ -115,40 +115,41 @@ function tabGroup() {
     set: (on: boolean) => { if (on) state.fill(false); state[i] = on; },
   }));
   const list = new El('div', { 'data-tablist': '' });
-  const labels = ['A', 'B', 'C'].map(() => new El('label'));
-  list.append(...labels);
+  // Each label wraps the span that becomes the tab: a <label> may not carry role="tab".
+  const tabs = ['A', 'B', 'C'].map(() => new El('span', { 'data-tab': '' }));
+  list.append(...tabs.map(tab => new El('label').append(tab)));
   const panels = [0, 1, 2].map(() => new El('div', { 'data-tabpanel': '' }));
   group.append(...radios, list, ...panels);
   body.append(group);
   boot(body);
-  return { labels, radios, panels, list };
+  return { tabs, radios, panels, list };
 }
 
 test('tab groups gain tab roles, a roving tabindex and arrow, Home and End keys', () => {
-  const { labels, radios, panels, list } = tabGroup();
+  const { tabs, radios, panels, list } = tabGroup();
   assert.equal(list.getAttribute('role'), 'tablist');
-  assert.deepEqual(labels.map(l => l.getAttribute('role')), ['tab', 'tab', 'tab']);
+  assert.deepEqual(tabs.map(l => l.getAttribute('role')), ['tab', 'tab', 'tab']);
   assert.deepEqual(panels.map(p => p.getAttribute('role')), ['tabpanel', 'tabpanel', 'tabpanel']);
-  assert.deepEqual(labels.map(l => l.getAttribute('aria-selected')), ['true', 'false', 'false']);
-  assert.deepEqual(labels.map(l => l.tabIndex), [0, -1, -1]);
+  assert.deepEqual(tabs.map(l => l.getAttribute('aria-selected')), ['true', 'false', 'false']);
+  assert.deepEqual(tabs.map(l => l.tabIndex), [0, -1, -1]);
   assert.deepEqual(radios.map(r => r.tabIndex), [-1, -1, -1], 'the hidden radios leave the tab order');
-  assert.equal(panels[1].getAttribute('aria-labelledby'), labels[1].id);
-  assert.equal(labels[1].getAttribute('aria-controls'), panels[1].id);
+  assert.equal(panels[1].getAttribute('aria-labelledby'), tabs[1].id);
+  assert.equal(tabs[1].getAttribute('aria-controls'), panels[1].id);
 
-  const right = labels[0].fire('keydown', 'ArrowRight');
+  const right = tabs[0].fire('keydown', 'ArrowRight');
   assert.ok(right.prevented);
   assert.deepEqual(radios.map(r => r.checked), [false, true, false]);
-  assert.equal(focused, labels[1]);
-  assert.deepEqual(labels.map(l => l.tabIndex), [-1, 0, -1]);
-  labels[1].fire('keydown', 'End');
-  assert.deepEqual(labels.map(l => l.getAttribute('aria-selected')), ['false', 'false', 'true']);
-  labels[2].fire('keydown', 'ArrowRight');
+  assert.equal(focused, tabs[1]);
+  assert.deepEqual(tabs.map(l => l.tabIndex), [-1, 0, -1]);
+  tabs[1].fire('keydown', 'End');
+  assert.deepEqual(tabs.map(l => l.getAttribute('aria-selected')), ['false', 'false', 'true']);
+  tabs[2].fire('keydown', 'ArrowRight');
   assert.equal(radios[0].checked, true, 'arrows wrap around');
-  labels[0].fire('keydown', 'ArrowLeft');
+  tabs[0].fire('keydown', 'ArrowLeft');
   assert.equal(radios[2].checked, true);
-  labels[2].fire('keydown', 'Home');
+  tabs[2].fire('keydown', 'Home');
   assert.equal(radios[0].checked, true);
-  assert.equal(labels[0].fire('keydown', 'a').prevented, false, 'other keys are left alone');
+  assert.equal(tabs[0].fire('keydown', 'a').prevented, false, 'other keys are left alone');
 });
 
 function catalog() {
@@ -182,7 +183,7 @@ function catalog() {
 }
 const visible = (cards: El[]) => cards.filter(c => !c.hidden).length;
 
-test('the skill search ignores button labels and covers names, summaries and starter prompts', () => {
+test('the skill search ignores button tabs and covers names, summaries and starter prompts', () => {
   const f = catalog();
   assert.equal(f.wrap.hidden, false, 'controls appear once the script runs');
   f.input.value = 'copy'; f.input.fire('input');
@@ -237,6 +238,7 @@ test('tab groups are plain radio inputs in the markup, with tab roles added only
   assert.equal((html.match(/data-tablist/g) ?? []).length, 2);
   assert.equal((html.match(/data-tabpanel/g) ?? []).length, 6);
   assert.equal((html.match(/data-tabs="/g) ?? []).length, 2);
+  assert.equal((html.match(/<label for="[^"]+"><span data-tab>[^<]+<\/span><\/label>/g) ?? []).length, 6, 'each label wraps the span that becomes the tab');
 });
 
 test('the skill controls stay hidden until the script runs and the page carries an empty state', () => {
@@ -252,7 +254,7 @@ test('the stage strip links each gate to its row so the highlight works from the
   const html = renderProductPage(config);
   for (let i = 1; i <= 7; i++) {
     assert.match(html, new RegExp(`<li class="seq-item" id="seq-${i}">`));
-    assert.match(html, new RegExp(`<a href="#seq-${i}" data-seq-label aria-label="Stage ${i}: [^"]+">0${i}</a>`));
+    assert.match(html, new RegExp(`<a href="#seq-${i}" data-seq-label aria-label="Stage 0${i}: [^"]+">0${i}</a>`), 'the name starts with the visible number');
   }
   const css = publicContent('/shopify-va/assets/public.css', config)!.body as string;
   assert.match(css, /\.seq-item:target/, 'a row stays highlighted after its gate is followed, even without script');
@@ -275,7 +277,7 @@ test('footer links are at least 24px tall and keyboard focus is visible on the r
   const css = publicContent('/shopify-va/assets/public.css', config)!.body as string;
   assert.match(css, /\.site-footer nav a\{display:inline-flex;align-items:center;min-height:32px\}/);
   assert.match(css, /#wb-claude:focus-visible ~ \.wb-tabs label\[for=wb-claude\]/);
-  assert.match(css, /\.wb-tabs label:focus-visible/);
+  assert.match(css, /\.wb-tabs \[data-tab\]:focus-visible/);
   assert.match(css, /\.wb-panels,\.ex-panels\{display:grid\}/, 'panels share one grid cell so switching tabs does not move the page');
 });
 

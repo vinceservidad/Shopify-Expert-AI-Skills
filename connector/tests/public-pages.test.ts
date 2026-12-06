@@ -71,9 +71,9 @@ test('product page brand, 4-item header, 3-tab hero setup, bottleneck table, 19-
   const heroInstallMatch = /<div class="workbench" id="install" data-tabs="setup">[\s\S]*?<\/section>/.exec(html);
   assert.ok(heroInstallMatch, 'hero workbench missing');
   const heroInstall = heroInstallMatch[0];
-  assert.ok(heroInstall.includes('for="wb-claude">Claude</label>'));
-  assert.ok(heroInstall.includes('for="wb-chatgpt">ChatGPT</label>'));
-  assert.ok(heroInstall.includes('for="wb-cli">Coding agents</label>'));
+  assert.ok(heroInstall.includes('for="wb-claude"><span data-tab>Claude</span></label>'));
+  assert.ok(heroInstall.includes('for="wb-chatgpt"><span data-tab>ChatGPT</span></label>'));
+  assert.ok(heroInstall.includes('for="wb-cli"><span data-tab>Coding agents</span></label>'));
   assert.ok(heroInstall.includes('Settings → Connectors → Add custom connector'));
   assert.ok(heroInstall.includes('Settings → Apps &amp; Connectors'));
   assert.ok(heroInstall.includes('<a href="#setup">Step-by-step setup</a>'), 'hero must point to the on-page setup steps');
@@ -130,7 +130,7 @@ test('product page brand, 4-item header, 3-tab hero setup, bottleneck table, 19-
   const bottlenecks = html.slice(html.indexOf('id="bottlenecks"'), html.indexOf('id="skills"'));
   assert.equal((bottlenecks.match(/<button type="button" class="copy-btn copy-btn-text" data-copy=/g) ?? []).length, 10);
   assert.ok(!bottlenecks.includes('copy-btn-line'));
-  assert.match(bottlenecks, /aria-label="Copy starter prompt: [^"]+"/);
+  assert.match(bottlenecks, /aria-label="Copy prompt: [^"]+"/, 'the name starts with the visible label');
   assert.ok(html.includes('Chargeback'));
   assert.ok(html.includes('BFCM'));
   assert.ok(html.includes('TikTok Shop'));

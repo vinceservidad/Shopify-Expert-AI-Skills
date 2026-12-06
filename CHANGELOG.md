@@ -4,6 +4,15 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Shopify VA guide: design audit fixes (2026-12-06)
+
+- Links in paragraphs, list items and definitions are underlined, not only green: next to body text the accent is under the 3:1 that colour alone needs (WCAG 1.4.1). This covers body text on all 111 guide pages, the setup notes, the FAQ affiliate line and the footer credit. Navigation, crumbs, jump rows, link-row lists, row titles and the "Source on GitHub" line stay plain.
+- One reading measure, `--measure: 52ch` (near 70 characters of IBM Plex Sans), replaces the 56ch, 60ch, 65ch and 40em caps and also caps the setup steps, the skill pages' link-row descriptions and the plain-text answers on the setup page. At 1440px the median line on the 107 pages with running text went from 76 to 92 characters to 63 to 74. Command rows, tables and code keep the full column.
+- The tab role moved from each `<label>` (where ARIA does not allow it) to a `<span data-tab>` inside it. The radio-input fallback without JavaScript, the arrow, Home and End keys and the look are unchanged.
+- The 01 to 07 stage links are named `Stage 01: ...`, and the bottleneck table's buttons `Copy prompt: ...`, so each name starts with its visible text (WCAG 2.5.3).
+- Skill-file tables, which scroll sideways on a phone, are named regions that take keyboard focus (`role="region"`, `tabindex="0"`, named after their section heading, such as "Reconciliation table").
+- axe-core finds 0 violations on all 111 guide pages at 1440px and 390px, from 809. The hero copy button stays the one filled button in view; the other copy buttons were already outlined or text buttons.
+
 ### Shopify VA guide: affiliate link (2026-12-04)
 
 - The "Start a free Shopify trial" affiliate link now uses `https://shopify.pxf.io/vinceservidad` instead of `https://shopify.pxf.io/c/2227499/2974326/13624`. Both resolve to the same partner ID, and the README uses the new URL too.

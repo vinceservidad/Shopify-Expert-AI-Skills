@@ -125,7 +125,7 @@ function splitRow(line: string): string[] {
   return cells;
 }
 
-type Context = { options: MarkdownOptions; ids: Map<string, number>; lastLevel: number; base: number; titleDropped: boolean };
+type Context = { options: MarkdownOptions; ids: Map<string, number>; lastLevel: number; base: number; titleDropped: boolean; lastHeading?: string };
 
 function headingId(text: string, context: Context): string {
   const base = inlineText(text).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'section';
@@ -167,6 +167,7 @@ function renderBlocks(lines: string[], context: Context): string {
       // never skipping one (a "####" straight after a "##" becomes the next level down).
       const level = Math.min(6, Math.max(context.base, Math.min(source + context.base - 2, context.lastLevel + 1)));
       context.lastLevel = level;
+      context.lastHeading = inlineText(heading[2]!);
       out.push(`<h${level} id="${headingId(heading[2]!, context)}">${renderInline(heading[2]!, context.options)}</h${level}>`);
       continue;
     }
@@ -185,7 +186,11 @@ function renderBlocks(lines: string[], context: Context): string {
       let j = i + 2;
       for (; j < lines.length && !isBlank(lines[j]!) && lines[j]!.includes('|'); j++) rows.push(splitRow(lines[j]!));
       const cells = (row: string[], tag: 'th' | 'td') => head.map((_, k) => `<${tag}${tag === 'th' ? ' scope="col"' : ''}>${renderInline(row[k] ?? '', context.options)}</${tag}>`).join('');
-      out.push(`<div class="table-wrap md-table"><table><thead><tr>${cells(head, 'th')}</tr></thead><tbody>${rows.map(row => `<tr>${cells(row, 'td')}</tr>`).join('')}</tbody></table></div>`);
+      // A table wider than a phone scrolls inside its box, so the box is a named region that takes keyboard focus
+      // (it is named after the section it sits in, or its column headings when it comes before any heading).
+      const section = context.lastHeading;
+      const name = section ? (/\btable$/i.test(section) ? section : `${section} table`) : `Table: ${head.map(inlineText).join(', ')}`;
+      out.push(`<div class="table-wrap md-table" role="region" tabindex="0" aria-label="${escapeHtml(name)}"><table><thead><tr>${cells(head, 'th')}</tr></thead><tbody>${rows.map(row => `<tr>${cells(row, 'td')}</tr>`).join('')}</tbody></table></div>`);
       i = j; continue;
     }
 
