@@ -90,6 +90,7 @@ test('the Markdown renderer covers the subset the skill files use', () => {
   assert.match(out, /<table><thead><tr><th scope="col">A<\/th><th scope="col">B<\/th><\/tr><\/thead><tbody><tr><td>1<\/td><td>2<\/td><\/tr><\/tbody><\/table>/);
   assert.match(out, /<div class="table-wrap md-table" role="region" tabindex="0" aria-label="Section table"><table>/, 'a table that scrolls on a phone is a named region keyboard users can reach');
   assert.match(renderMarkdown('| Field | Rule |\n|---|---|\n| a | b |'), /aria-label="Table: Field, Rule"/, 'before any heading the region is named by its columns');
+  assert.match(renderMarkdown('## Reconciliation table\n\n| A | B |\n|---|---|\n| 1 | 2 |'), /aria-label="Reconciliation table"/, 'a heading that already ends in "table" is not doubled');
   assert.match(out, /<blockquote><p>quoted<\/p><\/blockquote>/);
   assert.match(out, /<hr>/);
   assert.match(out, /<h3 id="deep">Deep<\/h3>/, 'a #### after a ## renders one level down, never skipping');

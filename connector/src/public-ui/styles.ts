@@ -12,7 +12,8 @@
      Interactive rows change background on hover.
    - Type scale 14/16/20px and up, 16px form fields. The /app light theme (.app-home) keeps its own look.
    - One reading measure for running text, --measure:52ch (near 70 characters of IBM Plex Sans at any size). Links in
-     running text are underlined, not only coloured; standalone links (navigation, crumbs, jump rows, link rows) stay plain. */
+     paragraphs, list items and definitions are underlined, not only coloured; navigation, crumbs, jump rows, link-row
+     lists, row titles and the "Source on GitHub" line stay plain. */
 export const PUBLIC_STYLES = `
 @font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
@@ -53,10 +54,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{margin:0;padding:0;background:var(--ground);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:var(--accent);text-underline-offset:4px;text-decoration:none}
 a:hover{text-decoration:underline}
-/* Links inside running text are underlined, not only coloured: next to body text the accent is under the 3:1 that colour
-   alone needs (WCAG 1.4.1). Navigation, crumbs, jump rows, link rows and row titles stay plain. */
-:is(p,dd,.md-body li,.steps li,.file-list li,.retention-list li,.plain-list li,.setup-foot) a{text-decoration:underline;text-decoration-thickness:1px}
-:is(p,dd,.md-body li,.steps li,.file-list li,.retention-list li,.plain-list li,.setup-foot) a:hover{text-decoration-thickness:2px}
+/* Links in paragraphs, list items and definitions are underlined, not only coloured: next to body text the accent is
+   under the 3:1 that colour alone needs (WCAG 1.4.1). Navigation, crumbs, jump rows, link-row lists, row titles and the
+   "Source on GitHub" line (.doc-source) stay plain. */
+:is(p:not(.doc-source),dd,.md-body li,.steps li,.file-list li,.retention-list li,.plain-list li) a{text-decoration:underline;text-decoration-thickness:1px}
+:is(p:not(.doc-source),dd,.md-body li,.steps li,.file-list li,.retention-list li,.plain-list li) a:hover{text-decoration-thickness:2px}
 a:focus-visible,button:focus-visible,input:focus-visible,label:focus-visible,summary:focus-visible,pre:focus-visible,.table-wrap:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 code,pre{font-family:var(--mono)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}

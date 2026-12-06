@@ -188,7 +188,8 @@ function renderBlocks(lines: string[], context: Context): string {
       const cells = (row: string[], tag: 'th' | 'td') => head.map((_, k) => `<${tag}${tag === 'th' ? ' scope="col"' : ''}>${renderInline(row[k] ?? '', context.options)}</${tag}>`).join('');
       // A table wider than a phone scrolls inside its box, so the box is a named region that takes keyboard focus
       // (it is named after the section it sits in, or its column headings when it comes before any heading).
-      const name = context.lastHeading ? `${context.lastHeading} table` : `Table: ${head.map(inlineText).join(', ')}`;
+      const section = context.lastHeading;
+      const name = section ? (/\btable$/i.test(section) ? section : `${section} table`) : `Table: ${head.map(inlineText).join(', ')}`;
       out.push(`<div class="table-wrap md-table" role="region" tabindex="0" aria-label="${escapeHtml(name)}"><table><thead><tr>${cells(head, 'th')}</tr></thead><tbody>${rows.map(row => `<tr>${cells(row, 'td')}</tr>`).join('')}</tbody></table></div>`);
       i = j; continue;
     }

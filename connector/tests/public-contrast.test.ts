@@ -67,7 +67,7 @@ test('two accents with separate roles: signal marks only the lit stage', async (
 });
 
 test('links in running text are underlined, not only coloured, and running text keeps one reading measure', () => {
-  const underlined = /:is\(p,dd,\.md-body li,\.steps li,\.file-list li,\.retention-list li,\.plain-list li,\.setup-foot\) a\{text-decoration:underline;/;
+  const underlined = /:is\(p:not\(\.doc-source\),dd,\.md-body li,\.steps li,\.file-list li,\.retention-list li,\.plain-list li\) a\{text-decoration:underline;/;
   assert.match(PUBLIC_STYLES, underlined, 'the accent alone is under 3:1 against body text (WCAG 1.4.1)');
   assert.match(PUBLIC_STYLES, /\na\{color:var\(--accent\);text-underline-offset:4px;text-decoration:none\}/, 'standalone links stay plain');
   assert.match(PUBLIC_STYLES, /--measure:52ch;/);
