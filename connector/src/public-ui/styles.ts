@@ -284,7 +284,7 @@ p{margin:0 0 14px;max-width:var(--measure);text-wrap:pretty}
 .command,.request{margin:12px 0 16px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius-well);background:var(--surface);color:var(--ink);font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
 .steps,.file-list,.retention-list,.plain-list{padding-left:20px;margin:12px 0 16px}
 .steps>li{margin-block:10px}
-/* Running text keeps to the reading measure; command rows, tables and code keep the full column. */
+/* Running text keeps to the reading measure; command rows and code keep the full column. */
 :is(.steps,.file-list,.retention-list,.plain-list)>li,.doc-links span{max-width:var(--measure)}
 .file-list li,.retention-list li,.plain-list li{margin-block:8px}
 dt{font-weight:600;font-size:16px;color:var(--ink);margin-top:24px}
@@ -311,9 +311,10 @@ dd:not(:has(.cmd-row)){max-width:var(--measure)}
 .md-code{margin:12px 0 16px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius-well);background:var(--surface);color:var(--ink);font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
 .md-code code{font-size:inherit}
 .md-table{margin:12px 0 20px}
-.md-table table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;line-height:1.45}
+/* A table is as wide as its cells need, up to the column; no cell runs past the measure (about 70 characters). */
+.md-table table{width:auto;max-width:100%;border-collapse:collapse;text-align:left;font-size:14px;line-height:1.45}
 .md-table th{padding:0 12px 8px 0;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line);vertical-align:bottom}
-.md-table td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);color:var(--ink);vertical-align:top;min-width:6ch}
+.md-table td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);color:var(--ink);vertical-align:top;min-width:6ch;max-width:var(--measure)}
 /* Skill slugs in a table keep their words whole: on a phone the table scrolls inside its own box instead */
 .md-table td code{overflow-wrap:normal;word-break:normal;white-space:nowrap}
 .doc-links{list-style:none;margin:12px 0 0;padding:0}

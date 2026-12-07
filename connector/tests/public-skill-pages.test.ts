@@ -91,6 +91,10 @@ test('the Markdown renderer covers the subset the skill files use', () => {
   assert.match(out, /<div class="table-wrap md-table" role="region" tabindex="0" aria-label="Section table"><table>/, 'a table that scrolls on a phone is a named region keyboard users can reach');
   assert.match(renderMarkdown('| Field | Rule |\n|---|---|\n| a | b |'), /aria-label="Table: Field, Rule"/, 'before any heading the region is named by its columns');
   assert.match(renderMarkdown('## Reconciliation table\n\n| A | B |\n|---|---|\n| 1 | 2 |'), /aria-label="Reconciliation table"/, 'a heading that already ends in "table" is not doubled');
+  // A long cell wraps at the reading measure instead of running the full column (cells reached 124 characters).
+  const css = publicContent('/shopify-va/assets/public.css', { publicUrl: 'https://shopify-mcp.mktskills.com', basePath: '/shopify-va', launchStage: 'candidate' })!.body as string;
+  assert.match(css, /\.md-table table\{width:auto;max-width:100%;/);
+  assert.match(css, /\.md-table td\{[^}]*max-width:var\(--measure\)\}/);
   assert.match(out, /<blockquote><p>quoted<\/p><\/blockquote>/);
   assert.match(out, /<hr>/);
   assert.match(out, /<h3 id="deep">Deep<\/h3>/, 'a #### after a ## renders one level down, never skipping');
