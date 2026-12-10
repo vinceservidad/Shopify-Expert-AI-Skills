@@ -643,6 +643,71 @@ class ModelEvaluationTests(unittest.TestCase):
         # Provenance verifies against reviews.json.
         self.assertEqual(model_eval.verify_judge_provenance(provenance, {r["id"]: r for r in reviews}), 1)
 
+    def test_freeze_crash_leaves_no_partial_experiment_and_can_rerun(self):
+        target = Path(self.temporary.name) / "crashed"
+        real_write = model_eval.write_json
+        def crash_on_prompts(path, value):
+            if path.name == "prompts.json":
+                raise OSError("synthetic crash")
+            real_write(path, value)
+        with patch.object(model_eval.subprocess, "check_output", return_value="fixture-version\n"):
+            with patch.object(model_eval, "write_json", side_effect=crash_on_prompts), self.assertRaises(OSError):
+                model_eval.freeze(self.root, target)
+            self.assertFalse(target.exists())
+            self.assertEqual([p for p in target.parent.iterdir() if p.name.startswith(".crashed.")], [])
+            model_eval.freeze(self.root, target)
+        model_eval.verify_frozen(target)
+
+    def test_freeze_refuses_a_target_that_appears_while_freezing(self):
+        target = Path(self.temporary.name) / "raced"
+        real_write = model_eval.write_json
+        def create_target(path, value):
+            real_write(path, value)
+            target.mkdir(exist_ok=True)
+        with patch.object(model_eval.subprocess, "check_output", return_value="fixture-version\n"), \
+                patch.object(model_eval, "write_json", side_effect=create_target), \
+                self.assertRaisesRegex(ValueError, "overwrite"):
+            model_eval.freeze(self.root, target)
+        self.assertEqual(list(target.iterdir()), [])
+        self.assertEqual([p for p in target.parent.iterdir() if p.name.startswith(".raced.")], [])
+
+    def test_run_one_crash_during_reservation_leaves_no_partial_record(self):
+        job = self.manifest["jobs"][0]
+        responses = self.output / "responses"
+        with patch.object(model_eval.os, "link", side_effect=OSError("synthetic crash")), \
+                patch.object(model_eval.subprocess, "run") as runner, self.assertRaises(OSError):
+            model_eval.run_one(self.output, self.manifest, self.prompts, job, 30)
+        runner.assert_not_called()
+        self.assertEqual(list(responses.iterdir()), [])
+        with patch.object(model_eval.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, event_stream(), "")):
+            self.assertEqual(model_eval.run_one(self.output, self.manifest, self.prompts, job, 30)[1], "completed")
+
+    def test_judge_finishes_from_provenance_after_a_crash_without_calling_a_model(self):
+        blind_path = self.write_blind([self.judge_packet()])
+        output = Path(self.temporary.name) / "reviews.json"
+        real_write = model_eval.write_json
+        def crash_on_reviews(path, value):
+            if path == output:
+                raise OSError("synthetic crash")
+            real_write(path, value)
+        mock_result = subprocess.CompletedProcess([], 0, event_stream(self.valid_judge_output()), "")
+        with patch.object(model_eval.subprocess, "run", return_value=mock_result), \
+                patch.object(model_eval, "write_json", side_effect=crash_on_reviews), self.assertRaises(OSError):
+            model_eval.judge(blind_path, output, "gpt-5.5", workers=1, timeout=30)
+        self.assertFalse(output.exists())
+        with patch.object(model_eval.subprocess, "run") as runner:
+            model_eval.judge(blind_path, output, "gpt-5.5", workers=1, timeout=30)
+        runner.assert_not_called()
+        provenance = model_eval.read_json(Path(self.temporary.name) / "reviews.provenance.json")
+        reviews = model_eval.read_json(output)["reviews"]
+        self.assertEqual(model_eval.verify_judge_provenance(provenance, {r["id"]: r for r in reviews}), 1)
+        # Provenance from a different blinded file never finishes this one.
+        output.unlink()
+        self.write_blind([self.judge_packet("A different response.")])
+        with patch.object(model_eval.subprocess, "run") as runner, self.assertRaisesRegex(ValueError, "overwrite"):
+            model_eval.judge(blind_path, output, "gpt-5.5", workers=1, timeout=30)
+        runner.assert_not_called()
+
     def test_judge_refuses_overwrite(self):
         path = Path(self.temporary.name) / "existing-reviews.json"
         path.write_text("{}")

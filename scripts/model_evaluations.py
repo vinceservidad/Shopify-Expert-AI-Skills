@@ -15,6 +15,7 @@ import os
 from pathlib import Path
 import random
 import re
+import shutil
 import subprocess
 import tempfile
 import time
@@ -218,10 +219,24 @@ def freeze(root: Path, output: Path, repeats=3, seed=20260906, model="gpt-5.5", 
                         "Repeated calls measure within-case variability, not independent task coverage",
                         "No training-data contamination guarantee; cases become public after this run"],
     }
-    output.mkdir(parents=True)
-    write_json(output / "manifest.json", manifest)
-    write_json(output / "prompts.json", prompts)
-    (output / "manifest.sha256").write_text(digest((output / "manifest.json").read_bytes()) + "\n")
+    # Build in a hidden sibling and rename it into place, so a crash never leaves a half-frozen experiment.
+    output.parent.mkdir(parents=True, exist_ok=True)
+    staging = Path(tempfile.mkdtemp(dir=output.parent, prefix=f".{output.name}.", suffix=".tmp"))
+    try:
+        write_json(staging / "manifest.json", manifest)
+        write_json(staging / "prompts.json", prompts)
+        (staging / "manifest.sha256").write_text(digest((staging / "manifest.json").read_bytes()) + "\n")
+        # POSIX rename silently replaces an empty directory, so check again right before it.
+        if output.exists():
+            raise ValueError("Refusing to overwrite a frozen experiment")
+        try:
+            staging.rename(output)
+        except OSError as error:
+            if output.exists():
+                raise ValueError("Refusing to overwrite a frozen experiment") from error
+            raise
+    finally:
+        shutil.rmtree(staging, ignore_errors=True)
     return manifest
 
 
@@ -272,12 +287,17 @@ def parse_codex(stdout: str, exit_code: int):
 def run_one(directory: Path, manifest, prompts, job, timeout):
     target = directory / "responses" / (job["id"] + ".json")
     # Exclusive reservation: rerunning never replaces an attempt, even an interrupted one.
+    # The reservation is written to a temporary file and hard-linked into place, so it appears whole or not at all.
     target.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(dir=target.parent, prefix=f".{target.name}.", suffix=".tmp")
     try:
-        with target.open("x") as f:
-            json.dump({"id": job["id"], "status": "interrupted_or_running", "started_at": utc()}, f)
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            json.dump({"id": job["id"], "status": "interrupted_or_running", "started_at": utc()}, handle)
+        os.link(tmp_name, target)
     except FileExistsError:
         return job["id"], "already_recorded"
+    finally:
+        Path(tmp_name).unlink(missing_ok=True)
     started, tick = utc(), time.monotonic()
     stdout, stderr, code = "", "", None
     with tempfile.TemporaryDirectory(prefix="shopify-response-") as temporary:
@@ -520,6 +540,9 @@ def judge(blinded: Path, output: Path, model, effort="medium",
             and any(p.get("status") == "failed" for p in existing_provenance.get("packets", []))
         )
         if not is_failed_run:
+            # A crash after provenance but before reviews.json leaves every review recorded. Finish from it.
+            if _finish_from_provenance(blinded, output, existing_provenance):
+                return
             raise ValueError("Refusing to overwrite existing reviews or provenance")
     packets = read_json(blinded)
     if "packets" not in packets or not packets["packets"]:
@@ -579,6 +602,21 @@ def judge(blinded: Path, output: Path, model, effort="medium",
                          f"see {provenance_path}")
     write_json(output, {"reviews": reviews})
     print(f"{len(reviews)} reviews written to {output}", flush=True)
+
+
+def _finish_from_provenance(blinded: Path, output: Path, provenance) -> bool:
+    """Writes reviews.json from a complete provenance of the same blinded file. Never invokes a model."""
+    if not isinstance(provenance, dict) or provenance.get("kind") != "judge_provenance" or not blinded.exists():
+        return False
+    packets = provenance.get("packets") or []
+    if provenance.get("blinded_sha256") != digest(blinded.read_bytes()) or not packets \
+            or any(p.get("status") != "completed" or not p.get("review") for p in packets):
+        return False
+    reviews = [p["review"] for p in packets]
+    verify_judge_provenance(provenance, {r["id"]: r for r in reviews})
+    write_json(output, {"reviews": reviews})
+    print(f"{len(reviews)} reviews recovered from {output.with_name(output.stem + '.provenance.json')} into {output}", flush=True)
+    return True
 
 
 def verify_judge_provenance(provenance, reviews_by_id):

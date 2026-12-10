@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 import re
 import sys
@@ -19,6 +20,10 @@ except ImportError:
 REQUIRED_ROOT_FILES = (
     "README.md", "USAGE.md", "CONTRIBUTING.md", "CHANGELOG.md", "GLOSSARY.md",
     "KNOWLEDGE-TAXONOMY.md", "PLATFORM-CURRENCY.md", "LICENSE",
+)
+# Every shipped manifest must carry one release version. Absent files are skipped.
+VERSIONED_MANIFESTS = (
+    ".claude-plugin/plugin.json", "plugin/plugin.json", "plugin/.claude-plugin/plugin.json", "connector/package.json",
 )
 EXPECTED_SKILLS = (
     "shopify-va", "shopify-product-research", "shopify-product-listing",
@@ -196,8 +201,27 @@ def validate_skill(skill_dir: Path) -> list[str]:
     return errors
 
 
+def validate_versions(repo_root: Path) -> list[str]:
+    versions: dict[str, str] = {}
+    for name in VERSIONED_MANIFESTS:
+        path = repo_root / name
+        if not path.exists():
+            continue
+        try:
+            version = json.loads(path.read_text(encoding="utf-8")).get("version")
+        except (OSError, ValueError, AttributeError):
+            return [f"{name}: unreadable manifest"]
+        if not isinstance(version, str) or not version:
+            return [f"{name}: missing version"]
+        versions[name] = version
+    if len(set(versions.values())) > 1:
+        listed = ", ".join(f"{name}={version}" for name, version in versions.items())
+        return [f"manifest versions disagree: {listed}"]
+    return []
+
+
 def validate_repository(repo_root: Path) -> list[str]:
-    errors: list[str] = []
+    errors: list[str] = validate_versions(repo_root)
     for filename in REQUIRED_ROOT_FILES:
         path = repo_root / filename
         if not path.is_file() or path.is_symlink():
