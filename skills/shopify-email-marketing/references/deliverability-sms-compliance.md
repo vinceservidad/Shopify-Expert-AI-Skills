@@ -1,5 +1,7 @@
 # Email Deliverability and SMS Compliance
 
+Last checked: 2026-12-10 for Gmail and Yahoo sender rules (sources linked below). SMS legal rules were not confirmed from primary text that day; confirm them with the regulator or counsel before use.
+
 Use these verified standards when auditing or designing Shopify email and SMS programs. Confirm store-specific legal requirements with qualified counsel before enabling marketing channels in new regions.
 
 ## Official references
@@ -14,7 +16,7 @@ Use these verified standards when auditing or designing Shopify email and SMS pr
 
 ## Gmail and Yahoo sender requirements
 
-Mailbox providers enforce baseline technical rules for all senders and stricter requirements for bulk senders. Gmail defines bulk senders as domains sending 5,000 or more messages per day to personal `@gmail.com` addresses.
+Mailbox providers enforce baseline technical rules for all senders and stricter requirements for bulk senders. Gmail defines bulk senders as senders reaching close to 5,000 or more messages in a day to personal Gmail accounts. Once a sender meets that level, Google treats it as a bulk sender permanently.
 
 - **All senders:** Set up `SPF` or `DKIM` authentication, maintain valid forward and reverse DNS (`PTR`) records, transmit over TLS, and format messages per RFC 5322. Do not spoof `gmail.com` or Yahoo domains in the `From:` header.
 - **Bulk sender authentication:** Publish valid `SPF`, `DKIM`, and `DMARC` records for the sending domain. Start `DMARC` at `p=none` with a `rua` reporting address to verify legitimate mail streams, then tighten toward `p=quarantine` or `p=reject`.

@@ -10,7 +10,7 @@ tools; a skills plugin supplies the procedures.
 
 ### Codex plugin marketplace
 
-The repository now exposes a native skills-only plugin through its marketplace:
+The repository exposes a native skills-only plugin through its marketplace:
 
 ```sh
 codex plugin marketplace add vinceservidad/Shopify-Expert-AI-Skills --ref main
@@ -20,7 +20,7 @@ codex plugin add shopify-va-toolkit@shopify-skills
 Its displayed name is **ShopifySkills**; `shopify-va-toolkit@shopify-skills` is
 its stable plugin/marketplace identifier. The installed Codex CLI recognizes the
 catalog and native manifest. Actual installation and mention behavior must be
-verified in the user's host; this session did not install into the user's app.
+verified in the user's host.
 
 ### Claude plugin hosts
 
@@ -177,9 +177,11 @@ separate from using the research plugin. The connected journey would be:
 3. Ask a task in plain language. The assistant can request workflow instructions
    and authorized store evidence through the connection.
 
-**This hosted service is not deployed yet.** No public connector URL is available
-from this repository. Deployment and native client sign-in remain to be verified;
-see the [developer hosting guide](plugin-and-connector.md#hosted-oauth-connector).
+**The hosted store connector is running, but public sign-in is not open yet.**
+It is waiting for Shopify App Store review, so this repository does not publish
+its URL for general use. The no-login skills link in the README works now and
+needs no store. See the
+[developer hosting guide](plugin-and-connector.md#hosted-oauth-connector).
 The GitHub repository URL cannot be used as a connector endpoint.
 
 The server implements discovery of the 19 workflows and Markdown references.

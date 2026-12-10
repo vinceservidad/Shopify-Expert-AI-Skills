@@ -22,9 +22,37 @@ Verify against first-party sources before making a decision-changing claim about
 - Shopify APIs, Flow tasks, theme limits, or developer tooling
 - custom GPT or Claude Skill creation, upload, sharing, or account eligibility
 
-For high-change claims, prefer a source reviewed within the last 30 days. Record the review date. If verification is unavailable, label the claim `unknown` or `memory-derived` and explain the decision impact.
+For high-change claims, prefer a source reviewed within the last 30 days. Record the review date. If verification is unavailable, label the claim `unknown` and explain the decision impact.
 
 ## Source registry
+
+### Targeted platform checks on 2026-12-10
+
+These checks cover only the named claims. Each reference file that was checked now
+carries a "Last checked" line that says what it covers. Rows marked `unknown`
+could not be confirmed from a first-party page on that date.
+
+| Surface | Source | State | What was verified |
+| --- | --- | --- | --- |
+| Meta Conversions API deduplication | [Deduplicate Pixel and server events](https://developers.facebook.com/docs/marketing-api/conversions-api/deduplicate-pixel-and-server-events) | `official-documented` | `event_id` and `event_name` must both match; 48-hour window |
+| Meta Event Match Quality | [Verifying your setup](https://developers.facebook.com/documentation/ads-commerce/conversions-api/verifying-setup) | `official-documented` | Meta recommends a score of 6.0 or higher; the score is out of 10 |
+| Meta CAPI customer parameters | [Customer information parameters](https://developers.facebook.com/docs/marketing-api/conversions-api/parameters/customer-information-parameters) | `official-documented` | Which fields are hashed (`em`, `ph`, `fn`, `ln`, `ct`, `st`, `zp`, `country`) and which are not (`fbp`, `fbc`, IP, user agent) |
+| Meta learning phase, bid strategies, default attribution | [Meta Business Help Center](https://www.facebook.com/business/help) | `unknown` | Help pages could not be read by tools; the 50-events-per-week figure, strategy names and the default attribution window are unconfirmed |
+| Merchant Center API | [Content API for Shopping deprecation and sunset](https://developers.google.com/shopping-content/guides/deprecation-and-sunset) | `official-documented` | Content API for Shopping reached sunset on 2026-08-18; successor is Merchant API v1 |
+| Google Ads and Merchant Center help articles | [Google Ads Help](https://support.google.com/google-ads), [Merchant Center Help](https://support.google.com/merchants) | `unknown` | Not re-read in this pass |
+| Gmail sender requirements | [Email sender guidelines](https://support.google.com/a/answer/81126) and [FAQ](https://support.google.com/a/answer/14229414) | `official-documented` | Bulk-sender threshold of close to 5,000 messages a day, kept permanently; authentication; one-click unsubscribe; spam rate target below 0.10% and never 0.30% or higher |
+| Yahoo sender requirements | [Sender Hub best practices](https://senders.yahooinc.com/best-practices) | `official-documented` | SPF, DKIM, DMARC, one-click unsubscribe honored within 2 days, spam rate below 0.3% |
+| US SMS quiet hours and consent revocation | [47 CFR 64.1200](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200) | `unknown` | eCFR and fcc.gov could not be read; the file keeps its stricter immediate-suppression rule |
+| GA4 Consent Mode | [Consent mode overview](https://support.google.com/analytics/answer/9976101) | `official-documented` | Four consent signals; basic and advanced mode behavior; modeling needs tags loaded before the consent dialog |
+| Shopify `checkout_completed` | [checkout_completed event](https://shopify.dev/docs/api/web-pixels-api/standard-events/checkout_completed) | `official-documented` | Fires on the first upsell page, not again on the Thank you page |
+| Shopify GA4 setup | [Google Analytics setup](https://help.shopify.com/en/manual/reports-and-analytics/google-analytics/google-analytics-setup) | `official-documented`, `unknown` | GA4 connects through the Google & YouTube app without Merchant Center. Legacy-tag deprecation wording and Customer events menu labels were not found |
+| Product variant limits | [ProductVariant object](https://shopify.dev/docs/api/admin-graphql/2026-10/objects/ProductVariant) | `official-documented` | 2,048 variants and 3 options per product |
+| Liquid variant cap | [Support high-variant products](https://shopify.dev/docs/storefronts/themes/product-merchandising/variants/support-high-variant-products) | `official-documented` | Liquid `product.variants` returns at most 250 variants |
+| Combined listings | [About combined listings](https://shopify.dev/docs/apps/build/product-merchandising/combined-listings) | `official-documented` | Shopify Plus only |
+| Storefront filtering | [Support storefront filtering](https://shopify.dev/docs/storefronts/themes/navigation-search/filtering/storefront-filtering/support-storefront-filtering) | `official-documented` | Collections over 5,000 products do not show filters. The 25-filter, 100-value and 1,000-result figures were not found and are marked unconfirmed |
+| Shopify Bundles | [Add a product fixed bundle](https://shopify.dev/docs/apps/build/product-merchandising/bundles/add-product-fixed-bundle) | `official-documented` | Up to 30 components and 3 options. The 2,000-unit and 100-variant figures were not found and are marked unconfirmed |
+| Flow "Get order data" | [Get order data](https://help.shopify.com/en/manual/shopify-flow/reference/actions/get-order-data) | `official-documented` | Up to 100 results per action; a failed query can return all orders. Relative-date query syntax is unconfirmed |
+| Customer privacy requests | [Processing customer data requests](https://help.shopify.com/en/manual/privacy-and-security/privacy/processing-customer-data-requests) | `official-documented` | Customers, the customer profile, then More actions; an erasure request can be cancelled within 5 days |
 
 ### Claude plugin, Agent Skills, and Shopify VA review on 2026-11-17
 
@@ -34,7 +62,7 @@ For high-change claims, prefer a source reviewed within the last 30 days. Record
 | Claude marketplace install | [Publish a plugin](https://code.claude.com/docs/en/plugins/publish.md) and a user install on macOS | `official-documented`, `account-visible` | One-step install: `claude plugin install <name> --marketplace <owner/repo>` (2.1.292+) and `/plugin install <name> --marketplace <owner/repo>` in a session (2.1.275+). Observed on 2.1.326: 0.2.0 installed with 19 skills, no MCP servers, ~1,471 always-on tokens |
 | Claude plugin evals | [Test plugins with evals](https://code.claude.com/docs/en/plugin-evals.md) | `official-documented` | Default eval directory is `evals/` and results go to `<eval dir>/results/`; this repository points `experimental.evals` at `plugin-evals/` so recorded evidence in `evals/results/` is not mixed |
 | Claude project instructions | [Memory docs](https://code.claude.com/docs/en/memory) | `official-documented` | Project instructions load from `./CLAUDE.md` or `./.claude/CLAUDE.md` |
-| Agent Skills format | [Specification](https://github.com/agentskills/agentskills/blob/main/docs/specification.mdx) (source of agentskills.io; the site itself was not reachable from this session) | `official-documented` | Six frontmatter fields, name rules, 1024-character description ceiling, 500-character compatibility, string metadata, references one level deep, SKILL.md under 500 lines. The repository validator now enforces the line limit. The `skills-ref` validator was not run |
+| Agent Skills format | [Specification](https://github.com/agentskills/agentskills/blob/main/docs/specification.mdx) (source of agentskills.io; the site itself was not reachable from this session) | `official-documented` | Six frontmatter fields, name rules, 1024-character description ceiling, 500-character compatibility, string metadata, references one level deep, SKILL.md under 500 lines. The repository validator enforces the line limit. The `skills-ref` validator was not run |
 | Shopify collaborator access | [Shopify dev docs: Collaborations](https://shopify.dev/docs/apps/build/stores/collaborations) | `official-documented` | Collaborator access does not count toward the staff limit and expires after 90 days without a login from the partner organization |
 | Shopify automatic discounts | [Shopify developer changelog, Nov 21 2024](https://shopify.dev/changelog/posts/increased-limits-for-automatic-function-based-discounts) | `official-documented` (app-based only) | Automatic app-based discount limit raised from 5 to 25. The general admin limit for all automatic discounts was not verified; skills tell operators to check the current limit |
 | Shopify Help Center facts from the author's VA playbook | help.shopify.com | `unknown` | Not reachable from this session. Plan staff limits, Inbox menu paths, theme count limits, and tag limits were not written into skills as numbers. Verify before adding them |

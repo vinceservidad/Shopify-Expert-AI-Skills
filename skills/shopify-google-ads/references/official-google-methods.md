@@ -1,5 +1,7 @@
 # Official Google Ads and Merchant Center Methods for Shopify
 
+Last checked: 2026-12-10 for the Merchant Center API status only. Confirm other claims against the linked sources before use.
+
 Use this playbook alongside [merchant-center-next-pmax.md](merchant-center-next-pmax.md) when auditing or upgrading tracking, Smart Bidding, campaign controls, or incrementality testing for a Shopify store. Verify current UI labels inside the target account before proposing changes.
 
 ## 1. Enhanced Conversions, Consent Mode v2, and Deduplication
@@ -75,7 +77,7 @@ Keep paid Shopping and organic free listings compliant under Google's unified Sh
 - **Account-level Misrepresentation triage**: Treat Misrepresentation as a storefront trust audit rather than a feed refresh. Before requesting a review, confirm that business name, physical address, domain support email, and working phone match across Merchant Center settings, footer, and Contact page. Publish clear return, refund, and shipping timelines with transparent checkout totals. Remove broken links, fake countdown timers, unverified urgency widgets, and placeholder copy. Do not submit repeated appeals before root causes are fixed, because rejected appeals add cooldowns and lengthen suspension.
 - **Promotions**: Use the Merchant Center Promotions add-on for percentage-off, amount-off, free-shipping, or free-gift offers across Shopping ads and free listings. Every promotion must meet Google's minimum discount rules, state conditions up front, and match live Shopify checkout discounts.
 - **Free listings**: Free listings display eligible catalog products across Search, the Shopping tab, Images, and YouTube without ad spend. Confirm free listings are active in Merchant Center data sources, keep shipping and return policies complete, and clear `Needs attention` issues so organic impressions are not silently lost.
-- **Automatic item updates**: Merchant Center can update `price`, `sale_price`, `availability`, and `condition` from landing-page structured data (`JSON-LD`) and page extractors to reduce sporadic disapprovals. Treat automatic updates as a safety net alongside live Shopify Content API syncing. If Google reports that automatic updates stopped running, test variant URLs (`?variant=...`) in Google Rich Results Test and fix theme `Product` schema mismatches at the source.
+- **Automatic item updates**: Merchant Center can update `price`, `sale_price`, `availability`, and `condition` from landing-page structured data (`JSON-LD`) and page extractors to reduce sporadic disapprovals. Treat automatic updates as a safety net alongside live Shopify product syncing to Merchant Center. The older Content API for Shopping reached its sunset on August 18, 2026; its successor is Merchant API v1 (<https://developers.google.com/shopping-content/guides/deprecation-and-sunset>). If Google reports that automatic updates stopped running, test variant URLs (`?variant=...`) in Google Rich Results Test and fix theme `Product` schema mismatches at the source.
 
 ## 5. Experiments and Incrementality Validation
 

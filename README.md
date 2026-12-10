@@ -73,19 +73,9 @@ codex plugin add shopify-va-toolkit@shopify-skills
 agy plugin install https://github.com/vinceservidad/Shopify-Expert-AI-Skills
 ```
 
-### 4. Signed-in MCP link (optional live Shopify store data)
-
-When you want read-only live store data, connect the signed-in MCP endpoint. After owner approval it reads your catalog, inventory, and order summaries, plus a one-call daily store check. Store owners can also grant four optional read permissions in the app for sales reports, discounts, theme files, and customer totals (never buyer names or emails).
-
-```text
-https://shopify-mcp.mktskills.com/mcp
-```
-
-Live public store sign-in is waiting for Shopify App Store review. Use the no-login MCP URL, CLI, or native plugin today.
-
 ### Other options
 
-- Live site: https://mktskills.com/shopify-va (also mirrored at https://shopify-mcp.mktskills.com)
+- Live site: https://mktskills.com/shopify-va
 - Start a free Shopify trial: [Shopify affiliate link](https://shopify.pxf.io/c/2227499/2974326/13624). We may earn a commission if you sign up through this link.
 - Standalone ZIPs and `.plugin` packages: [v0.2.5 release](releases/v0.2.5/README.md) (for [Claude Skills ZIP](docs/ai-agent-setup.md#claude-skills) or [ChatGPT Projects](docs/ai-agent-setup.md#chatgpt-projects-or-ordinary-chats))
 - Full setup and MCP docs: [Agent setup guide](docs/ai-agent-setup.md) and [Plugin and MCP reference](docs/plugin-and-connector.md)

@@ -1,15 +1,18 @@
 # Google Merchant Center Next & Performance Max Feed Playbook
 
+Last checked: 2026-12-10 for the Merchant Center API status only. Confirm other claims against the linked sources before use.
+
 Official starting points:
 - <https://support.google.com/merchants/answer/7052112> (Product data specification)
 - <https://support.google.com/merchants/answer/12158480> (Add products automatically from your online store)
 - <https://support.google.com/merchants/answer/14994083> (Set up your attribute rules)
+- <https://developers.google.com/shopping-content/guides/deprecation-and-sunset> (Content API for Shopping sunset; successor is Merchant API v1)
 
 Use this playbook when diagnosing Shopping or Performance Max feed quality, item disapprovals, listing-group segmentation, or account suspensions for a Shopify store. Verify current Merchant Center Next labels in the target account before proposing changes.
 
 ## 1. Data sources and supplemental feeds
 
-- **Primary product source**: Typically the Shopify Google & YouTube app (Content API) or a dedicated feed app. Confirm which app owns the primary source before editing titles, variants, or shipping; editing two overlapping sources causes overwrites and duplicate item IDs.
+- **Primary product source**: Typically the Shopify Google & YouTube app or a dedicated feed app. Confirm which app owns the primary source before editing titles, variants, or shipping; editing two overlapping sources causes overwrites and duplicate item IDs.
 - **Supplemental data sources**: Use supplemental feeds (Google Sheets or hosted file keyed on exact `id` matching the primary source) to override titles, `product_type`, `custom_label_0` to `custom_label_4`, or excluded destinations without altering storefront product copy.
 - **Attribute rules**: Use Merchant Center attribute rules for deterministic transformations (for example, prepending brand to title or mapping Shopify tags to `custom_label_*`) only when the primary source cannot emit the clean value directly.
 

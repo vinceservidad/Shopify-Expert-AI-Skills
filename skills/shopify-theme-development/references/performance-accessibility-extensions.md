@@ -51,10 +51,10 @@ Core Web Vitals targets and common Shopify fixes:
 
 ## 3. Theme App Extensions vs legacy `ScriptTag` and snippet bloat
 
-Shopify has scheduled a hard shutdown for storefront `ScriptTag` injections (`online_store` display scope):
+Shopify is shutting down storefront `ScriptTag` injections (`online_store` display scope):
 
-- October 1, 2026: `scriptTagCreate` and `scriptTagUpdate` (and REST `POST`/`PUT` equivalents) return errors across all API versions. Read and delete operations remain available for cleanup.
-- March 1, 2027: Shopify stops injecting legacy `ScriptTag` scripts into storefronts entirely.
+- Since October 1, 2026: `scriptTagCreate` and `scriptTagUpdate` (and REST `POST`/`PUT` equivalents) return errors across all API versions. Read and delete operations remain available for cleanup.
+- From March 1, 2027: Shopify stops injecting legacy `ScriptTag` scripts into storefronts entirely.
 
 Choose the supported integration surface when auditing or replacing legacy code:
 
