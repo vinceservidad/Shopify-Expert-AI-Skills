@@ -19,6 +19,16 @@ All notable changes to this project are documented here.
 - Report the real connector version (0.2.5) and tool count (20) from
   `/health` and from both MCP servers, from one shared value checked by tests.
 
+### Evaluation runner: crash safety (2026-12-10)
+
+- A crash while freezing an experiment no longer leaves a half-written folder
+  that blocks a rerun. The folder appears complete or not at all.
+- A response reservation now appears whole or not at all, so a crash cannot
+  leave an empty or partial record.
+- A crash after judge provenance is written but before `reviews.json` no longer
+  blocks the run. Rerunning finishes `reviews.json` from the recorded
+  provenance of the same blinded file, without calling a model.
+
 ### Prompt audit fixes
 
 - Fix stale facts and cross-file conflicts found by a prompt audit: the daily
