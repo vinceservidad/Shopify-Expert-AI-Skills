@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Dependency security fixes (2026-12-10)
+
+- Connector: `npm audit` went from 7 findings (1 critical, 1 high, 5 moderate) to 0. Upgraded `@modelcontextprotocol/client` 2.2.0 → 2.5.0, `@modelcontextprotocol/express` 2.0.1 → 2.0.2 and `@modelcontextprotocol/server` 2.4.0 → 2.5.0. The lockfile now resolves `cross-spawn` 7.1.2, `body-parser` 2.4.0, `qs` 6.17.2, `hono` 4.13.24 and `@hono/node-server` 2.1.11.
+- `ci/`: `npm audit` went from 4 high findings to 0. Upgraded the `cf` CLI 1.0.0-rc.7 → 1.1.0 and `@cloudflare/vite-plugin` 2.0.0-rc.9 → 2.0.2, which `cf` 1.1.0 requires. `cf build` still succeeds. That Worker no longer has a build trigger.
+
 ### Connector: weighted auth limit and retry check (2026-12-10)
 
 - Merchant checks (`/app/checks`) and owner approvals (`/app/pairing/approve`) now count as 2 against the 30-per-minute auth limit per IP, because each makes two Shopify calls. Other auth routes still count as 1. A new runtime test shows 15 heavy calls pass and the 16th gets HTTP 429.
