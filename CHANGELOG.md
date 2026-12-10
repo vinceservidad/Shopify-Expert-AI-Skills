@@ -4,6 +4,13 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Deploys from main (2026-12-10)
+
+- Workers Builds for `mkt-skills-shopify-guide` and `mkt-skills-shopify-preview` now watch `main` instead of `feat/cloudflare-hosted-mcp`.
+- The guide's "Open the full guide and template" links now point at `main`, so they keep working once the feature branch is deleted.
+- `docs/va-workflows.md` no longer says the workflows wait on PR #8; its ZIP link now downloads `main`.
+- `docs/artifacts-deploy.md` and `docs/public-release.md` record the `main` builds and the live versions.
+
 ### Connector: shared store token refresh (2026-12-10)
 
 - Fix a race in the signed-in connector: a store read and an owner pairing

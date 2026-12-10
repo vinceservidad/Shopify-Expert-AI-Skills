@@ -2,7 +2,7 @@
 
 Choose one job, provide the client's approved information and review the result. These eight workflows use the existing 19 skills. They organize work; they do not grant store access or approve changes.
 
-These additions are currently in [PR #8](https://github.com/vinceservidad/Shopify-Expert-AI-Skills/pull/8), not the main source download. To try them before a merge, [download the workflow-upgrade source ZIP](https://github.com/vinceservidad/Shopify-Expert-AI-Skills/archive/refs/heads/feat/cloudflare-hosted-mcp.zip) and unzip it. This is source-file download, not a one-click plugin installation.
+These workflows are in `main`. To get the source files, [download the main source ZIP](https://github.com/vinceservidad/Shopify-Expert-AI-Skills/archive/refs/heads/main.zip) and unzip it. This is a source-file download, not a one-click plugin installation.
 
 ## Choose a job
 
