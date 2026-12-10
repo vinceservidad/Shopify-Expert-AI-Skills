@@ -110,24 +110,27 @@ export class PublicShopifyAuth {
       this.options.store.put(key, { ...pair, processing: claim, shop }, Math.max(0, (pair.expiresAt - Date.now()) / 1000), shop);
       this.options.store.put(`pending:${pair.pendingId}`, pending, Math.max(0, (pair.expiresAt - Date.now()) / 1000), shop);
       this.options.store.put(`pairing-request:${pair.pendingId}`, { pairingKey: key }, Math.max(0, (pair.expiresAt - Date.now()) / 1000), shop);
+      // Release this approval's claim so the owner can review the same code again. Returns whether the claim was still ours.
+      const release = (): boolean => {
+        if (this.options.store.get<Pairing>(key)?.processing !== claim || this.lifecycle(shop).generation !== authorization.generation) return false;
+        const remaining = Math.max(0, (pair.expiresAt - Date.now()) / 1000);
+        this.options.store.put(key, pair, remaining);
+        this.options.store.put(`pending:${pair.pendingId}`, pending, remaining);
+        this.options.store.put(`pairing-request:${pair.pendingId}`, { pairingKey: key }, remaining);
+        return true;
+      };
       let installation: Installation | undefined;
       try { installation = await this.offline(shop, authorization.generation, authorization.sessionToken); }
       catch (error) {
-        if (this.options.store.get<Pairing>(key)?.processing === claim && this.lifecycle(shop).generation === authorization.generation) {
-          const remaining = Math.max(0, (pair.expiresAt - Date.now()) / 1000);
-          this.options.store.put(key, pair, remaining);
-          this.options.store.put(`pending:${pair.pendingId}`, pending, remaining);
-          this.options.store.put(`pairing-request:${pair.pendingId}`, { pairingKey: key }, remaining);
-          // App Bridge replays this exact request once with a fresh ID token. Keep its still-valid owner review.
-          if (error instanceof PublicAuthError && error.code === 'invalid_session' && review.expiresAt > Date.now()) {
-            this.options.store.put(`pairing-review:${hash(parsed.data.review_token)}`, review, (review.expiresAt - Date.now()) / 1000, shop);
-          }
+        // App Bridge replays this exact request once with a fresh ID token. Keep its still-valid owner review.
+        if (release() && error instanceof PublicAuthError && error.code === 'invalid_session' && review.expiresAt > Date.now()) {
+          this.options.store.put(`pairing-review:${hash(parsed.data.review_token)}`, review, (review.expiresAt - Date.now()) / 1000, shop);
         }
         throw error;
       }
       const current = this.options.store.get<Pairing>(key);
       if (!installation || !current || current.processing !== claim || !this.options.store.get<McpPending>(`pending:${pair.pendingId}`)
-          || this.lifecycle(shop).generation !== authorization.generation) { failure(response, 'pairing_unavailable'); return; }
+          || this.lifecycle(shop).generation !== authorization.generation) { release(); failure(response, 'pairing_unavailable'); return; }
       const grantId = token();
       this.options.store.put(`grant:${grantId}`, { shop, installationId: installation.id, clientName: pair.clientName, returnOrigin: pair.returnOrigin,
         createdAt: Date.now(), authorizationExpiresAt: Date.now() + TTL * 1000 } satisfies PublicGrant, TTL, shop);

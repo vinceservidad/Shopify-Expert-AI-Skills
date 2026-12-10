@@ -10,6 +10,10 @@ All notable changes to this project are documented here.
   approval could refresh the same single-use Shopify token at once. The losing
   refresh was treated as a revoked connection and deleted every connection for
   the store. Both now wait on one refresh per store.
+- Release a pairing claim when an approval loses its store installation, so the
+  owner can review the same code again instead of waiting 10 minutes.
+- Apply the app abuse limit to merchant checks in the Shopify app, as it
+  already applies to the other app routes.
 
 ### Prompt audit fixes
 

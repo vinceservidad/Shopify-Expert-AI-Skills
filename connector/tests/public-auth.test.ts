@@ -4,6 +4,7 @@ import { createHash, createHmac, randomBytes } from 'node:crypto';
 import { createServer } from 'node:http';
 import express from 'express';
 import { ShopifyOAuth } from '../src/auth.js';
+import { installAppChecks } from '../src/app-checks.js';
 import { SecretStore } from '../src/store.js';
 import { SHOPIFY_SCOPES, type Fetch } from '../src/shopify.js';
 
@@ -45,7 +46,7 @@ async function setup() {
         refresh_token: `synthetic-upstream-refresh-${exchanges}`, refresh_token_expires_in: 7776000 });
     }) as Fetch });
   const app = express(); app.disable('x-powered-by'); auth.installWebhooks(app);
-  app.use(express.json({ limit: '32kb' }), express.urlencoded({ extended: false })); auth.install(app);
+  app.use(express.json({ limit: '32kb' }), express.urlencoded({ extended: false })); auth.install(app); installAppChecks(app, auth);
   app.use((_error: unknown, _request: express.Request, response: express.Response, _next: express.NextFunction) => response.status(500).json({ error: 'request_failed' }));
   listener.on('request', app);
   const post = (path: string, body: unknown, bearer = jwt(), headers: Record<string, string> = {}) => fetch(`${base}${path}`, { method: 'POST', redirect: 'manual',
@@ -257,6 +258,34 @@ test('a read and an owner approval share one refresh, so a single-use refresh to
     assert.equal(read?.shop, shopA); assert.equal(approval.status, 200, await approval.clone().text());
     assert.equal(f.store.get<{ id: string }>(key)?.id, installation.id);
     assert.equal(f.store.listByShop(shopA, 'grant:').length, 2);
+  } finally { await f.close(); }
+});
+
+test('an approval that loses its installation releases the pairing for a fresh review', async () => {
+  const f = await setup();
+  try {
+    const a = await f.begin(); await f.approve(a); await f.complete(a);
+    const key = `installation:${shopA}`, installation = f.store.get<Record<string, unknown>>(key)!;
+    f.store.put(key, { ...installation, expiresAt: Date.now() - 1 }, 3600, shopA);
+    // A concurrent cleanup removes the installation while this approval refreshes it, so the token step returns nothing.
+    f.hook(async body => { if (body.grant_type === 'refresh_token') f.store.remove(key); return undefined; });
+    const b = await f.begin('Synthetic Claude client');
+    const review = await (await f.post('/app/pairing/inspect', { pairing_code: b.code })).json() as { review_token: string };
+    const lost = await f.post('/app/pairing/approve', { pairing_code: b.code, review_token: review.review_token });
+    assert.equal(lost.status, 400); assert.deepEqual(await lost.json(), { error: 'pairing_unavailable' });
+    f.hook(undefined);
+    await f.approve(b); const tokens = await f.complete(b);
+    assert.equal((await f.auth.connection(tokens.tokens.access_token))?.shop, shopA);
+  } finally { await f.close(); }
+});
+
+test('merchant checks share the app abuse limit', async () => {
+  const f = await setup();
+  try {
+    const statuses: number[] = [];
+    for (let i = 0; i < 31; i++) statuses.push((await f.post('/app/checks', { operation: 'shop' }, 'not-a-session-token')).status);
+    assert.deepEqual(new Set(statuses.slice(0, 30)), new Set([401])); assert.equal(statuses[30], 429);
+    assert.equal(f.calls.length, 0);
   } finally { await f.close(); }
 });
 

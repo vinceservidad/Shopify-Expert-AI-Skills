@@ -79,7 +79,7 @@ export class ShopifyOAuth {
       if (++entry.count > 30) { failures(response, 'rate_limit_exceeded', 429); return; }
       rates.set(key, entry); next();
     };
-    app.use(['/oauth', '/authorize', '/register', '/token', '/revoke', '/app/session', '/app/pairing', '/app/connections', '/app/disconnect'], limit);
+    app.use(['/oauth', '/authorize', '/register', '/token', '/revoke', '/app/session', '/app/pairing', '/app/connections', '/app/disconnect', '/app/checks'], limit);
     this.publicAuth?.install(app);
     app.get('/.well-known/oauth-protected-resource/mcp', (_request, response) => response.json({
       resource: this.resource, authorization_servers: [base], scopes_supported: [MCP_SCOPE],
