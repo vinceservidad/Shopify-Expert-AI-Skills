@@ -1,5 +1,7 @@
 # Shopify Analytics, ShopifyQL, GA4 Web Pixels, and Consent Mode v2
 
+Last checked: 2026-12-10 for Consent Mode signals, `checkout_completed` timing and the Google & YouTube connection (sources linked below). Confirm admin menu labels and the legacy-tag status before use.
+
 Official starting points:
 
 - <https://shopify.dev/docs/api/shopifyql/latest> (ShopifyQL syntax and query reference)
