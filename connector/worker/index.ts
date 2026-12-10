@@ -5,8 +5,9 @@ import express from 'express';
 import { hostHeaderValidation, originValidation } from '@modelcontextprotocol/express';
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/server';
 import { ShopifyOAuth } from '../src/auth.js';
-import { createServer, createSkillsOnlyServer, type SkillCatalog } from '../src/mcp.js';
+import { CONNECTOR_VERSION, createServer, createSkillsOnlyServer, TOOLKIT_TOOL_COUNT, type SkillCatalog } from '../src/mcp.js';
 import { ConnectorError, type Fetch } from '../src/shopify.js';
+import { sweepThenRearm } from '../src/record-store.js';
 import { installAppChecks } from '../src/app-checks.js';
 import { renderAppHome, type PublicPageConfig } from '../src/public-pages.js';
 import { publicContent, SECURITY_HEADERS } from '../src/public-routes.js';
@@ -93,8 +94,7 @@ export class OAuthIssuer extends DurableObject<Env> {
     } finally { server.close(); }
   }
   async alarm(): Promise<void> {
-    this.store.cleanup();
-    await this.ctx.storage.setAlarm(Date.now() + 3600000);
+    await sweepThenRearm(() => this.store.cleanup(), () => this.ctx.storage.setAlarm(Date.now() + 3600000));
   }
 }
 
@@ -143,7 +143,7 @@ export default {
       }
       const suppliedOrigin = request.headers.get('origin');
       if (suppliedOrigin && suppliedOrigin !== origin) return json({ error: 'origin_not_allowed' }, 403);
-      if (url.pathname === '/health' && request.method === 'GET') return json({ status: 'ok', name: 'shopify-va-toolkit', mode: 'read-only', runtime: 'cloudflare-workers', version: '0.2.0', authMode: authMode(env.SHOPIFY_AUTH_MODE), tools: 12, skills: 19 });
+      if (url.pathname === '/health' && request.method === 'GET') return json({ status: 'ok', name: 'shopify-va-toolkit', mode: 'read-only', runtime: 'cloudflare-workers', version: CONNECTOR_VERSION, authMode: authMode(env.SHOPIFY_AUTH_MODE), tools: TOOLKIT_TOOL_COUNT, skills: 19 });
       if (request.method === 'GET' || request.method === 'HEAD') {
         const content = publicContent(url.pathname, pageConfig(env));
         if (content) {

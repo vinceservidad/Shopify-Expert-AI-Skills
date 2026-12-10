@@ -24,6 +24,15 @@ export function assertRecordPrefix(prefix: string): void {
   if (typeof prefix !== 'string' || prefix.length > 512 || prefix.includes('\0')) throw new Error('Invalid record prefix.');
 }
 
+/** Runs one expired-record sweep, then always schedules the next. Reads already hide expired rows, so a failed sweep must not end the chain. */
+export async function sweepThenRearm(cleanup: () => void, rearm: () => Promise<void>): Promise<void> {
+  try { cleanup(); } catch (error) {
+    // Errors can carry record data. Log only the error type.
+    console.error('Expired record cleanup failed:', error instanceof Error ? error.name : 'unknown error');
+  }
+  await rearm();
+}
+
 export function recordExpiry(ttlSeconds: number, now: number): number {
   const expires = Math.floor(now + ttlSeconds * 1000);
   if (!Number.isFinite(ttlSeconds) || !Number.isSafeInteger(expires)) throw new Error('Invalid record lifetime.');

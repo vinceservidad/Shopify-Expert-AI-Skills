@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ShopifyOAuth, type AuthOptions } from './auth.js';
 import { discoverSkillsRoot } from './catalog.js';
-import { createServer, createSkillsOnlyServer } from './mcp.js';
+import { CONNECTOR_VERSION, createServer, createSkillsOnlyServer, TOOLKIT_TOOL_COUNT } from './mcp.js';
 import { SecretStore } from './store.js';
 import type { Fetch } from './shopify.js';
 import { installAppChecks } from './app-checks.js';
@@ -33,7 +33,7 @@ export function createApp(options: AuthOptions & PublicPageConfig & { skillsRoot
   auth.installWebhooks(app);
   app.use(express.json({ limit: '32kb' }), express.urlencoded({ extended: false, limit: '8kb' }));
   auth.install(app);
-  app.get('/health', (_request, response) => response.json({ status: 'ok', name: 'shopify-va-toolkit', mode: 'read-only', version: '0.2.0', authMode: options.mode ?? 'custom', tools: 12, skills: 19 }));
+  app.get('/health', (_request, response) => response.json({ status: 'ok', name: 'shopify-va-toolkit', mode: 'read-only', version: CONNECTOR_VERSION, authMode: options.mode ?? 'custom', tools: TOOLKIT_TOOL_COUNT, skills: 19 }));
   if (options.mode === 'public') installAppChecks(app, auth, options.upstreamFetcher);
   app.get(['/', '/shopify-va', '/shopify-va/', '/help', '/setup', '/privacy', '/shopify-va/setup', '/shopify-va/privacy', '/llms.txt', '/shopify-va/llms.txt', '/llms-full.txt', '/shopify-va/llms-full.txt', '/og-shopify-va.png', '/shopify-va/og-shopify-va.png', '/assets/public.css', '/shopify-va/assets/public.css', '/assets/theme.js', '/shopify-va/assets/theme.js', '/assets/hero.js', '/shopify-va/assets/hero.js', '/assets/sequence.js', '/shopify-va/assets/sequence.js', '/assets/app-home.js', '/shopify-va/sitemap.xml', /^\/shopify-va\/skills\/[a-z0-9-]+(?:\/references\/[a-z0-9-]+)?\/?$/], (request, response) => {
     const content = publicContent(request.path, options);

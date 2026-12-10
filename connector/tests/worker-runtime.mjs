@@ -86,7 +86,9 @@ async function rpc(token, method, params = {}) {
   return response.json();
 }
 try {
-  assert.equal((await send('/health')).status, 200);
+  const health = await send('/health'); assert.equal(health.status, 200);
+  const healthBody = await health.json(), connectorPackage = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
+  assert.equal(healthBody.version, connectorPackage.version); assert.equal(healthBody.tools, source.tools.length);
   assert.equal((await send('/health', { headers: { Origin: 'null' } })).status, 403);
   assert.equal((await send('/health', { headers: { Origin: 'https://foreign.invalid' } })).status, 403);
   assert.equal((await (await mf.getWorker()).fetch('https://foreign.invalid/health', { headers: { host: 'foreign.invalid' } })).status, 403);

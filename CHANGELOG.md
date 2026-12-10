@@ -14,6 +14,10 @@ All notable changes to this project are documented here.
   owner can review the same code again instead of waiting 10 minutes.
 - Apply the app abuse limit to merchant checks in the Shopify app, as it
   already applies to the other app routes.
+- Keep the hourly expired-record cleanup running after a failed sweep. A
+  failure is logged without record data and the next sweep is still scheduled.
+- Report the real connector version (0.2.5) and tool count (20) from
+  `/health` and from both MCP servers, from one shared value checked by tests.
 
 ### Prompt audit fixes
 

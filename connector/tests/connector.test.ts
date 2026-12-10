@@ -6,7 +6,7 @@ import { mkdtemp, readFile, rm, symlink, mkdir, writeFile } from 'node:fs/promis
 import { tmpdir } from 'node:os';
 import { resolve, join } from 'node:path';
 import { Client, StreamableHTTPClientTransport, InMemoryTransport } from '@modelcontextprotocol/client';
-import { createServer } from '../src/mcp.js';
+import { CONNECTOR_VERSION, createServer, TOOLKIT_TOOL_COUNT } from '../src/mcp.js';
 import { createApp } from '../src/http.js';
 import { readSkill, listSkills } from '../src/catalog.js';
 import { SecretStore } from '../src/store.js';
@@ -113,7 +113,9 @@ test('MCP protocol discovers tools/resources/prompts and validates input without
   await server.connect(serverTransport); await client.connect(clientTransport);
   try {
     const tools = await client.listTools();
-    assert.equal(tools.tools.length, 20);
+    assert.equal(tools.tools.length, 20); assert.equal(TOOLKIT_TOOL_COUNT, tools.tools.length);
+    assert.equal(CONNECTOR_VERSION, JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8')).version);
+    assert.equal(client.getServerVersion()?.version, CONNECTOR_VERSION);
     for (const [name, schema] of Object.entries(legacySchemas)) {
       assert.deepEqual(tools.tools.find(tool => tool.name === name)?.inputSchema, schema, `${name} preserves its original input schema`);
     }
@@ -303,6 +305,8 @@ test('OAuth rejects hostile redirects, absent PKCE, wrong resource, mismatched b
       request.on('error', reject); request.end();
     });
     assert.equal(hostileHostStatus, 403);
+    const health = await (await fetch(`${fixture.base}/health`)).json() as { version: string; tools: number };
+    assert.equal(health.version, CONNECTOR_VERSION); assert.equal(health.tools, TOOLKIT_TOOL_COUNT);
   } finally { await fixture.close(); }
 });
 
@@ -350,4 +354,17 @@ test('concurrent upstream refresh is single-use and cannot restore a revoked gra
     else assert.equal(store.get<{authorizationExpiresAt:number}>('grant:grant-1')?.authorizationExpiresAt,authorizationExpiresAt);
     store.close();
   }
+});
+
+test('a failed expired-record sweep still schedules the next sweep and logs no record data', async () => {
+  const { sweepThenRearm } = await import('../src/record-store.js');
+  const logged: unknown[][] = [], original = console.error;
+  console.error = (...args: unknown[]) => { logged.push(args); };
+  try {
+    let rearms = 0;
+    await sweepThenRearm(() => { throw new Error('synthetic-secret-row'); }, async () => { rearms++; });
+    await sweepThenRearm(() => undefined, async () => { rearms++; });
+    assert.equal(rearms, 2); assert.equal(logged.length, 1);
+    assert.ok(!JSON.stringify(logged).includes('synthetic-secret-row'));
+  } finally { console.error = original; }
 });
