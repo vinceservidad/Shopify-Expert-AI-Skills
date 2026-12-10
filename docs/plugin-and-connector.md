@@ -80,7 +80,7 @@ installed copies.
 Packages under `releases/` are built locally with `python scripts/package_plugin.py`
 (both targets) and `python scripts/package_skill.py --all` after `bash scripts/ci.sh`
 passes, and verified against `SHA256SUMS`; no GitHub Actions workflow publishes
-releases (see [Cloudflare CI](https://github.com/vinceservidad/Shopify-Expert-AI-Skills/blob/main/docs/cloudflare-ci.md)).
+releases.
 
 ### Build locally
 

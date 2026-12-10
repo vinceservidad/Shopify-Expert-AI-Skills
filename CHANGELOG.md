@@ -4,6 +4,12 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Retire the Cloudflare CI Worker (2026-12-10)
+
+- Deleted the `shopify-skills-ci` Worker, its build trigger and the `mkt-skills/shopify-expert-ai-skills` Cloudflare Artifacts repo that fed it.
+- Removed `ci/`, `scripts/push-to-artifacts.sh` and `docs/cloudflare-ci.md`. `bash scripts/ci.sh` runs locally before a pull request. After a merge to `main`, Workers Builds reruns the connector typecheck and tests before it deploys.
+- `AGENTS.md`, `CONTRIBUTING.md`, `docs/plugin-and-connector.md` and `docs/theme-verification.md` no longer point to the removed pipeline.
+
 ### Dependency security fixes (2026-12-10)
 
 - Connector: `npm audit` went from 7 findings (1 critical, 1 high, 5 moderate) to 0. Upgraded `@modelcontextprotocol/client` 2.2.0 → 2.5.0, `@modelcontextprotocol/express` 2.0.1 → 2.0.2 and `@modelcontextprotocol/server` 2.4.0 → 2.5.0. The lockfile now resolves `cross-spawn` 7.1.2, `body-parser` 2.4.0, `qs` 6.17.2, `hono` 4.13.24 and `@hono/node-server` 2.1.11.
