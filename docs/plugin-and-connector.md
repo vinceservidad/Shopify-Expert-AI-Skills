@@ -254,7 +254,9 @@ exact HTTPS `/oauth/shopify/callback` URL in the Shopify app and release that
 configuration before testing browser sign-in.
 
 The binding types are generated from `wrangler.jsonc` plus placeholder secret
-names in `worker/.env.example`. The deployment uses platform rate limits, hourly
+names in `worker/.env.example`. The deployment uses platform rate limits (30
+auth calls per minute per IP; merchant checks and owner approvals count as 2
+because each makes two Shopify calls), hourly
 expired-record cleanup, strict public Host/Origin checks, bounded request bodies,
 and query-string redaction with invocation logs disabled. Cloudflare's fetch
 runtime lacks `redirect: error`; the adapter uses `manual` and explicitly rejects

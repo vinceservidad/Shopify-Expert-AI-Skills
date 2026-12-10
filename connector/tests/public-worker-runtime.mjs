@@ -392,6 +392,13 @@ try {
       }
     }
   }
+  // Weighted auth limit: routes that make two Shopify calls spend 2 of the 30-per-minute budget, other auth routes spend 1.
+  const fromIp = (ip, path, init = {}) => mf.dispatchFetch(origin + path, { redirect: 'manual', ...init, headers: { host: new URL(origin).host, 'cf-connecting-ip': ip, ...init.headers } });
+  const heavy = () => fromIp('203.0.113.10', '/app/checks', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+  for (let attempt = 1; attempt <= 15; attempt++) assert.notEqual((await heavy()).status, 429, `Heavy auth call ${attempt} of 15 is allowed`);
+  assert.equal((await heavy()).status, 429, 'The 16th heavy call exceeds the weighted budget');
+  for (let attempt = 1; attempt <= 30; attempt++) assert.notEqual((await fromIp('203.0.113.11', '/oauth/public/status')).status, 429, `Light auth call ${attempt} of 30 is allowed`);
+  assert.equal((await fromIp('203.0.113.11', '/oauth/public/status')).status, 429, 'The 31st light call exceeds the budget');
   await mf.dispose(); mf = undefined;
   await inspectPersistence(persist);
   console.log('Public Workers runtime passed: managed public pairing, SDK session identity, owner approval, strict browser/origin protections, 19 skills, 8 workflows, 20 tools, all 15 fixed reads, online staff checks, pagination, restart, client reconnect/disconnect, raw-byte HMAC webhooks, encrypted persistence, two-store uninstall isolation and verified reinstall. Synthetic runtime verification only; native AI clients and real Shopify deliveries remain separate live checks.');
