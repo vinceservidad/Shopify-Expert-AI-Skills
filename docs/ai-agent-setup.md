@@ -10,7 +10,7 @@ tools; a skills plugin supplies the procedures.
 
 ### Codex plugin marketplace
 
-The repository now exposes a native skills-only plugin through its marketplace:
+The repository exposes a native skills-only plugin through its marketplace:
 
 ```sh
 codex plugin marketplace add vinceservidad/Shopify-Expert-AI-Skills --ref main
@@ -20,7 +20,7 @@ codex plugin add shopify-va-toolkit@shopify-skills
 Its displayed name is **ShopifySkills**; `shopify-va-toolkit@shopify-skills` is
 its stable plugin/marketplace identifier. The installed Codex CLI recognizes the
 catalog and native manifest. Actual installation and mention behavior must be
-verified in the user's host; this session did not install into the user's app.
+verified in the user's host.
 
 ### Claude plugin hosts
 

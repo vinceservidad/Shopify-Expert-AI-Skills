@@ -1,9 +1,9 @@
-# Official Shopify Flow Operational Recipes
+# Shopify Flow Operational Recipes
 
 Official starting point:
 - <https://help.shopify.com/en/manual/shopify-flow> (Shopify Flow documentation & templates)
 
-Use these five battle-tested operational recipes as concrete starting blueprints when designing or auditing Shopify Flow workflows. Always verify exact trigger, condition, and action availability in the target store's Flow editor (and confirm whether third-party app connectors like Slack, Klaviyo, or Gorgias are installed) before building or enabling.
+Use these five operational recipes as starting blueprints when designing or auditing Shopify Flow workflows. Treat every trigger, condition, field path, query and limit below as an example: confirm each in the target store's Flow editor (and confirm whether third-party app connectors like Slack, Klaviyo, or Gorgias are installed) before building or enabling.
 
 ## Recipe 1: High-risk fraud order hold & ops alert
 

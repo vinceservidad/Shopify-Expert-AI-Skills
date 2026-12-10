@@ -17,7 +17,7 @@ every planned response. It does not test merchant outcomes or autonomous operati
 
 The five original teaching examples in `evals/worked-examples.json` remain
 `not_run` for their original behavioral tests. The new benchmark has different
-inputs and its own records. The 21 scenarios in `evals/core-scenarios.md` already
+inputs and its own records. Scenarios 1 to 21 in `evals/core-scenarios.md` already
 cover all 19 skills; they remain unrun scenarios unless their exact tasks receive
 separate recorded model responses and review. More skill names would not close
 the reliability gap.

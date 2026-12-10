@@ -30,7 +30,7 @@ Confirm that compared rates use compatible numerators, denominators, filters, ti
 
 1. Define the requested decision, funnel, business outcome, compatible rate definitions, eligible population, period, comparison, and evidence quality.
 2. Localize the change to acquisition, landing, discovery, product evaluation, cart, checkout, payment, fulfillment, or retention.
-3. Check measurement, traffic mix, stock, price, offer, seasonality, and operations before declaring UX friction. If instrumentation is unreliable, specify its repair and revalidation before using it to judge a test.
+3. Check measurement, traffic mix, stock, price, offer, seasonality, and operations before declaring UX friction. If instrumentation is unreliable, route its repair and revalidation to `shopify-analytics` before using it to judge a test.
 4. Separate reproducible functional defects from uncertain behavioral hypotheses. Route a broken control for scoped correction; do not require an experiment to establish whether the control functions.
 5. For a hypothesis, name the observed problem, proposed mechanism, smallest reversible change, expected direction, alternatives, and falsifying evidence.
 6. Define assignment, eligibility, exposure and conversion QA, primary metric, commercial and customer guardrails, decision rule, minimum duration, and stopping rule. Insufficient volume supports a bounded research or usability plan, not an invented sample size.

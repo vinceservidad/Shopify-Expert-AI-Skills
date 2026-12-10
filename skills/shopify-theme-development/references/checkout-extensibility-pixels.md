@@ -21,7 +21,7 @@ Use this playbook when migrating legacy checkout customizations, diagnosing miss
 | Checkout branding (logo, colors, typography, corner radius) | **Checkout Editor** (`Settings → Checkout → Customize`) + Branding API | Available on all plans (full Branding API / UI extensions inside checkout steps require Shopify Plus; Thank You & Order Status extensions work broadly) |
 | Custom UI blocks in Checkout / Thank You / Order Status (upsells, delivery notes, loyalty, surveys, trust banners) | **Checkout UI Extensions** (installed via Shopify App) | Runs in a strict sandbox; cannot read arbitrary DOM or inject raw HTML/CSS/scripts |
 | Ad pixels, GA4, Meta, TikTok, affiliate & conversion tracking across storefront + checkout | **Web Pixels** (App Pixels via official sales channels or **Custom Pixels** under `Settings → Customer events`) | Runs in a strict sandbox (`lax` or `strict` iframe) subscribing to standard `analytics.subscribe(...)` events; respects Shopify Customer Privacy API consent automatically |
-| Custom discount logic, volume tiers, shipping rate hiding/reordering, payment method rules, cart validation, order routing | **Shopify Functions** (WebAssembly app extensions) | Replaces legacy Shopify Scripts (`Ruby`); executes server-side in <5 ms with deterministic input/output limits |
+| Custom discount logic, volume tiers, shipping rate hiding/reordering, payment method rules, cart validation, order routing | **Shopify Functions** (WebAssembly app extensions) | Replaces legacy Shopify Scripts (`Ruby`); executes server-side within Shopify's published Functions execution limits |
 
 ## 3. Web Pixels tracking checklist (Custom Pixels & App Pixels)
 

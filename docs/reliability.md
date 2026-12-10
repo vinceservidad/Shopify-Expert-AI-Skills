@@ -19,12 +19,12 @@ python -m unittest discover -s tests -v
 ./scripts/package-skill.sh shopify-analytics
 ```
 
-The shell commands remain the same. Packaging now uses Python's standard-library
-ZIP support, so a separate `zip` executable is no longer required. On Windows,
+The shell commands remain the same. Packaging uses Python's standard-library
+ZIP support; no separate `zip` executable is needed. On Windows,
 activate the virtual environment with the appropriate shell command and call
 `python scripts/validate_repository.py` or
-`python scripts/package_skill.py shopify-analytics` directly. The automated
-workflow currently tests Linux and macOS, not Windows.
+`python scripts/package_skill.py shopify-analytics` directly. CI
+(`scripts/ci.sh` on Cloudflare Workers Builds) runs on Linux only; Windows is untested.
 
 ## What validation checks
 
@@ -70,10 +70,10 @@ validation pass. A validation failure writes none of the selected archives.
 Each ZIP replacement is atomic; the batch is not an atomic release. If a later
 write fails, earlier completed ZIPs remain and the command exits with an error.
 
-The GitHub workflow also extracts each generated archive into an isolated
+The `core` stage of `scripts/ci.sh` also extracts each generated archive into an isolated
 directory and validates the skill there. Root-level project guidance is still
 maintainer documentation unless it is explicitly included in the skill folder;
-this patch does not claim to have bundled the shared operating contracts.
+the shared operating contracts are not bundled into skill ZIPs.
 
 ## What a passing check does not prove
 

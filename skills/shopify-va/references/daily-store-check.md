@@ -12,7 +12,7 @@ The morning check a VA runs before other work. It finds what is late, stuck or b
 
 ## Ordered steps
 
-1. **Read.** With the connected toolkit, call `shopify_daily_store_check` with the client's thresholds. Without it, collect the same six facts by hand:
+1. **Read.** With the connected toolkit, read orders, products and inventory with `shopify_list_order_summaries`, `shopify_search_products` and `shopify_get_inventory_levels` (see [connected-store work](connected-store-work.md)), then apply the client's thresholds. Without it, collect the same six facts by hand:
    - Orders filtered to open + unfulfilled + older than the age threshold.
    - Orders filtered to open + payment pending, partially paid or authorized.
    - Active products with 0 inventory.
