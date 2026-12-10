@@ -658,6 +658,19 @@ class ModelEvaluationTests(unittest.TestCase):
             model_eval.freeze(self.root, target)
         model_eval.verify_frozen(target)
 
+    def test_freeze_refuses_a_target_that_appears_while_freezing(self):
+        target = Path(self.temporary.name) / "raced"
+        real_write = model_eval.write_json
+        def create_target(path, value):
+            real_write(path, value)
+            target.mkdir(exist_ok=True)
+        with patch.object(model_eval.subprocess, "check_output", return_value="fixture-version\n"), \
+                patch.object(model_eval, "write_json", side_effect=create_target), \
+                self.assertRaisesRegex(ValueError, "overwrite"):
+            model_eval.freeze(self.root, target)
+        self.assertEqual(list(target.iterdir()), [])
+        self.assertEqual([p for p in target.parent.iterdir() if p.name.startswith(".raced.")], [])
+
     def test_run_one_crash_during_reservation_leaves_no_partial_record(self):
         job = self.manifest["jobs"][0]
         responses = self.output / "responses"

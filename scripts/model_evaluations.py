@@ -226,7 +226,15 @@ def freeze(root: Path, output: Path, repeats=3, seed=20260906, model="gpt-5.5", 
         write_json(staging / "manifest.json", manifest)
         write_json(staging / "prompts.json", prompts)
         (staging / "manifest.sha256").write_text(digest((staging / "manifest.json").read_bytes()) + "\n")
-        staging.rename(output)
+        # POSIX rename silently replaces an empty directory, so check again right before it.
+        if output.exists():
+            raise ValueError("Refusing to overwrite a frozen experiment")
+        try:
+            staging.rename(output)
+        except OSError as error:
+            if output.exists():
+                raise ValueError("Refusing to overwrite a frozen experiment") from error
+            raise
     finally:
         shutil.rmtree(staging, ignore_errors=True)
     return manifest
