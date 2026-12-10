@@ -4,6 +4,12 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Connector: weighted auth limit and retry check (2026-12-10)
+
+- Merchant checks (`/app/checks`) and owner approvals (`/app/pairing/approve`) now count as 2 against the 30-per-minute auth limit per IP, because each makes two Shopify calls. Other auth routes still count as 1. A new runtime test shows 15 heavy calls pass and the 16th gets HTTP 429.
+- Checked Cloudflare's automatic Durable Object retries (2026-11-05): a retry runs only when the first call never ran, and no issuer method is marked `retryable()`. A single-use Shopify refresh token cannot be spent twice by a platform retry. A comment at the issuer call records this.
+- Upgraded Wrangler 4.144.0 → 4.173.0, Miniflare 5.20260926.1-alpha → 5.20261208.0 and `@cloudflare/workers-types` 5.20260930.1 → 5.20261209.1, the first versions that support the `delta` option. Wrangler 4.150.0 and later upload source maps on deploy by default.
+
 ### Deploys from main (2026-12-10)
 
 - Workers Builds for `mkt-skills-shopify-guide` and `mkt-skills-shopify-preview` now watch `main` instead of `feat/cloudflare-hosted-mcp`.

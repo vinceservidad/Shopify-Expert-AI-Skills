@@ -99,6 +99,7 @@ export class OAuthIssuer extends DurableObject<Env> {
 }
 
 const headers = SECURITY_HEADERS;
+const SHOPIFY_HEAVY_ROUTES = new Set(['/app/checks', '/app/pairing/approve']);
 const OPEN_MCP_CORS: Record<string, string> = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
@@ -174,7 +175,11 @@ export default {
         '/oauth/public/status', '/oauth/public/complete', '/webhooks/shopify'].includes(url.pathname);
       if (!publicRoute && !['/authorize', '/register', '/token', '/revoke', '/oauth/shopify', '/oauth/shopify/callback',
         '/.well-known/oauth-protected-resource/mcp', '/.well-known/oauth-authorization-server'].includes(url.pathname)) return json({ error: 'not_found' }, 404);
-      if (!(await env.AUTH_RATE_LIMITER.limit({ key: request.headers.get('cf-connecting-ip') ?? 'local' })).success) return json({ error: 'rate_limit_exceeded' }, 429);
+      // Merchant checks and owner approvals each make two Shopify calls, so they spend twice the per-IP budget.
+      const delta = SHOPIFY_HEAVY_ROUTES.has(url.pathname) ? 2 : 1;
+      if (!(await env.AUTH_RATE_LIMITER.limit({ key: request.headers.get('cf-connecting-ip') ?? 'local', delta })).success) return json({ error: 'rate_limit_exceeded' }, 429);
+      // Cloudflare retries a call to the issuer only when it did not run; nothing here is marked retryable(),
+      // so a single-use Shopify refresh token is never spent twice by a platform retry.
       const response = await issuer.fetch(request);
       const output = new Response(response.body, response);
       for (const [name, value] of Object.entries(headers)) if (!output.headers.has(name)) output.headers.set(name, value);
