@@ -304,14 +304,14 @@ export class PublicShopifyAuth {
     }
   }
   private async offline(shop: string, generation: string, sessionToken?: string): Promise<Installation | undefined> {
-    const flightKey = `${shop}:${generation}:${sessionToken ? 'owner' : 'read'}`;
-    let flight = this.offlineFlights.get(flightKey);
-    if (!flight) {
-      flight = this.obtainOffline(shop, generation, sessionToken).finally(() => {
-        if (this.offlineFlights.get(flightKey) === flight) this.offlineFlights.delete(flightKey);
-      });
-      this.offlineFlights.set(flightKey, flight);
-    }
+    // Shopify refresh tokens are single-use. Reads and owner approvals queue on one chain per shop and generation,
+    // so a second caller sees the rotated token instead of spending the old one and triggering revocation cleanup.
+    const flightKey = `${shop}:${generation}`;
+    const previous = this.offlineFlights.get(flightKey);
+    const flight: Promise<Installation | undefined> = (previous ? previous.catch(() => undefined) : Promise.resolve(undefined))
+      .then(() => this.obtainOffline(shop, generation, sessionToken));
+    this.offlineFlights.set(flightKey, flight);
+    flight.finally(() => { if (this.offlineFlights.get(flightKey) === flight) this.offlineFlights.delete(flightKey); }).catch(() => undefined);
     const installation = await flight;
     if (!installation || !sessionToken) return installation;
     // Only a fresh owner pairing approval extends retained installation credentials.

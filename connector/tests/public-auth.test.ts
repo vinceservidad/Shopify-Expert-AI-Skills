@@ -236,6 +236,30 @@ test('store-wide refresh is single-flight and a concurrent uninstall wins over r
   }
 });
 
+test('a read and an owner approval share one refresh, so a single-use refresh token is never spent twice', async () => {
+  const f = await setup();
+  try {
+    const a = await f.begin(); await f.approve(a); const ta = await f.complete(a);
+    const key = `installation:${shopA}`, installation = f.store.get<Record<string, unknown>>(key)!;
+    f.store.put(key, { ...installation, expiresAt: Date.now() - 1 }, 3600, shopA);
+    let refreshes = 0;
+    // Shopify rotates refresh tokens: a second use of the same token is rejected as a revoked connection.
+    f.hook(async body => {
+      if (body.grant_type !== 'refresh_token') return undefined;
+      if (++refreshes > 1) return json({ error: 'invalid_request' }, 401);
+      await new Promise(resolve => setTimeout(resolve, 100)); return undefined;
+    });
+    const b = await f.begin('Synthetic Claude client');
+    const review = await (await f.post('/app/pairing/inspect', { pairing_code: b.code })).json() as { review_token: string };
+    const [read, approval] = await Promise.all([f.auth.connection(ta.tokens.access_token),
+      f.post('/app/pairing/approve', { pairing_code: b.code, review_token: review.review_token })]);
+    assert.equal(refreshes, 1);
+    assert.equal(read?.shop, shopA); assert.equal(approval.status, 200, await approval.clone().text());
+    assert.equal(f.store.get<{ id: string }>(key)?.id, installation.id);
+    assert.equal(f.store.listByShop(shopA, 'grant:').length, 2);
+  } finally { await f.close(); }
+});
+
 test('exchange errors are sanitized and a failed approval can be reviewed and retried', async () => {
   const f = await setup();
   try {

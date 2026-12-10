@@ -4,6 +4,13 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Connector: shared store token refresh (2026-12-10)
+
+- Fix a race in the signed-in connector: a store read and an owner pairing
+  approval could refresh the same single-use Shopify token at once. The losing
+  refresh was treated as a revoked connection and deleted every connection for
+  the store. Both now wait on one refresh per store.
+
 ### Prompt audit fixes
 
 - Fix stale facts and cross-file conflicts found by a prompt audit: the daily
