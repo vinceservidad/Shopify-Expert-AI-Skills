@@ -2,15 +2,23 @@
 
 ## Current setup: Workers Builds from GitHub (since November 26, 2026)
 
-Every push to `feat/cloudflare-hosted-mcp` on GitHub, including a merged pull
-request, builds and deploys the guide Worker `mkt-skills-shopify-guide`
-(`mktskills.com/shopify-va*`) through Cloudflare Workers Builds. Nobody needs to
-run a deploy by hand.
+Every push to `main` on GitHub, including a merged pull request, builds and
+deploys two Workers through Cloudflare Workers Builds. Nobody needs to run a
+deploy by hand. Until December 10, 2026, both builds watched
+`feat/cloudflare-hosted-mcp`; they moved to `main` after PR #8 merged.
+
+| Worker | Serves | Deploy command |
+| --- | --- | --- |
+| `mkt-skills-shopify-guide` | `mktskills.com/shopify-va*` | `npm run guide:deploy` |
+| `mkt-skills-shopify-preview` | `shopify-mcp.mktskills.com` | `npm run worker:public:deploy` |
+
+The guide build uses these settings. The connector build uses the same ones
+with its own deploy command.
 
 | Setting | Value |
 | --- | --- |
 | Repository | GitHub `vinceservidad/Shopify-Expert-AI-Skills`, through the Cloudflare GitHub app |
-| Branch | `feat/cloudflare-hosted-mcp` only |
+| Branch | `main` only |
 | Root directory | `connector` |
 | Build command | `npm ci && npm run typecheck && npm test` |
 | Deploy command | `npm run guide:deploy` |
@@ -23,7 +31,9 @@ in an emergency, run `cd connector && npm ci && npm run guide:deploy` from a
 machine signed in to the account with `npx wrangler login`.
 
 The first Workers Builds run (build `d2167d89`, commit `0598b76`) passed all 60
-tests and deployed version `bb17f380`.
+tests and deployed version `bb17f380`. The first builds from `main` (guide build
+`20b5bf8d`, connector build `c265f487`, December 10, 2026) deployed guide version
+`390f9914` and connector version `c39b6cdf`.
 
 ## Earlier setup: Cloudflare Artifacts mirror (retired)
 
