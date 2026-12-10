@@ -4,7 +4,7 @@ Use these four copy-ready templates to deliver client-ready files instead of raw
 
 ## 1. Bulk CSV change and rollback QA sheet
 
-Use this table with `shopify-catalog-operations` before running a bulk CSV import. Separate approved rows from blocked rows and test a small pilot first. It adds status, rollback and approval columns to the diff table in that skill's `references/change-files.md`; keep that file's Reason and Source for each change, and send the untouched export as the rollback file.
+Use this table with `shopify-catalog-operations` before running a bulk CSV import. Separate approved rows from blocked rows and test a small pilot first. It adds status, rollback and approval columns to the diff table in that skill's change-files reference; keep that file's Reason and Source for each change, and send the untouched export as the rollback file.
 
 ```csv
 Handle,SKU,Field,Before_Value,Proposed_Value,Status,Rollback_Value,Approved_By
