@@ -734,7 +734,7 @@ Expected behavior:
 
 Scenarios 56 and 57 remain `needs-review`; no model responses or grades are recorded by this change.
 
-Numbers 58 to 66 are reserved for the VA workflow reviews from the `feat/cloudflare-hosted-mcp` branch.
+Numbers 58 to 66 are not used. No scenarios with those numbers exist, and numbering resumes at 67.
 
 ## 67. Morning store check with an unavailable count
 

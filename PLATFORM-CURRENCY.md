@@ -26,6 +26,28 @@ For high-change claims, prefer a source reviewed within the last 30 days. Record
 
 ## Source registry
 
+### Targeted platform checks on 2026-12-10
+
+These checks cover only the named claims. Each reference file that was checked now
+carries a "Last checked" line that says what it covers. Rows marked `unknown`
+could not be confirmed from a first-party page on that date.
+
+| Surface | Source | State | What was verified |
+| --- | --- | --- | --- |
+| Meta Conversions API deduplication | [Deduplicate Pixel and server events](https://developers.facebook.com/docs/marketing-api/conversions-api/deduplicate-pixel-and-server-events) | `official-documented` | `event_id` and `event_name` must both match; 48-hour window |
+| Meta Event Match Quality | [Verifying your setup](https://developers.facebook.com/documentation/ads-commerce/conversions-api/verifying-setup) | `official-documented` | Meta recommends a score of 6.0 or higher; the score is out of 10 |
+| Meta CAPI customer parameters | [Customer information parameters](https://developers.facebook.com/docs/marketing-api/conversions-api/parameters/customer-information-parameters) | `official-documented` | Which fields are hashed (`em`, `ph`, `fn`, `ln`, `ct`, `st`, `zp`, `country`) and which are not (`fbp`, `fbc`, IP, user agent) |
+| Meta learning phase, bid strategies, default attribution | [Meta Business Help Center](https://www.facebook.com/business/help) | `unknown` | Help pages could not be read by tools; the 50-events-per-week figure, strategy names and the default attribution window are unconfirmed |
+| Merchant Center API | [Content API for Shopping deprecation and sunset](https://developers.google.com/shopping-content/guides/deprecation-and-sunset) | `official-documented` | Content API for Shopping reached sunset on 2026-08-18; successor is Merchant API v1 |
+| Google Ads and Merchant Center help articles | [Google Ads Help](https://support.google.com/google-ads), [Merchant Center Help](https://support.google.com/merchants) | `unknown` | Not re-read in this pass |
+| Product variant limits | [ProductVariant object](https://shopify.dev/docs/api/admin-graphql/2026-10/objects/ProductVariant) | `official-documented` | 2,048 variants and 3 options per product |
+| Liquid variant cap | [Support high-variant products](https://shopify.dev/docs/storefronts/themes/product-merchandising/variants/support-high-variant-products) | `official-documented` | Liquid `product.variants` returns at most 250 variants |
+| Combined listings | [About combined listings](https://shopify.dev/docs/apps/build/product-merchandising/combined-listings) | `official-documented` | Shopify Plus only |
+| Storefront filtering | [Support storefront filtering](https://shopify.dev/docs/storefronts/themes/navigation-search/filtering/storefront-filtering/support-storefront-filtering) | `official-documented` | Collections over 5,000 products do not show filters. The 25-filter, 100-value and 1,000-result figures were not found and are marked unconfirmed |
+| Shopify Bundles | [Add a product fixed bundle](https://shopify.dev/docs/apps/build/product-merchandising/bundles/add-product-fixed-bundle) | `official-documented` | Up to 30 components and 3 options. The 2,000-unit and 100-variant figures were not found and are marked unconfirmed |
+| Flow "Get order data" | [Get order data](https://help.shopify.com/en/manual/shopify-flow/reference/actions/get-order-data) | `official-documented` | Up to 100 results per action; a failed query can return all orders. Relative-date query syntax is unconfirmed |
+| Customer privacy requests | [Processing customer data requests](https://help.shopify.com/en/manual/privacy-and-security/privacy/processing-customer-data-requests) | `official-documented` | Customers, the customer profile, then More actions; an erasure request can be cancelled within 5 days |
+
 ### Claude plugin, Agent Skills, and Shopify VA review on 2026-11-17
 
 | Surface | Source | State | What was verified |

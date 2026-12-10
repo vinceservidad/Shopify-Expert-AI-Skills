@@ -177,9 +177,11 @@ separate from using the research plugin. The connected journey would be:
 3. Ask a task in plain language. The assistant can request workflow instructions
    and authorized store evidence through the connection.
 
-**This hosted service is not deployed yet.** No public connector URL is available
-from this repository. Deployment and native client sign-in remain to be verified;
-see the [developer hosting guide](plugin-and-connector.md#hosted-oauth-connector).
+**The hosted store connector is running, but public sign-in is not open yet.**
+It is waiting for Shopify App Store review, so this repository does not publish
+its URL for general use. The no-login skills link in the README works now and
+needs no store. See the
+[developer hosting guide](plugin-and-connector.md#hosted-oauth-connector).
 The GitHub repository URL cannot be used as a connector endpoint.
 
 The server implements discovery of the 19 workflows and Markdown references.

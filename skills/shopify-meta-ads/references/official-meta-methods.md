@@ -1,5 +1,7 @@
 # Official Meta Methods Playbook for Shopify
 
+Last checked: 2026-12-10. Meta Business Help pages could not be read on that date, so confirm learning phase, bid strategy, attribution and placement facts in Meta Ads Manager before use.
+
 Use this playbook alongside [campaign-framework.md](campaign-framework.md), [optimization-rules.md](optimization-rules.md), and [advantage-plus-capi.md](advantage-plus-capi.md). Confirm exact labels inside the live account because Meta renames controls periodically.
 
 Official references:

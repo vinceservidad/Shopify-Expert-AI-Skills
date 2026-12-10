@@ -1,5 +1,7 @@
 # Meta Advantage+ Shopping & Conversions API (CAPI) Playbook
 
+Last checked: 2026-12-10 for Conversions API deduplication, Event Match Quality and customer parameters (sources linked below). Confirm other claims in Meta Ads Manager before use.
+
 Official starting points:
 - <https://help.shopify.com/en/manual/online-sales-channels/facebook-instagram-by-meta> (Facebook and Instagram by Meta channel)
 - <https://www.facebook.com/business/help/2041148702652965> (Conversions API overview)
@@ -15,9 +17,9 @@ Use this playbook when auditing Meta Advantage+ Shopping Campaigns (ASC / Advant
   - Avoid running a second manual Pixel or duplicate GTM Meta tag firing the same `Purchase` event unless event deduplication is explicitly verified.
 - Event deduplication (`event_id`):
   - In Meta Events Manager under Overview, inspect `Purchase`, `InitiateCheckout`, `AddToCart`, and `ViewContent` for Connection Method (`Browser • Server`) and Deduplication.
-  - Confirm `event_id` matches across browser and server pairs so Meta deduplicates rather than double-counting conversions.
+  - Confirm `event_id` and `event_name` match across browser and server pairs so Meta deduplicates rather than double-counting conversions.
 - Event Match Quality (EMQ):
-  - Check Purchase EMQ in Events Manager. Aim for 6.0+ (Good or Great) on `Purchase` by passing consented hashed contact fields (`em`, `ph`, `fn`, `ln`) and location fields (`ct`, `st`, `zp`, `country`). Also pass session identifiers (`external_id`, `fbp`, `fbc`) along with `client_ip_address` and `client_user_agent`.
+  - Check Purchase EMQ in Events Manager. Meta typically recommends 6.0 or higher on `Purchase` by passing consented hashed contact fields (`em`, `ph`, `fn`, `ln`) and location fields (`ct`, `st`, `zp`, `country`). Also pass session identifiers (`external_id`, `fbp`, `fbc`) along with `client_ip_address` and `client_user_agent`.
   - Verify `value`, `currency`, `content_ids` (matching catalog SKU, variant, or item group IDs), and `content_type` (`product` or `product_group`) on `ViewContent`, `AddToCart`, and `Purchase` so Advantage+ catalog ads match products accurately.
 - Consent and domain verification: confirm Meta Business Manager domain verification is active and customer privacy or cookie consent behavior in EEA, UK, and US states aligns with Shopify Customer Privacy settings.
 
@@ -46,7 +48,7 @@ Plan creative volume around distinct concepts, formats, and buyer motivations (t
 
 ## 4. Attribution and Shopify reconciliation checks
 
-- Compare Meta's default 7-day click and 1-day view setting against 1-day click and 7-day click breakdowns. Large view-through inflation often signals remarketing overlap with branded search or email and SMS flows.
+- Compare Meta's default 7-day click and 1-day view setting (confirm in Meta Ads Manager before use) against 1-day click and 7-day click breakdowns. Large view-through inflation often signals remarketing overlap with branded search or email and SMS flows.
 - Reconcile Meta attributed revenue against Shopify total net sales, new-customer revenue, MER (total revenue divided by total ad spend), and UTM-tagged orders. Never sum Meta ROAS, Google ROAS, and Klaviyo revenue as realized store revenue.
 
 ## 5. Verification before closing

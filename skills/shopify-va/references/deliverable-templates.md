@@ -15,7 +15,7 @@ Checklist before running the full import:
 
 - Export a full timestamped backup CSV from Shopify Admin first.
 - Keep `READY_FOR_PILOT` rows and `BLOCKED` rows in separate sheets so blank cells never overwrite live stock or prices.
-- Test 2 to 5 pilot handles, reopen them in Shopify Admin, and confirm channel visibility before importing the rest.
+- Run a small representative pilot that covers every transformation path and high-risk field. Reopen those products in Shopify Admin and confirm channel visibility before importing the rest.
 
 ## 2. Launch and BFCM readiness checklist
 

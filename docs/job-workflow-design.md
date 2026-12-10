@@ -46,7 +46,7 @@ MEASURE LATER: <only if relevant, metric/baseline/window/owner>
 3. Obtain approved product specifications, copy claims, variants, SKUs, prices, inventory, media and shipping/returns rules. Missing facts block dependent fields.
 4. Draft accurate titles, descriptions, variant data, images/alt text, metadata, page copy, and collection placement only where applicable.
 5. QA product truth, variants, media, availability, policy compatibility, channels, mobile presentation and protected fields.
-6. Save a draft or implement the **exact approved scope** through an actually available write-capable integration. Otherwise deliver an implementation-ready draft and state it has **not** been published.
+6. Save an inactive draft only with separate authority to save inactive records, or implement the **exact approved scope** through an actually available write-capable integration. Otherwise deliver an unsaved implementation-ready draft and state it has **not** been saved or published.
 7. Re-open authoritative Shopify state after any action; distinguish draft, saved, published, live, and verified. Document exceptions and rollback.
 8. After an appropriate baseline and measurement period, consider SEO/CRO or sales optimization. Do not call the launch successful based on a save confirmation.
 

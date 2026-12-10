@@ -45,7 +45,7 @@ Each lens has an owner. Use the specialist's method and evidence rules for findi
 | Theme and performance | Does the theme block tasks or slow key templates? | `shopify-theme-development` | |
 | Operations and support | Can fulfillment, returns, and support sustain more volume? | `shopify-order-operations`, `shopify-support`, `shopify-flow-automation` | |
 
-Business-level priority across lenses belongs to this mode unless Marketing Skills `growth-strategy` is installed, in which case hand it the reconciled findings and let it own the cross-business priority. Paid-media scaling recommendations must pass Marketing Skills `optimization-scaling` gates when available; otherwise recommend no spend increase until measurement, economics, and conversion fundamentals are verified.
+Business-level priority across lenses belongs to this mode unless Marketing Skills `growth-strategy` is installed, in which case hand it the reconciled findings and let it own the cross-business priority. Paid-media scaling recommendations must pass the scaling gates in `shopify-meta-ads` and `shopify-google-ads`. Marketing Skills `optimization-scaling` adds optional depth when installed; it does not replace those gates. If any gate fails or cannot be verified, recommend no spend increase until measurement, economics, and conversion fundamentals are verified.
 
 Do not run every lens by reflex. Run the lenses the evidence makes plausible and record skipped lenses with the reason.
 

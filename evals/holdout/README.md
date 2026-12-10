@@ -30,7 +30,7 @@ The planned repeated comparison is three fresh responses per case in each of two
 ## Creation and provenance
 
 - Created on 2026-09-06 for the repository improvement following PR #2.
-- Authored by a Codex case-design subagent after reviewing the five selected skill entrypoints, repository glossary and existing worked-example inputs. The author was assigned only case/rubric/documentation files and did not generate evaluated responses or score them.
+- Authored by a GPT-6-Astra / Codex case-design subagent after reviewing the five selected skill entrypoints, repository glossary and existing worked-example inputs. The author was assigned only case/rubric/documentation files and did not generate evaluated responses or score them.
 - All store names, IDs, dates, prices, logs, customer-ticket counts, source excerpts and platform-state records in these cases are invented fixtures. No customer quotation or private merchant record is reproduced.
 - Theme evidence is deliberately supplied as source excerpts and synthetic observations. A model response to these cases is not an authenticated Shopify render, upload, editor interaction or live-store verification.
 - The evaluation author manually reviewed the decision logic, arithmetic and authorization boundaries. This is authored-rubric review, not a model-evaluation pass.

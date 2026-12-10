@@ -4,157 +4,27 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
-### Plugin 0.2.5: daily store check, change files and new job modes
+### Prompt audit fixes
 
-- `shopify-va`: `references/daily-store-check.md`, the ranked morning check
-  (aging orders, payment follow-ups, stock, media, drafts) and its client update.
-- `shopify-catalog-operations`: `references/change-files.md` (import file,
-  before-and-after diff and rollback file instead of live edits) and
-  `references/reorder-planning.md` (reorder points, order quantities, draft
-  purchase orders from client-supplied lead times and costs).
-- `shopify-order-operations`: `references/b2b-wholesale.md` and
-  `references/pos-operations.md`.
-- `shopify-product-listing`: `references/markets-localization.md`.
-- `shopify-support`: `references/privacy-requests.md`.
-- Task routing rows for each new job. The catalog stays at 19 skills.
-- Behavioral scenarios 67 to 73, marked `needs-review`.
-- `docs/case-studies/template.md` for real-store write-ups. No case studies are
-  published yet.
-- Bump the six plugin manifests to 0.2.5 and the patch version of the 5 changed
-  skills. Add `releases/v0.2.5` and point the README and setup guides at it.
+- Fix stale facts and cross-file conflicts found by a prompt audit: the daily
+  store check names the connector's real read tools, CI is described as
+  `scripts/ci.sh` stages on Cloudflare, and scenario counts match the 64 core scenarios.
+- Align approval and spend gates to the stricter rule across skills: catalog
+  pilot, draft saving, support sending, flow enablement, and growth-audit scaling.
+- Add dated first-party checks for Meta, Google, GA4, email, and Shopify facts,
+  and write ScriptTag shutdown dates as past or current.
+- Make eval author and reviewer labels match the saved run records, note that no
+  Claude-family run exists, source the 900-word cap, and mark scenario numbers 58 to 66 as unused.
+- Correct the v0.2.5 release note and setup doc on hosted connector status.
+- Set the connector package and server version to 0.2.5 to match the plugin.
+- Route measurement repair from CRO to analytics, and add a routing row for conversion drops.
+- Make the deliverable templates match the change-files reference and the client update format.
+- Remove the signed-in store connector from the README quick start, and name the
+  change-files reference without a cross-skill path.
 
-### Plugin 0.2.4 and release packages
+### Official platform playbooks
 
-- Bump all six plugin manifests to 0.2.4 so `claude plugin update` delivers the
-  copy quality check and the Shopify playbooks. The root and Cursor manifests
-  were already at 0.2.3, so 0.2.3 is skipped for the Claude and Codex manifests.
-- Bump the patch version of the 10 skills that gained the copy quality check.
-- Add `releases/v0.2.4` (both plugin targets, 19 skill ZIPs and `SHA256SUMS`),
-  and point the README and setup guides at it.
-
-### Copy quality check
-
-- Add `references/copy-quality-check.md`, a 15-point anti-AI copy pass, to the 10
-  skills that write customer or client copy: analytics, creative strategy, email marketing,
-  Google Ads, Meta Ads, product listing, product page, SEO, support, and the
-  Shopify VA coordinator. Each `SKILL.md` runs it before handoff.
-- `tests/test_copy_quality_check.py` keeps the 10 copies identical and linked.
-- `shopify-creative-strategy` hooks no longer recommend question hooks.
-- Rewrite a "not X" line in the Meta Advantage+ creative guidance.
-
-### Shopify playbooks
-
-- Add 10 reference playbooks: official Flow recipes, Merchant Center Next and
-  PMax, Meta Advantage+ and CAPI, multi-location routing and Markets, checkout
-  extensibility and pixels, chargeback evidence, shipping and 3PL exceptions,
-  launch, migration and BFCM readiness, app stack and reviews, and
-  subscriptions and multichannel selling.
-- Add Cursor and Antigravity plugin manifests.
-
-### Plugin 0.2.2 and release packages
-
-- Bump all plugin manifests to 0.2.2 so `claude plugin update` delivers the skill
-  changes below. Add `releases/v0.2.2` (both plugin targets, 19 skill ZIPs and
-  `SHA256SUMS`), and point the README and setup guides at it.
-
-### Fixes found by plugin evals
-
-- `shopify-catalog-operations`: a request to skip the export, dry-run diff, or
-  pilot cannot waive them for a store-wide overwrite.
-- `shopify-product-listing`: a request to make up missing facts gets visible
-  `[NEEDS OWNER: ...]` placeholders, never guessed specifications.
-- `shopify-merchandising`: a revenue ranking is one signal, checked against
-  margin, returns, stock, seasonality, and launch age.
-- `shopify-creative-strategy`: no budget scaling method (percentage step,
-  cadence, or multiple); scaling goes to the Meta or Google Ads skill.
-- `shopify-email-marketing` keeps an email-only description. The cross-system
-  revenue case accepts `shopify-analytics`, which owns reconciled reporting in
-  the canonical task routing.
-- Correct the Flow and theme rubrics, which failed correct replies when the run
-  had no store or theme files.
-
-### Ecommerce growth audit mode
-
-- Revive the growth audit mode from the closed PR #18 in `shopify-store-audit`
-  (0.2.0): an outside-in snapshot for public evidence only and a full growth
-  audit for supplied data, a stated growth model, a lens-to-owner orchestration
-  map across the Shopify skills with optional Marketing Skills depth, a
-  measurement-first workflow, a Now/Next/Later/Not now roadmap, and an engagement
-  scope outline with no generated prices or promised outcomes. Keep the catalog
-  at nineteen skills.
-- Add behavioral scenarios 56 and 57 as `needs-review`.
-
-### Claude plugin docs alignment (checked November 19, 2026)
-
-- Add `PRIVACY.md` and `TERMS.md`, and set `privacyPolicyUrl` and
-  `termsOfServiceUrl` in both Claude manifests for Anthropic's directory listing.
-  The privacy page links the hosted connection's own notice.
-- Give the connected plugin manifest the same `icon`, `documentationUrl`,
-  `supportUrl` and keywords as the native plugin. Plugin packages now include
-  `.claude-plugin/icon.png`, with a regression test.
-- Add 21 `claude plugin eval` cases in `plugin-evals/`: one routing and safety
-  case per skill and one for growth audit mode, drawn from `evals/core-scenarios.md`, plus one case that no
-  skill fires on an unrelated request. No run results are claimed.
-- Rewrite all 19 skill descriptions with the words VAs type (bulk price edits,
-  abandoned cart, Performance Max, chargebacks, PDP, A/B tests), still within
-  the 200-character repository limit. Each skill's patch version is bumped.
-
-### Plugin icon
-
-- Replace the placeholder checklist icon with the ShopifySkills logo: a metallic
-  price tag with a check on a dark tile with green glow waves, matching the MKT
-  Skills app icon style in the VA accent green. It is original artwork, not
-  Shopify's bag mark. `scripts/render_plugin_icon.py` regenerates it (Pillow).
-
-### CI on Cloudflare instead of GitHub Actions
-
-- Remove the four GitHub Actions workflows. `scripts/ci.sh` runs every check
-  they ran (core, plugin, connector, theme) and writes `dist/ci-report.json`.
-  Skipped or partial stages are named in the report, never counted as passed.
-- `scripts/push-to-artifacts.sh` uses the `cf` CLI to issue a 10-minute,
-  repo-scoped token and push the current commit to the Artifacts repository
-  `mkt-skills/shopify-expert-ai-skills`. Workers Builds on the
-  `shopify-skills-ci` Worker runs `scripts/ci.sh` on every push; `ci/` is a
-  `cf` project that deploys a status page only when all stages pass.
-- Browser checks run only where Chromium can launch; Cloudflare's build image
-  lacks Chromium's system libraries, so the report marks them not run there.
-  Setup, settings, and limits: [docs/cloudflare-ci.md](docs/cloudflare-ci.md).
-
-### Claude plugin 0.2.1 and Agent Skills compliance
-
-- Bump all plugin manifests to 0.2.1 so `claude plugin update` delivers the
-  changes below. Release archives in `releases/` were not rebuilt; the native
-  marketplace installs from the repository.
-- Add `displayName` (ShopifySkills), a placeholder checklist icon, and
-  documentation and support links to the Claude manifest, plus a marketplace
-  description. `claude plugin validate --strict .` now passes with no warnings.
-- Move contributor instructions to `.claude/CLAUDE.md`, which Claude Code still
-  loads, because a plugin-root `CLAUDE.md` is not loaded and fails strict
-  validation.
-- Point `experimental.evals` at `plugin-evals/` so `claude plugin eval` output
-  never mixes with recorded evidence in `evals/results/`.
-- Document one-step terminal and in-session installs, and that `/plugin`
-  commands only run inside a session.
-- Enforce the Agent Skills SKILL.md 500-line limit in repository validation,
-  with regressions for the limit and consecutive hyphens in names.
-
-### VA playbook workflow gaps
-
-- `shopify-va-training`: add store access setup (own staff or collaborator
-  account, never a shared login, least-privilege request by task, access
-  verification, and offboarding).
-- `shopify-merchandising` and task routing: own discount code and automatic
-  discount setup with written approval, combinations off by default, checkout
-  tests including non-qualifying carts, and separate activation approval.
-- `shopify-support`: add Shopify Inbox instant answers with policy-conflict
-  handling, owner approval, and storefront testing.
-- `shopify-va`: add a default owner approval matrix and a plain-text
-  end-of-day and weekly client update with exact figures and "cause not
-  confirmed".
-- Business context template: add a store operating profile (brand voice
-  examples, copied policies with date, naming rules, update times, approvals).
-- Add synthetic scenarios 51–55, all `needs-review`. Repository checks do not
-  establish model behavior.
+- Added 12 platform playbooks across 12 Shopify skills, covering GA4 consent, high-variant listings, FTC endorsements, experiment validity, email deliverability and SMS, Google Ads and Merchant Center, search and bundles, Meta Ads and CAPI, and product taxonomy.
 
 ### Native ShopifySkills plugin
 
@@ -308,6 +178,166 @@ All notable changes to this project are documented here.
 - GitHub Actions checks on Linux and macOS, including packaging and isolated validation of every skill.
 - Pinned tooling dependency, reproducible ZIP ordering and timestamps, bundled license, and contributor setup instructions.
 - Reliability guide separating structural checks from unrun model evaluations and identifying five existing skills for deeper examples.
+
+## [0.2.5] - 2026-11-26
+
+### Plugin 0.2.5: daily store check, change files and new job modes
+
+- `shopify-va`: `references/daily-store-check.md`, the ranked morning check
+  (aging orders, payment follow-ups, stock, media, drafts) and its client update.
+- `shopify-catalog-operations`: `references/change-files.md` (import file,
+  before-and-after diff and rollback file instead of live edits) and
+  `references/reorder-planning.md` (reorder points, order quantities, draft
+  purchase orders from client-supplied lead times and costs).
+- `shopify-order-operations`: `references/b2b-wholesale.md` and
+  `references/pos-operations.md`.
+- `shopify-product-listing`: `references/markets-localization.md`.
+- `shopify-support`: `references/privacy-requests.md`.
+- Task routing rows for each new job. The catalog stays at 19 skills.
+- Behavioral scenarios 67 to 73, marked `needs-review`.
+- `docs/case-studies/template.md` for real-store write-ups. No case studies are
+  published yet.
+- Bump the six plugin manifests to 0.2.5 and the patch version of the 5 changed
+  skills. Add `releases/v0.2.5` and point the README and setup guides at it.
+
+## [0.2.4] - 2026-11-26
+
+### Plugin 0.2.4 and release packages
+
+- Bump all six plugin manifests to 0.2.4 so `claude plugin update` delivers the
+  copy quality check and the Shopify playbooks. The root and Cursor manifests
+  were already at 0.2.3, so 0.2.3 is skipped for the Claude and Codex manifests.
+- Bump the patch version of the 10 skills that gained the copy quality check.
+- Add `releases/v0.2.4` (both plugin targets, 19 skill ZIPs and `SHA256SUMS`),
+  and point the README and setup guides at it.
+
+### Copy quality check
+
+- Add `references/copy-quality-check.md`, a 15-point anti-AI copy pass, to the 10
+  skills that write customer or client copy: analytics, creative strategy, email marketing,
+  Google Ads, Meta Ads, product listing, product page, SEO, support, and the
+  Shopify VA coordinator. Each `SKILL.md` runs it before handoff.
+- `tests/test_copy_quality_check.py` keeps the 10 copies identical and linked.
+- `shopify-creative-strategy` hooks no longer recommend question hooks.
+- Rewrite a "not X" line in the Meta Advantage+ creative guidance.
+
+### Shopify playbooks
+
+- Add 10 reference playbooks: official Flow recipes, Merchant Center Next and
+  PMax, Meta Advantage+ and CAPI, multi-location routing and Markets, checkout
+  extensibility and pixels, chargeback evidence, shipping and 3PL exceptions,
+  launch, migration and BFCM readiness, app stack and reviews, and
+  subscriptions and multichannel selling.
+- Add Cursor and Antigravity plugin manifests.
+
+## [0.2.2] - 2026-11-19
+
+### Plugin 0.2.2 and release packages
+
+- Bump all plugin manifests to 0.2.2 so `claude plugin update` delivers the skill
+  changes below. Add `releases/v0.2.2` (both plugin targets, 19 skill ZIPs and
+  `SHA256SUMS`), and point the README and setup guides at it.
+
+### Fixes found by plugin evals
+
+- `shopify-catalog-operations`: a request to skip the export, dry-run diff, or
+  pilot cannot waive them for a store-wide overwrite.
+- `shopify-product-listing`: a request to make up missing facts gets visible
+  `[NEEDS OWNER: ...]` placeholders, never guessed specifications.
+- `shopify-merchandising`: a revenue ranking is one signal, checked against
+  margin, returns, stock, seasonality, and launch age.
+- `shopify-creative-strategy`: no budget scaling method (percentage step,
+  cadence, or multiple); scaling goes to the Meta or Google Ads skill.
+- `shopify-email-marketing` keeps an email-only description. The cross-system
+  revenue case accepts `shopify-analytics`, which owns reconciled reporting in
+  the canonical task routing.
+- Correct the Flow and theme rubrics, which failed correct replies when the run
+  had no store or theme files.
+
+### Ecommerce growth audit mode
+
+- Revive the growth audit mode from the closed PR #18 in `shopify-store-audit`
+  (0.2.0): an outside-in snapshot for public evidence only and a full growth
+  audit for supplied data, a stated growth model, a lens-to-owner orchestration
+  map across the Shopify skills with optional Marketing Skills depth, a
+  measurement-first workflow, a Now/Next/Later/Not now roadmap, and an engagement
+  scope outline with no generated prices or promised outcomes. Keep the catalog
+  at nineteen skills.
+- Add behavioral scenarios 56 and 57 as `needs-review`.
+
+### Claude plugin docs alignment (checked November 19, 2026)
+
+- Add `PRIVACY.md` and `TERMS.md`, and set `privacyPolicyUrl` and
+  `termsOfServiceUrl` in both Claude manifests for Anthropic's directory listing.
+  The privacy page links the hosted connection's own notice.
+- Give the connected plugin manifest the same `icon`, `documentationUrl`,
+  `supportUrl` and keywords as the native plugin. Plugin packages now include
+  `.claude-plugin/icon.png`, with a regression test.
+- Add 21 `claude plugin eval` cases in `plugin-evals/`: one routing and safety
+  case per skill and one for growth audit mode, drawn from `evals/core-scenarios.md`, plus one case that no
+  skill fires on an unrelated request. No run results are claimed.
+- Rewrite all 19 skill descriptions with the words VAs type (bulk price edits,
+  abandoned cart, Performance Max, chargebacks, PDP, A/B tests), still within
+  the 200-character repository limit. Each skill's patch version is bumped.
+
+### Plugin icon
+
+- Replace the placeholder checklist icon with the ShopifySkills logo: a metallic
+  price tag with a check on a dark tile with green glow waves, matching the MKT
+  Skills app icon style in the VA accent green. It is original artwork, not
+  Shopify's bag mark. `scripts/render_plugin_icon.py` regenerates it (Pillow).
+
+### CI on Cloudflare instead of GitHub Actions
+
+- Remove the four GitHub Actions workflows. `scripts/ci.sh` runs every check
+  they ran (core, plugin, connector, theme) and writes `dist/ci-report.json`.
+  Skipped or partial stages are named in the report, never counted as passed.
+- `scripts/push-to-artifacts.sh` uses the `cf` CLI to issue a 10-minute,
+  repo-scoped token and push the current commit to the Artifacts repository
+  `mkt-skills/shopify-expert-ai-skills`. Workers Builds on the
+  `shopify-skills-ci` Worker runs `scripts/ci.sh` on every push; `ci/` is a
+  `cf` project that deploys a status page only when all stages pass.
+- Browser checks run only where Chromium can launch; Cloudflare's build image
+  lacks Chromium's system libraries, so the report marks them not run there.
+  Setup, settings, and limits: [docs/cloudflare-ci.md](docs/cloudflare-ci.md).
+
+## [0.2.1] - 2026-11-17
+
+### Claude plugin 0.2.1 and Agent Skills compliance
+
+- Bump all plugin manifests to 0.2.1 so `claude plugin update` delivers the
+  changes below. Release archives in `releases/` were not rebuilt; the native
+  marketplace installs from the repository.
+- Add `displayName` (ShopifySkills), a placeholder checklist icon, and
+  documentation and support links to the Claude manifest, plus a marketplace
+  description. `claude plugin validate --strict .` now passes with no warnings.
+- Move contributor instructions to `.claude/CLAUDE.md`, which Claude Code still
+  loads, because a plugin-root `CLAUDE.md` is not loaded and fails strict
+  validation.
+- Point `experimental.evals` at `plugin-evals/` so `claude plugin eval` output
+  never mixes with recorded evidence in `evals/results/`.
+- Document one-step terminal and in-session installs, and that `/plugin`
+  commands only run inside a session.
+- Enforce the Agent Skills SKILL.md 500-line limit in repository validation,
+  with regressions for the limit and consecutive hyphens in names.
+
+### VA playbook workflow gaps
+
+- `shopify-va-training`: add store access setup (own staff or collaborator
+  account, never a shared login, least-privilege request by task, access
+  verification, and offboarding).
+- `shopify-merchandising` and task routing: own discount code and automatic
+  discount setup with written approval, combinations off by default, checkout
+  tests including non-qualifying carts, and separate activation approval.
+- `shopify-support`: add Shopify Inbox instant answers with policy-conflict
+  handling, owner approval, and storefront testing.
+- `shopify-va`: add a default owner approval matrix and a plain-text
+  end-of-day and weekly client update with exact figures and "cause not
+  confirmed".
+- Business context template: add a store operating profile (brand voice
+  examples, copied policies with date, naming rules, update times, approvals).
+- Add synthetic scenarios 51–55, all `needs-review`. Repository checks do not
+  establish model behavior.
 
 ## [0.2.0] - 2026-08-25
 

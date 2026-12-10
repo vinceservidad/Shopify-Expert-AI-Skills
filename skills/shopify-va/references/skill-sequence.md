@@ -14,7 +14,7 @@ Follow this dependency order when launching a new store, adding a product line, 
 | 2 | Target and product truth | `shopify-product-listing`, `shopify-catalog-operations`, `shopify-merchandising` | Lock confirmed product specs, SKU and variant structure, stock counts, collections, and bundles. |
 | 3 | Storefront and tracking | `shopify-product-page`, `shopify-theme-development`, `shopify-store-audit`, `shopify-cro` | Fix mobile product page clarity, Checkout Extensibility, Web Pixels, and page speed before sending paid traffic. |
 | 4 | Operations and guardrails | `shopify-order-operations`, `shopify-flow-automation`, `shopify-support`, `shopify-va-training` | Verify shipping profiles, 3PL routing, fraud holds, return rules, and staff checklists before order volume spikes. |
-| 5 | Retention and organic discovery | `shopify-email-marketing`, `shopify-seo` | Turn on welcome, abandoned cart, and post-purchase flows plus collection and product SEO so traffic does not leak. |
+| 5 | Retention and organic discovery | `shopify-email-marketing`, `shopify-seo` | Prepare and test welcome, abandoned cart, and post-purchase flows, and turn them on only after the owner approves. Add collection and product SEO so traffic does not leak. |
 | 6 | Creative and paid acquisition | `shopify-creative-strategy`, `shopify-google-ads`, `shopify-meta-ads` | Build review-backed ad angles, Merchant Center feeds, and Advantage+ campaigns after tracking and margins pass. |
 | 7 | Reconcile, measure, and iterate | `shopify-analytics`, `shopify-va` | Reconcile Shopify net sales, refunds, and profit after ad spend, then return to the earliest bottleneck. |
 

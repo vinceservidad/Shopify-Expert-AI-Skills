@@ -1,9 +1,12 @@
 # Theme Architecture and Liquid Patterns
 
+Last checked: 2026-12-10 against Shopify's official documentation (sources linked below).
+
 Verify current platform behavior in Shopify's first-party documentation:
 
 - <https://shopify.dev/docs/storefronts/themes/architecture>
 - <https://shopify.dev/docs/storefronts/themes/architecture/templates/json-templates>
+- <https://shopify.dev/docs/storefronts/themes/best-practices/performance/avoid-variant-overfetching>
 
 ## Architecture responsibilities
 
@@ -56,7 +59,7 @@ Define source of truth, initialization, teardown, editor events, variant changes
 
 ## High-variant products
 
-Shopify's [high-variant guide](https://shopify.dev/docs/storefronts/themes/product-merchandising/variants/support-high-variant-products), reviewed September 30, 2026, documents a 250-variant cap on Liquid `product.variants`.
+Shopify's [high-variant guide](https://shopify.dev/docs/storefronts/themes/product-merchandising/variants/support-high-variant-products), checked December 10, 2026, documents a 250-variant cap on Liquid `product.variants`.
 
 - Audit loops and serialized product data for assumptions that all variants are present.
 - Use `product.options_with_values`, `product_option_value`, and deferred section rendering for option selection where compatible with the existing theme.
