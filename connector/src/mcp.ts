@@ -10,16 +10,13 @@ export type SkillCatalog = { list(): Promise<Skill[]>; read(name: string, resour
 type Options = { skillsRoot: string; catalog?: SkillCatalog; connection?: Connection | ConnectionProvider; fetcher?: Fetch };
 const annotations = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true };
 const localAnnotations = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
-const page = {
-  first: z.number().int().min(1).max(50).default(20).describe('Page size, 1 to 50.'),
-  after: z.string().max(512).optional().describe('pageInfo.endCursor from the previous page; omit for the first page.'),
-};
+const page = { first: z.number().int().min(1).max(50).default(20), after: z.string().max(512).optional() };
 const filter = z.string().max(500).optional().describe('Shopify search syntax; use pageInfo to continue results.');
 const period = z.union(REPORT_PERIODS.map(value => z.literal(value)) as [z.ZodLiteral<7>, z.ZodLiteral<30>, z.ZodLiteral<90>, z.ZodLiteral<365>]).default(30)
   .describe('Days to cover, ending today: 7, 30, 90 or 365.');
 const themeFilename = z.string().max(200).regex(/^(?!.*(?:^|\/)\.{1,2}(?:\/|$))[A-Za-z0-9_.\-]+(?:\/[A-Za-z0-9_.\-*]+)*$/)
   .describe('A theme path such as sections/header.liquid; * matches any characters.');
-const gid = (type: string) => z.string().regex(new RegExp(`^gid://shopify/${type}/[0-9]+$`)).describe(`Shopify ${type} GID, e.g. gid://shopify/${type}/123.`);
+const gid = (type: string) => z.string().regex(new RegExp(`^gid://shopify/${type}/[0-9]+$`));
 
 function registerSkillsTools(
   server: McpServer,
@@ -32,10 +29,7 @@ function registerSkillsTools(
   }, () => safe(async () => ({ skills: await catalog.list() })));
   server.registerTool('read_shopify_skill', {
     description: 'Read one Shopify workflow skill (SKILL.md) or a named reference file under references/.',
-    inputSchema: z.object({
-      name: z.string().describe('Skill folder name from list_shopify_skills, e.g. shopify-cro.'),
-      resource: z.string().default('SKILL.md').describe('SKILL.md, or references/<file>.md as linked from that skill.'),
-    }), annotations: skillAnnotations,
+    inputSchema: z.object({ name: z.string(), resource: z.string().default('SKILL.md') }), annotations: skillAnnotations,
   }, ({ name, resource }) => safe(async () => ({ name, resource, text: await catalog.read(name, resource) })));
   server.registerTool('list_shopify_va_workflows', {
     description: 'Choose a practical VA job: client setup, daily plan, listing/catalog/stock checks, reply draft, handover or training. Lists input names; does not read a store.',

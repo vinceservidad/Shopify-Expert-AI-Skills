@@ -874,7 +874,8 @@ function canonicalReferencePath(slug: string, file: string): string {
 }
 function referenceDescription(page: ReferencePage): string {
   // A first paragraph that only introduces a list ("Examples:") says nothing on its own, so it is left out.
-  const first = firstParagraph(page.body.replace(/^#\s.*$/m, '')), lead = first && !first.endsWith(':') ? first : undefined;
+  // Dated "Last checked:" and "Source:" lines are provenance, not a summary, so they are skipped too.
+  const first = firstParagraph(page.body.replace(/^#\s.*$/m, '').replace(/^(?:Last checked|Source):.*$/gm, '')), lead = first && !first.endsWith(':') ? first : undefined;
   if (PRIMARY_REFERENCE.has(`${page.skill.slug}/${page.file}`)) return clipSentences(`${referenceHeading(page)}. ${lead ?? ''}`.trim());
   // A short or missing first paragraph is led by the file's own heading and skill, so the description stays specific.
   return clipSentences(lead && lead.length >= 80 ? lead : `${page.title}, a reference file of the ${page.skill.name} Shopify skill.${lead ? ` ${lead}` : ''}`);
