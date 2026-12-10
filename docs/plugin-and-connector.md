@@ -21,10 +21,10 @@ provide the native Codex skills profile. The root `.claude-plugin/` provides
 Claude marketplace metadata for the same canonical skills. Neither root profile
 starts a server; `plugin/` retains the optional connected-package templates.
 
-## Practical VA workflows in source version 0.2.0
+## Practical VA workflows in version 0.2.5
 
-The local source and rebuilt package expose twelve tools and eight practical
-workflows. [The workflow guide](va-workflows.md) covers client setup, daily work,
+The source and rebuilt package are version 0.2.5. The connector exposes 20
+read-only tools and eight practical workflows. [The workflow guide](va-workflows.md) covers client setup, daily work,
 listing checks, catalog review, stock review, reply drafts, handovers and training.
 `list_shopify_va_workflows` lists jobs and input names. `prepare_shopify_va_task`
 returns the owner instructions, workflow guide, missing input names and review
@@ -32,10 +32,12 @@ steps. Input names report availability in the host chat/project, not verified
 facts. This preparer makes no Shopify calls, saves no documents and authorizes no
 external change. New product/order detail tools supply bounded read evidence.
 
-The live Cloudflare endpoint remains the released **0.1.0, eight-tool service**.
-Building or downloading the **0.2.0, twelve-tool package** does not replace it.
-There is no public one-click plugin release or directory listing. A separate
-release instruction is required before the hosted service gains these tools.
+The public-app Worker at `shopify-mcp.mktskills.com` runs the same 0.2.5 build
+and reports it at `/health`. Its store sign-in is waiting for Shopify App Store
+review, so it is not open to the public yet. The no-login skills endpoint is
+live and needs no store. The original development-store Worker is still the
+separately deployed 0.1.0 release with eight tools. There is no public
+one-click plugin release or directory listing.
 
 ## Public app and domain candidate
 
@@ -273,8 +275,9 @@ that setting was saved, the same order query succeeded with the unchanged three
 read scopes. Local bundled stdio verified `PENDING`, `UNFULFILLED`, and both
 line-item pages. No payment was collected and no customer was assigned.
 
-Source 0.2.0 local verification also confirmed all eight workflow preparations,
-nineteen skills, twelve tools and product description/SEO/media reads. The store
+The earlier local verification of source 0.2.0 confirmed all eight workflow
+preparations, nineteen skills, the twelve tools of that version and product
+description/SEO/media reads. The store
 had one media record for the checked product, so multi-page media behavior is
 covered by synthetic tests rather than claimed as a live observation. These
 checks do not grade model behavior or update the hosted Worker.
@@ -302,11 +305,20 @@ and [distribution rules](https://shopify.dev/docs/apps/launch/distribution).
 | `shopify_get_inventory_levels` | Location quantities for an inventory-item ID |
 | `shopify_list_order_summaries` | One page of totals/status without customer details |
 | `shopify_get_order_details` | Financial/fulfillment/cancellation state and one line-item page; no customer or carrier data |
+| `shopify_daily_store_check` | Morning check in one read: aging unfulfilled orders, payment follow-ups, stock, products without media and drafts, with a ranked to-do list |
+| `shopify_list_collections` | One collection page with title, handle, sort order, template, SEO and product count |
+| `shopify_get_product_metafields` | One metafield page for a product; values are untrusted store content |
+| `shopify_run_report` | One fixed analytics report from a named list |
+| `shopify_list_discounts` | One discount page with type, status, dates and summary; optional `read_discounts` |
+| `shopify_list_themes` | Store themes with role and last update; optional `read_themes` |
+| `shopify_read_theme_files` | Up to 10 named theme files; optional `read_themes` |
+| `shopify_customer_summary` | Customer totals and segment count only, never customer records; optional `read_customers` |
 
-Source 0.2.0 uses seven fixed reads. The deployed 0.1.0 service retains its five
-previous reads. Store reads use fixed GraphQL operations on API version `2026-07`; user search
-text is passed as variables. No arbitrary GraphQL tool is exposed. Each page is
+Version 0.2.5 uses 15 fixed reads. Store reads use fixed GraphQL operations on API version `2026-07`; user search
+text is passed as variables. No arbitrary GraphQL tool is exposed. Each list page is
 capped at 50; continue with `endCursor` when `pageInfo.hasNextPage` is true.
+Themes return the first 20, and the daily check returns counts with examples
+instead of pages.
 A page is not a complete catalog or reconciled report. Orders follow Shopify's
 permissions/window; the app does not request `read_all_orders` or customer
 fields. Analytics, ads, support policies and theme files require separate inputs.

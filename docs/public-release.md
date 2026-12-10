@@ -2,14 +2,14 @@
 
 **Status: deployed candidate. Public availability is not confirmed.** The preview guide and public-mode Worker are live on their separate Cloudflare preview addresses. Shopify installation, owner approval and the public release gates below remain incomplete. This page does not certify that every AI response or VA task is correct.
 
-The toolkit is free and open source. ChatGPT and Claude have their own account costs and feature eligibility. All 19 skills, eight practical workflows, twelve candidate tools, three read scopes and Shopify API version `2026-07` are preserved. Existing `shopify-va-toolkit` plugin/server identifiers and the repository URL stay the same.
+The toolkit is free and open source. ChatGPT and Claude have their own account costs and feature eligibility. All 19 skills, eight practical workflows, 20 read-only tools, three required read scopes and Shopify API version `2026-07` are preserved. Existing `shopify-va-toolkit` plugin/server identifiers and the repository URL stay the same.
 
 ## What is built and what is live?
 
 | Part | Current boundary |
 | --- | --- |
 | Downloadable instruction guides | Available in the repository. A VA can draft from approved facts in ChatGPT or Claude without connecting a store. |
-| Local 0.2.0 plugin/connector | Twelve tools and eight workflows. Earlier local development-store checks read products, inventory and an unpaid sample order with both item pages. |
+| Local 0.2.5 plugin/connector | 20 read-only tools and eight workflows. Earlier local development-store checks read products, inventory and an unpaid sample order with both item pages. |
 | Original development-store Worker | The 0.1.0 eight-tool service at `https://shopify-va-toolkit.vinceluxxe.workers.dev/mcp`. Last recorded live deployment: September 30, 2026, version `188b1418-cb0c-42ef-aa7c-3b9e2dfbd96e` at 100% traffic. Public-candidate builds do not replace it. |
 | Public Shopify app | Separate app `429932052481` has Public distribution and active candidate configuration **`mkt-skills-va-toolkit-3`** (`1260777537537`, released `2026-11-21T16:08:21Z`) pointing to `https://shopify-mcp.mktskills.com/app` and `/webhooks/shopify`. It is not installed on the development stores, protected Order-data settings are not saved, and Shopify review is not approved. |
 | Public-mode preview Worker | Live at `https://mkt-skills-shopify-preview.vinceluxxe.workers.dev`, final-reference version `f04418a7-9910-438c-8cc5-0e6ce1705e25` at 100% traffic, deployed `2026-09-30T14:15:27.561618Z`. A live embedded store grant and store reads remain unverified. |

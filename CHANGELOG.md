@@ -29,6 +29,15 @@ All notable changes to this project are documented here.
   blocks the run. Rerunning finishes `reviews.json` from the recorded
   provenance of the same blinded file, without calling a model.
 
+### Release metadata and docs (2026-12-10)
+
+- The repository validator now fails when the plugin manifests and
+  `connector/package.json` disagree on the release version.
+- Current-state docs now say 0.2.5 and 20 read-only tools, and name both
+  hosted Workers: the original development-store Worker is still 0.1.0 with
+  eight tools, and the public-app Worker runs 0.2.5 while its store sign-in
+  waits for Shopify App Store review. Dated verification records are unchanged.
+
 ### Prompt audit fixes
 
 - Fix stale facts and cross-file conflicts found by a prompt audit: the daily

@@ -39,11 +39,11 @@ You can use uploaded evidence without a store connection. For repeated work, kee
 | Handover | Work log, draft links, approvals, successful verification evidence, failed actions and unresolved tasks. | Keep unsupported completion claims unverified and assign the next check. A failed external edit stays failed or blocked. |
 | VA training | Assigned task, approved SOP/policies, sanitized normal and exception examples, reviewer and criteria. | Prepare practice only where possible. An exercise or quiz does not certify expertise or authorize access. |
 
-## Using the upgraded local connector
+## Using the connector
 
-The local **0.2.0** plugin/connector source has **12 tools**. The currently released hosted Worker remains **0.1.0 with eight tools**. Its hosted URL will not provide the four new tools until a separate release.
+The plugin/connector source is **0.2.5** with **20 read-only tools**. The public-app Worker runs the same build, but its store sign-in is waiting for Shopify App Store review. The original development-store Worker is still **0.1.0 with eight tools**. Until public sign-in opens, use the local connector for store data.
 
-When the upgraded local connector is available, the AI can use:
+With the connector connected, the AI can use:
 
 - **`list_shopify_va_workflows`** to find the eight jobs, their required input names and expected results.
 - **`prepare_shopify_va_task`** with a `workflow_id` and optional `provided_input_keys`. These keys are only declared names from the workflow's input list, such as the name for the client brief. The tool returns instructions, missing inputs, relevant guides and review steps. It makes no Shopify calls, stores no client documents and does not verify that the declared files contain complete or correct facts. Supply their contents separately in chat/project files.
