@@ -1,6 +1,6 @@
 {
   "name": "shopify-va-toolkit-connector",
-  "version": "0.2.0",
+  "version": "0.2.5",
   "private": true,
   "description": "Read-only Shopify MCP connector for the independent Shopify VA Toolkit",
   "type": "module",
@@ -32,17 +32,17 @@
   "dependencies": {
     "@modelcontextprotocol/client": "2.2.0",
     "@modelcontextprotocol/express": "2.0.1",
-    "@modelcontextprotocol/node": "2.1.0",
-    "@modelcontextprotocol/server": "2.2.0",
+    "@modelcontextprotocol/node": "2.1.2",
+    "@modelcontextprotocol/server": "2.4.0",
     "@shopify/shopify-api": "15.0.0",
-    "express": "5.2.1",
+    "express": "5.3.0",
     "yaml": "2.9.1",
-    "zod": "4.6.5"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "5.20260930.1",
     "@types/express": "5.0.6",
-    "@types/node": "26.6.3",
+    "@types/node": "26.6.6",
     "esbuild": "0.28.2",
     "miniflare": "5.20260926.1-alpha",
     "tsx": "4.23.15",

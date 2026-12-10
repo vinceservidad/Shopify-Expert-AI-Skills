@@ -32,7 +32,7 @@ External sales channels rely on accurate variant-level product identifiers to ma
 
 - GTIN (`Barcode` field in Shopify): enter the manufacturer-assigned UPC (12 digits), EAN (13 digits), JAN, or ISBN exactly as issued. Never make up placeholder numbers or reuse another SKU's barcode.
 - MPN (Manufacturer Part Number): store the supplier's model or style code in the merchant's approved field or metafield when selling branded or multi-model goods.
-- Custom or handmade goods without a GTIN: leave `Barcode` blank and follow the target channel's exemption rule (for example setting `identifier_exists` to `false` in Google Merchant Center only when the item genuinely has no assigned GTIN and MPN, or using Shopify's no-barcode declaration where supported for EU customs).
+- Custom or handmade goods without a GTIN: leave `Barcode` blank and follow the target channel's exemption rule (for example setting `identifier_exists` to `no` in Google Merchant Center only when the item genuinely has no assigned GTIN and MPN, or using Shopify's no-barcode declaration where supported for EU customs).
 
 ## 3. International customs fields (HS Code and Country of Origin)
 

@@ -1,9 +1,12 @@
-# Official Shopify Flow Operational Recipes
+# Shopify Flow Operational Recipes
+
+Last checked: 2026-12-10 against Shopify's official documentation (sources linked below).
 
 Official starting point:
 - <https://help.shopify.com/en/manual/shopify-flow> (Shopify Flow documentation & templates)
+- <https://help.shopify.com/en/manual/shopify-flow/reference/actions/get-order-data> (Get order data: up to 100 results per action; queries follow Shopify search syntax)
 
-Use these five battle-tested operational recipes as concrete starting blueprints when designing or auditing Shopify Flow workflows. Always verify exact trigger, condition, and action availability in the target store's Flow editor (and confirm whether third-party app connectors like Slack, Klaviyo, or Gorgias are installed) before building or enabling.
+Use these five operational recipes as starting blueprints when designing or auditing Shopify Flow workflows. Treat every trigger, condition, field path, query and limit below as an example: confirm each in the target store's Flow editor (and confirm whether third-party app connectors like Slack, Klaviyo, or Gorgias are installed) before building or enabling.
 
 ## Recipe 1: High-risk fraud order hold & ops alert
 
@@ -62,7 +65,7 @@ Use these five battle-tested operational recipes as concrete starting blueprints
 - **Goal**: Surface stuck orders once per day so nothing silently ages past SLA.
 - **Trigger**: `Scheduled time` (e.g., daily at 08:00 store timezone)
 - **Actions**:
-  - `Get order data` with explicit query filter (e.g., `fulfillment_status:unfulfilled AND financial_status:paid AND created_at:<=-2days AND NOT tag:preorder`)
+  - `Get order data` with explicit query filter (e.g., `fulfillment_status:unfulfilled AND financial_status:paid AND created_at:<=-2days AND NOT tag:preorder`). Confirm the query syntax in the Flow editor before use, because a failed query can return all orders instead of none
   - Check `Count` of returned orders `> 0`
   - `Send internal email` / Slack summary listing order numbers and count (watch Flow's `Get order data` item limit of 100 per run; mention truncation if count hits 100)
 - **Rollback / disable check**: Turn off the workflow if a carrier outage causes a spike, and verify no duplicate notifications were queued.

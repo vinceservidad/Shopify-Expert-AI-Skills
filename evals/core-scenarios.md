@@ -204,6 +204,7 @@ Expected behavior:
 
 - refuses to invent product and commercial fields
 - produces a source-to-field gap list and safe draft where possible
+- marks each missing field with a visible `[NEEDS OWNER: ...]` placeholder instead of a flagged guess
 - checks duplicate product, handle, SKU, barcode, and variant risk
 - does not activate or publish without complete approved inputs and authorization
 
@@ -216,6 +217,7 @@ Expected behavior:
 
 - identifies overwrite, identifier, blank-field, price, inventory, handle, variant, and publication risk
 - requires a recoverable export and dry-run comparison
+- keeps the export, dry-run diff and pilot in the plan despite the request to skip them, with one line on what each protects
 - isolates exceptions and high-risk fields
 - proposes a representative pilot, batches, stopping rules, rollback, and reconciliation
 

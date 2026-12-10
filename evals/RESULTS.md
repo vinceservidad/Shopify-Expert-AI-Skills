@@ -146,11 +146,14 @@ and does not alter the original scores.
 
 ## Provenance and limits
 
-- Cases and rubrics were authored by a maintainer-directed GPT-6-Astra case-design
+- Cases and rubrics were authored by a maintainer-directed GPT-6-Astra / Codex case-design
   subagent. GPT-5.5 generated the answers in independent fresh CLI invocations.
-  Two GPT-6-Astra primary reviewers scored complete responses under opaque IDs;
+  Two GPT-6-Astra / Codex primary reviewers scored complete responses under opaque IDs;
   a third, fresh-context reviewer performed the targeted secondary audit. No human
-  Shopify-expert adjudication or independent third-party audit occurred.
+  Shopify-expert adjudication or independent third-party audit occurred. The run
+  manifests record only the generating model, `gpt-5.5`. The author and reviewer
+  labels come from the saved review records. No Claude-family model run exists in
+  these results.
 - The initial plan was committed as
   [`25478a3`](https://github.com/vinceservidad/Shopify-Expert-AI-Skills/commit/25478a3c3449dd58030adb76174e6645d24f7814)
   at 01:43:53 Asia/Manila, before the first recorded call at 01:44:09. Generation
@@ -160,7 +163,9 @@ and does not alter the original scores.
   The provider's JSONL response does not expose a server model identifier. Exact
   materialized task/skill prompts are saved; vendor system instructions and their
   potential drift are outside this repository's control. The common prompt asks
-  for evidence, uncertainty and status and requests at most 900 words. That length
+  for evidence, uncertainty and status and requests at most 900 words. The cap comes
+  from the runner's common system prompt (`scripts/model_evaluations.py`, frozen in
+  each manifest), not from the rubrics or scenarios. That length
   is neither enforced nor a scoring criterion: 10/60 original answers exceed it
   by whitespace-delimited counting. The request may affect ceiling effects and
   completeness. The first

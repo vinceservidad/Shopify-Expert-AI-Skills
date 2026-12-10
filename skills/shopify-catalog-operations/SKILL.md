@@ -20,7 +20,7 @@ Own catalog standards, bulk product-data diagnosis, transformation plans, import
 - Confirm the unique key and update semantics. Never assume row order, title, or handle alone is a safe identifier.
 - Do not invent missing catalog values or silently coerce ambiguous fields.
 - Treat price, cost, tax, inventory, identifiers, channel status, and customer-facing claims as high-risk fields.
-- Pilot a representative subset before broad execution when the mechanism or source is new.
+- Pilot a representative subset before every broad execution, even when the mechanism and source are familiar.
 
 ## Required inputs
 

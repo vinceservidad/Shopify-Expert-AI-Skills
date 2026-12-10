@@ -6,7 +6,7 @@ The [answer-withheld protocol](../docs/model-evaluations.md) adds fresh cases in
 [`holdout/`](holdout/README.md), a frozen repeat plan, actual model responses,
 with/without comparisons and blinded criteria-level reviews. The original authored
 examples and their replay statuses remain in `worked-examples.json`; the new
-experiment does not relabel them or the 21 core scenarios as executed.
+experiment does not relabel them or the core scenarios as executed.
 
 Read the [recorded results and limitations](RESULTS.md) for the initial 60-response
 comparison, secondary judgment audit and separate 12-response catalog follow-up.

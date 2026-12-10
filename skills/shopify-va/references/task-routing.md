@@ -43,6 +43,7 @@ Start at the earliest unresolved stage that can materially change the requested 
 | In-store POS returns, transfers, or end-of-day checks | `shopify-order-operations` | A cash or payment difference exists, or a refund exceeds staff permission |
 | SOP, onboarding, quiz, or QA program | `shopify-va-training` | Policy owner or system access is unavailable |
 | Whole-store diagnosis | `shopify-store-audit` | Technical, legal, or measurement work needs a specialist |
+| Conversion or sales drop, cause unknown | `shopify-analytics`, then `shopify-cro` once metrics and tracking are validated | Definitions, data quality, or source reconciliation is unresolved |
 | Funnel experiment | `shopify-cro` | Live test launch or tracking changes are requested |
 | Product-page message or structure | `shopify-product-page` | Product truth or claims are unsupported |
 | Ad concepts and briefs | `shopify-creative-strategy` | Publishing or campaign changes are requested |

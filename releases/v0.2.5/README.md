@@ -47,8 +47,10 @@ Every other install option and fixes for common problems are in the
 - **Daily store check** in `shopify-va`: one morning check for aging unfulfilled
   orders, payment follow-ups, out-of-stock and low-stock products, products
   without media, and drafts. It ranks them into the day's to-do list and the
-  client update. With the signed-in connector it is one tool call
-  (`shopify_daily_store_check`).
+  client update. Correction, 2026-12-10: no single daily-check tool shipped.
+  With a connected store, the check reads the read-only order, product and
+  inventory tools. Public sign-in for the hosted store connector is still
+  waiting for Shopify App Store review.
 - **Change files instead of live edits** in `shopify-catalog-operations`: an
   import file, a before-and-after diff and a rollback file for the owner to
   approve and import.

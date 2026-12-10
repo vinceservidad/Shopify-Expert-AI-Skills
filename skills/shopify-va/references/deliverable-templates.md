@@ -4,7 +4,7 @@ Use these four copy-ready templates to deliver client-ready files instead of raw
 
 ## 1. Bulk CSV change and rollback QA sheet
 
-Use this table with `shopify-catalog-operations` before running a bulk CSV import. Separate approved rows from blocked rows and test a small pilot first.
+Use this table with `shopify-catalog-operations` before running a bulk CSV import. Separate approved rows from blocked rows and test a small pilot first. It adds status, rollback and approval columns to the diff table in that skill's change-files reference; keep that file's Reason and Source for each change, and send the untouched export as the rollback file.
 
 ```csv
 Handle,SKU,Field,Before_Value,Proposed_Value,Status,Rollback_Value,Approved_By
@@ -15,7 +15,7 @@ Checklist before running the full import:
 
 - Export a full timestamped backup CSV from Shopify Admin first.
 - Keep `READY_FOR_PILOT` rows and `BLOCKED` rows in separate sheets so blank cells never overwrite live stock or prices.
-- Test 2 to 5 pilot handles, reopen them in Shopify Admin, and confirm channel visibility before importing the rest.
+- Run a small representative pilot that covers every transformation path and high-risk field. Reopen those products in Shopify Admin and confirm channel visibility before importing the rest.
 
 ## 2. Launch and BFCM readiness checklist
 
@@ -80,7 +80,7 @@ Missing or blocked evidence (confirm before submitting):
 
 ## 4. Daily shift handover and exception log
 
-Paste this plain-text handover note into Slack, email, or the client tracker at the end of each shift across one or more stores:
+Paste this plain-text handover note into Slack, email, or the client tracker at the end of each shift across one or more stores. It is the shift version of the client update in [operating checklists](operating-checklists.md): end it with that update's "Needs your decision" section, and use that format when the two differ:
 
 ```text
 Daily Shift Handover: [store name], [date], [timezone]

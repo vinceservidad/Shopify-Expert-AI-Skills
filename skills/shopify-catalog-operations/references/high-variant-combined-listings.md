@@ -1,5 +1,7 @@
 # High-Variant Architecture (2,048 Variants), Combined Listings, and Taxonomy Governance
 
+Last checked: 2026-12-10 against Shopify's official documentation (sources linked below).
+
 Official starting points:
 
 - <https://shopify.dev/docs/api/admin-graphql/latest/mutations/productSet> (`productSet` GraphQL mutation for full product sync)
