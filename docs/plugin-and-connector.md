@@ -35,9 +35,9 @@ external change. New product/order detail tools supply bounded read evidence.
 The public-app Worker at `shopify-mcp.mktskills.com` runs the same 0.2.8 build
 and reports it at `/health`. Its store sign-in is waiting for Shopify App Store
 review, so it is not open to the public yet. The no-login skills endpoint is
-live and needs no store. The original development-store Worker is still the
-separately deployed 0.1.0 release with eight tools. There is no public
-one-click plugin release or directory listing.
+live and needs no store. The original 0.1.0 development-store Worker was
+retired on 2026-12-11. There is no public one-click plugin release or
+directory listing.
 
 ## Public app and domain candidate
 
@@ -222,13 +222,12 @@ endpoint and client sign-in separately on every host you claim to support.
 
 ## Cloudflare Workers deployment
 
-The current development-store connector is hosted at
-`https://shopify-va-toolkit.vinceluxxe.workers.dev/mcp`.
-Paste that URL into an MCP client's connector setup. Opening `/mcp` directly
-without an access token returns HTTP 401; the public homepage and `/health`
-are available without sign-in. This deployment verifies the designated test
-store. Access for unrelated merchants still requires Shopify app distribution
-and the merchant's installation approval.
+The hosted public connector is `https://shopify-mcp.mktskills.com/mcp`, deployed
+from `wrangler.public.jsonc` by Workers Builds. Opening `/mcp` directly without
+an access token returns HTTP 401; `/health` is available without sign-in. The
+original development-store Worker that `wrangler.jsonc` described was retired on
+2026-12-11, and its deploy script was removed. `wrangler.jsonc` is still used
+for local `worker:dev`, `worker:build` and `worker:test`.
 
 The Workers entrypoint is `connector/worker/index.ts`. The Worker handles MCP
 requests using the shared read-only tool definitions and a build-time snapshot
@@ -249,7 +248,7 @@ For your own deployment, set the Cloudflare `account_id`, `PUBLIC_URL`, Worker n
 IDs in `wrangler.jsonc`. Authenticate Wrangler to the intended Cloudflare account.
 Set `SHOPIFY_CLIENT_ID`, `SHOPIFY_CLIENT_SECRET` and a new base64-encoded 32-byte
 `CONNECTOR_STORAGE_KEY` with `wrangler secret put`. Then run
-`npm run worker:deploy`. Never upload the local `.env` or database. Register the
+`npx wrangler deploy` after `npm run worker:catalog`. Never upload the local `.env` or database. Register the
 exact HTTPS `/oauth/shopify/callback` URL in the Shopify app and release that
 configuration before testing browser sign-in.
 
