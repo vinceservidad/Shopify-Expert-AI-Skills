@@ -4,7 +4,7 @@ description: "Diagnoses and implements scoped Shopify theme code in Liquid, JSON
 license: MIT
 metadata:
   author: vinceservidad
-  version: "0.1.4"
+  version: "0.1.5"
 ---
 
 # Shopify Theme Development

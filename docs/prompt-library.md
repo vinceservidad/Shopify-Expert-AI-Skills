@@ -4,7 +4,7 @@ Replace the bracketed fields and attach the evidence named in the request. Keep 
 
 ## Practical VA jobs
 
-For each job, attach its owner guide and [workflow reference](va-workflows.md#choose-a-job), then provide the named client files in chat or project files. The 0.2.5 connector can list and prepare these jobs; the original hosted development-store Worker is still the 0.1.0 eight-tool release and cannot. Workflows run only when requested.
+For each job, attach its owner guide and [workflow reference](va-workflows.md#choose-a-job), then provide the named client files in chat or project files. The 0.2.6 connector can list and prepare these jobs; the original hosted development-store Worker is still the 0.1.0 eight-tool release and cannot. Workflows run only when requested.
 
 ### Set up my client's work guide
 

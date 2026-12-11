@@ -4,7 +4,7 @@ description: "Designs and audits Shopify Flow workflows and store automations wi
 license: MIT
 metadata:
   author: vinceservidad
-  version: "0.1.3"
+  version: "0.1.4"
 ---
 
 # Shopify Flow Automation

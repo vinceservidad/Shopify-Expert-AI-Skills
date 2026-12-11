@@ -48,8 +48,8 @@ class RepositoryToolsTests(unittest.TestCase):
         self.assertEqual(validate_repository(self.root), [])
 
     def test_manifest_versions_must_agree(self):
-        manifests = {".claude-plugin/plugin.json": "0.2.5", "plugin/plugin.json": "0.2.5",
-                     "plugin/.claude-plugin/plugin.json": "0.2.5", "connector/package.json": "0.2.5"}
+        manifests = {".claude-plugin/plugin.json": "0.2.6", "plugin/plugin.json": "0.2.6",
+                     "plugin/.claude-plugin/plugin.json": "0.2.6", "connector/package.json": "0.2.6"}
         for name, version in manifests.items():
             (self.root / name).parent.mkdir(parents=True, exist_ok=True)
             (self.root / name).write_text('{"name": "x", "version": "%s"}' % version, encoding="utf-8")
