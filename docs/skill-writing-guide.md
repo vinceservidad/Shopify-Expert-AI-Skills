@@ -33,7 +33,7 @@ Keep `SKILL.md` concise and decision-changing. It should contain:
 - output contract
 - links to conditional references
 
-Avoid generic role-play such as “You are a world-class expert.” Give the agent concrete decision rules instead.
+Avoid generic role-play such as "You are a world-class expert." Give the agent concrete decision rules instead.
 
 ## References
 

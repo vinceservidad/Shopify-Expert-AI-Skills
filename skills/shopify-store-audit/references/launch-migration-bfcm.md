@@ -4,13 +4,13 @@ Official starting points:
 - <https://help.shopify.com/en/manual/intro-to-shopify/initial-setup/new-to-shopify-checklists/general-checklist> (Shopify launch checklist)
 - <https://help.shopify.com/en/manual/migrating-to-shopify> (Migrating to Shopify)
 
-Use this playbook for three high-stakes VA assignments: **new store pre-launch QA**, **platform migrations** (WooCommerce, Wix, Squarespace, Magento → Shopify), and **peak-sale / BFCM readiness**. Start read-only and turn every unchecked item into a clear pass/fail tracker for owner sign-off.
+Use this playbook for three high-stakes VA assignments: new store pre-launch QA, platform migrations (WooCommerce, Wix, Squarespace, Magento → Shopify), and peak-sale / BFCM readiness. Start read-only and turn every unchecked item into a clear pass/fail tracker for owner sign-off.
 
 ## 1. Pre-launch QA checklist (new store or redesign)
 
 - **Domain, SSL & password**: Primary domain connected and set as canonical (`https://`), SSL active (no mixed-content warnings), storefront password removal scheduled only after QA passes.
 - **Payments & live test order**: Payment provider active, accelerated checkouts (Shop Pay, Apple Pay, PayPal) verified, payment capture mode confirmed (automatic vs. manual), and **at least one controlled test order** placed and refunded/canceled (or tested with Bogus Gateway before launch) checking confirmation email, tax, and shipping.
-- **Shipping & taxes**: Domestic and international shipping zones tested across real addresses; tax registration settings confirmed by merchant/accountant (never give tax/legal advice—verify the merchant's documented settings).
+- **Shipping & taxes**: Domestic and international shipping zones tested across real addresses; tax registration settings confirmed by merchant/accountant (never give tax or legal advice; verify the merchant's documented settings).
 - **Legal & trust pages**: Refund/return policy, shipping policy, privacy policy, terms of service, and real contact details linked in footer and checkout policies (`Settings → Policies`).
 - **Email authentication**: Sender email uses the store's own domain (not `@gmail.com`) with valid **SPF, DKIM, and DMARC** DNS records verified in Shopify Admin (`Settings → Notifications`) and ESP (e.g., Klaviyo) so order confirmations do not hit spam.
 - **Tracking & SEO**: `robots.txt` / sitemap accessible after password removal, GA4 + Google & YouTube channel + Meta channel connected via Web Pixels (no duplicate firing), favicon and social share preview image verified.

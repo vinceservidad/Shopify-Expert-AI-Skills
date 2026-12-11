@@ -36,7 +36,7 @@ Operational limits and behaviors. Only the 30 component limit and the 3 option l
 
 - Component limits: up to 30 components in a fixed bundle (confirmed), and up to 2,000 units per component (not confirmed).
 - Option and variant limits: up to 3 options per bundle (confirmed, combined options count as one) and 100 variants total per bundle (not confirmed).
-- Real-time inventory sync: bundle availability is calculated dynamically from the lowest available stock of its underlying component SKUs, helping prevent overselling without manual bundle stock splits.
+- Real-time inventory sync: bundle availability is calculated dynamically from the lowest available stock of its underlying component SKUs. This prevents overselling without manual bundle stock splits.
 - Order and fulfillment behavior: when a shopper buys a bundle, the order breaks out individual component SKUs for picking and packing. Confirm the warehouse or 3PL handles expanded component lines cleanly before launch.
 - Pricing does not auto-sync: changing a component product's price later does not automatically recalculate the bundle price. Maintain a bundle price audit whenever component prices change.
 - Weight calculation: bundle shipping weight derives automatically from component weights rather than a manual override weight on the parent bundle.

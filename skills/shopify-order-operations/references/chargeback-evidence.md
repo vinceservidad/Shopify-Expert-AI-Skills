@@ -11,7 +11,7 @@ Use this playbook when preparing a Shopify Payments dispute or inquiry evidence 
 2. **Confirm the dispute type**:
    - **Inquiry / retrieval request**: bank asks for information; no funds withdrawn yet, but ignoring it can escalate to a chargeback.
    - **Chargeback**: funds and dispute fee are pulled immediately; submit complete rebuttal evidence once (most networks do not allow edits after submission).
-3. **Identify the reason code**: `Fraudulent`, `Product not received`, `Product unacceptable / not as described`, `Subscription canceled`, `Credit not processed`, or `Duplicate`. Tailor the evidence directly to the reason code—never dump irrelevant screenshots.
+3. **Identify the reason code**: `Fraudulent`, `Product not received`, `Product unacceptable / not as described`, `Subscription canceled`, `Credit not processed`, or `Duplicate`. Tailor the evidence directly to the reason code. Never dump irrelevant screenshots.
 4. **Pause duplicate refunds**: Never issue a Shopify refund on an open chargeback unless the merchant explicitly chooses to accept the dispute (refunding an open chargeback outside the dispute flow risks losing the money twice).
 
 ## 2. Evidence checklist by dispute reason
@@ -38,6 +38,6 @@ Dispute summary — Order [name], [dispute reason], [amount + currency]
 
 ## 4. Guardrails & prevention follow-up
 
-- **Never fabricate or alter screenshots, logs, or dates.** If a key piece of evidence (e.g., delivery scan or AVS match) is missing, flag it honestly so the owner can decide whether to accept the dispute instead of wasting time on an unwinnable rebuttal.
+- **Never fabricate or alter screenshots, logs, or dates.** If a key piece of evidence (e.g., delivery scan or AVS match) is missing, flag it so the owner can decide whether to accept the dispute instead of wasting time on an unwinnable rebuttal.
 - **Minimize PII outside Shopify Admin**: Keep evidence files inside the merchant's approved secure folder; never paste card numbers, full addresses, or IDs into public chats.
 - **Post-dispute loop**: Log root cause (fraud ring, unclear billing descriptor, late carrier scan, confusing subscription renewal) so ops can fix the Shopify Payments statement descriptor, add signature requirements on high-value orders, or enable a Flow high-risk hold rule.

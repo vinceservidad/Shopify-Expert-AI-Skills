@@ -40,7 +40,7 @@ Shopify Combined Listings links standalone child products under a parent combine
 
 ## 4. Governing Category Metafields and Metaobjects at scale
 
-Category Metafields are backed by shared Shopify Metaobjects. At catalog scale, small naming edits carry store-wide blast radius:
+Category Metafields are backed by shared Shopify Metaobjects. At catalog scale, a small naming edit reaches every product that uses it:
 
 1. Audit before editing shared entries: editing a connected Category Metafield entry (such as renaming `Black` to `Jet Black`) cascades across every linked variant in the store, which can also affect collection rules, Search and Discovery filters, and ad feed labels.
 2. Standardize allowed values in a data dictionary: map supplier raw strings (`BLK`, `B-01`, `Onyx`) to approved taxonomy entries during preflight transformation rather than creating duplicate custom entries.

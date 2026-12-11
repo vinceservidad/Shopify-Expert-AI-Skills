@@ -120,7 +120,7 @@ media_cost:
 other_variable_costs:
 ```
 
-Name the included costs before using “profit.” If a value is a proxy, label it and state the decision risk.
+Name the included costs before using "profit." If a value is a proxy, label it and state the decision risk.
 
 ## Measurement
 

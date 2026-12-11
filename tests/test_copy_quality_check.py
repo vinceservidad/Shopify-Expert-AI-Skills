@@ -34,11 +34,11 @@ class CopyQualityCheckTests(unittest.TestCase):
                 entry = (ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
                 self.assertIn(f"Before handoff, run [{REFERENCE}]({REFERENCE})", entry)
 
-    def test_all_fifteen_rules_present(self):
+    def test_all_twenty_two_rules_present(self):
         text = (ROOT / "skills" / "shopify-product-page" / REFERENCE).read_text(encoding="utf-8")
-        for number in range(1, 16):
+        for number in range(1, 23):
             self.assertIn(f"\n{number}. **", text)
-        for phrase in ("Em dashes", "Portability test", "What changed", "exact platform term"):
+        for phrase in ("Em dashes", "Portability test", "What changed", "exact platform term", "Chatbot leftovers", "github.com/blader/humanizer"):
             self.assertIn(phrase, text)
 
     def test_reference_follows_its_own_em_dash_limit(self):

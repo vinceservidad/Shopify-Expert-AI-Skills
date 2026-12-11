@@ -31,7 +31,7 @@ Use this playbook when migrating legacy checkout customizations, diagnosing miss
    - `product_added_to_cart`, `product_removed_from_cart`, `cart_viewed`
    - `checkout_started`, `checkout_contact_info_submitted`, `checkout_address_info_submitted`, `checkout_shipping_info_submitted`, `payment_info_submitted`, `checkout_completed`
 3. **Respect sandbox limits**: Custom Pixels cannot access `window.document` on the parent checkout page, cannot scrape DOM prices, and must read all order totals, currency, line items, and `checkout.order.id` from the `event.data.checkout` payload.
-4. **Deduplicate carefully**: Never fire the same ad pixel in `theme.liquid`, legacy Additional Scripts, AND Customer Events simultaneously—check `Customer events` and theme app embeds first to prevent double-counted `Purchase` events.
+4. **Deduplicate carefully**: Never fire the same ad pixel in `theme.liquid`, legacy Additional Scripts, AND Customer Events simultaneously. Check `Customer events` and theme app embeds first to prevent double-counted `Purchase` events.
 5. **Verify with Shopify Pixel Helper & test order**: Confirm the pixel status is `Connected` in `Settings → Customer events`, test consent states, and confirm `checkout_completed` fires once with accurate `currencyCode`, `subtotalPrice`, `totalPrice`, and item IDs.
 
 ## 4. Shopify Functions diagnostic checklist
@@ -44,4 +44,4 @@ Use this playbook when migrating legacy checkout customizations, diagnosing miss
 ## 5. Verification before closing
 
 1. Confirm whether the requested change lives in the theme, Checkout Editor, Customer Events (Web Pixels), or an app/Function before editing code.
-2. On any tracking or checkout migration, verify both storefront events (`product_viewed`, `product_added_to_cart`) and `checkout_completed` with a controlled test order—never assume a saved pixel snippet works live.
+2. On any tracking or checkout migration, verify both storefront events (`product_viewed`, `product_added_to_cart`) and `checkout_completed` with a controlled test order. Never assume a saved pixel snippet works live.

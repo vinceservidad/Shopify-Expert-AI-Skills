@@ -19,6 +19,13 @@ Run this check on every piece of copy before handoff: product pages, listings, a
 13. **Em dashes.** None in short text (messages, posts, ad copy, SMS, subject lines). At most 2 in long text.
 14. **Formatting slop.** No emoji in headers and no mid-sentence bold.
 15. **Portability test.** If a line could fit any other person, client, or product unchanged, make it specific or cut it.
+16. **Chatbot leftovers** ("Great question!", "I hope this helps", "Let me know if you'd like me to expand"). Cut the wrapper and keep the content. This matters most in support replies and client updates.
+17. **Staged openers** ("Here's the thing", "Let's dive in", "Honestly?", "The hard part is"). Start with the point itself.
+18. **Sayings that sound deep** ("At its core", "The real question is", "Trust is the currency of ecommerce"). Replace the saying with the specific claim.
+19. **Answers to objections nobody raised** ("To be clear", "Don't get me wrong", "You might think... but"). Cut the defense. Keep an objection the merchant or customer actually made.
+20. **Long verbs in place of is and has** (serves as, stands as, boasts, features, offers). Write "is" or "has".
+21. **Stacked qualifiers** ("could potentially", "may possibly help"). Keep one qualifier when the evidence is uncertain and state what is uncertain.
+22. **Rebuilding context the reader already has.** In a reply or client update, lead with the decision or answer. Add only the fact they lack and the link they need to act.
 
 ## Examples
 
@@ -29,6 +36,7 @@ Run this check on every piece of copy before handoff: product pages, listings, a
 | Studies show customers love fast shipping. | Orders ship within 1 business day. [source: shipping policy] |
 | The best part: it's machine washable. | It is machine washable on a cold cycle. |
 | We've shipped your order, showcasing our commitment to speed. | Your order shipped on [verified date]. |
+| Great question! Your refund is on its way. Let me know if you need anything else. | Your refund of [verified amount] was issued on [verified date]. |
 
 The examples are synthetic. Each fact in the After column needs a real source before use.
 
@@ -43,3 +51,7 @@ The examples are synthetic. Each fact in the After column needs a real source be
 - A brand voice guide from the merchant wins over this list when they conflict. Note the conflict in the handoff.
 - Exact customer quotations stay verbatim. Label them as quotations and do not edit them to pass this check.
 - Passing this check does not prove the copy is true, compliant, or effective.
+
+## Source
+
+Rules 16 to 22 adapt patterns from [humanizer](https://github.com/blader/humanizer) by Siqi Chen (MIT License, copyright 2025 Siqi Chen), which draws on Wikipedia's "Signs of AI writing" guide.

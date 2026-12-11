@@ -1,6 +1,6 @@
 # Instructions for Codex and other coding agents
 
-This repository is **Shopify VA Toolkit**, a job-based skill system that helps Shopify virtual assistants, freelancers, merchants, agencies, marketers, and developers perform real assigned Shopify work in the right sequence. It **complements** Shopify Sidekick and existing Shopify integrations. It is not a new autonomous Shopify operator.
+This repository is **Shopify VA Toolkit**, a job-based skill system that helps Shopify virtual assistants, freelancers, merchants, agencies, marketers, and developers perform real assigned Shopify work in the right sequence. It complements Shopify Sidekick and existing Shopify integrations. It is not a new autonomous Shopify operator.
 
 **Read first:** [Product brief](docs/product-brief.md) and, for any workflow change, [Job workflow design](docs/job-workflow-design.md).
 
@@ -12,7 +12,7 @@ This repository is **Shopify VA Toolkit**, a job-based skill system that helps S
 - [Skill writing guide](docs/skill-writing-guide.md): procedures, references, examples, evaluations.
 - [Connector guide](docs/plugin-and-connector.md): actual implemented MCP capabilities and limits.
 
-Never duplicate or replace the canonical lifecycle/routing map. Keep **19 skills** unless a verified uncovered job genuinely requires another. Do not build a second set of parallel SOPs.
+Never duplicate or replace the canonical lifecycle/routing map. Keep 19 skills unless a verified uncovered job genuinely requires another. Do not build a second set of parallel SOPs.
 
 ## Implementing a task or feature
 1. Identify the real hired job, responsible operator, exact client deliverable, constraints and acceptance criteria.
@@ -27,7 +27,7 @@ Never duplicate or replace the canonical lifecycle/routing map. Keep **19 skills
 ## Safety and truth
 - Default to read-only. A skill or tool connection is not authorization for live edits.
 - Never publish, refund, change prices/inventory/budgets, send messages, or modify live Shopify state without explicit scope, appropriate tools, and permissions.
-- The repository's custom MCP currently supplies **read-only** store data. Do not claim live write capability or deployed hosted integrations without evidence.
+- The repository's custom MCP currently supplies read-only store data. Do not claim live write capability or deployed hosted integrations without evidence.
 - Shopify Sidekick and official integrations may be complementary but must be connected and verified before use.
 - Never commit credentials, secret tokens, payment data, or unnecessary customer information.
 - A build/test, draft, or successful save is not proof of a live verified change or business impact.

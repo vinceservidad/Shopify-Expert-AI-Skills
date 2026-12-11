@@ -4,16 +4,16 @@ Official starting points:
 - <https://help.shopify.com/en/manual/online-sales-channels> (Sales channels)
 - <https://help.shopify.com/en/manual/products/purchase-options/subscriptions> (Shopify subscriptions)
 
-Use this playbook when managing catalog, inventory, and pricing across **multiple sales channels** (TikTok Shop, Shop App, Amazon/eBay connectors, Meta/Google channels) or maintaining **subscription selling plans** (Shopify Subscriptions, Recharge, Skio, Appstle). Confirm actual installed channel apps and subscription tools before proposing changes.
+Use this playbook when managing catalog, inventory, and pricing across multiple sales channels (TikTok Shop, Shop App, Amazon/eBay connectors, Meta/Google channels) or maintaining subscription selling plans (Shopify Subscriptions, Recharge, Skio, Appstle). Confirm actual installed channel apps and subscription tools before proposing changes.
 
 ## 1. Multi-Channel Sales Sync (TikTok Shop, Shop App, Amazon, Social)
 
-When a store sells the same inventory across Online Store + marketplaces, most VA fire drills stem from **SKU mismatches, overselling, or channel policy rejections**.
+When a store sells the same inventory across Online Store + marketplaces, most urgent VA problems come from SKU mismatches, overselling, or channel policy rejections.
 
 ### Core channel checks
 
 1. **Single source of truth for SKU & inventory**:
-   - Confirm every variant has a **unique, non-blank SKU** (and valid UPC/EAN barcode where required by Amazon, Google, or TikTok Shop). Blank or duplicate SKUs break channel inventory sync and cause overselling.
+   - Confirm every variant has a unique, non-blank SKU (and valid UPC/EAN barcode where required by Amazon, Google, or TikTok Shop). Blank or duplicate SKUs break channel inventory sync and cause overselling.
    - Verify which system owns stock updates (Shopify vs. 3PL/WMS vs. connector app) so two apps are not overwriting inventory in opposite directions.
 2. **Inventory safety buffers**:
    - For fast-moving SKUs synced to high-velocity channels (TikTok Shop viral spikes, Amazon), recommend an owner-approved safety buffer or channel allocation rule to prevent overselling before sync intervals catch up.
@@ -33,5 +33,5 @@ When a store sells the same inventory across Online Store + marketplaces, most V
 
 ## 3. Verification before closing
 
-1. After any approved SKU, price, or selling-plan edit, verify sync status in the connected channel app AND inspect one live storefront/channel listing.
+1. After any approved SKU, price, or selling-plan edit, verify sync status in the connected channel app and inspect one live storefront/channel listing.
 2. Confirm no unmapped variants or duplicate SKUs remain in the exception log before marking the batch complete.
