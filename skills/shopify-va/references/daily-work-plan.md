@@ -16,7 +16,7 @@ Optional inputs, required when they affect the plan:
 - `stock_thresholds`: merchant rules needed for stock tasks in the queue.
 - `source_cutoff`: the last update or observation time for task evidence.
 
-Keep these materials in the user's chat/project files. Missing queue or deadline evidence limits prioritization; missing policy or approval can block an affected action without blocking unrelated draft work. Do not infer authority from a task label such as “urgent” or “manage store.”
+Keep these materials in the user's chat/project files. Missing queue or deadline evidence limits prioritization; missing policy or approval can block an affected action without blocking unrelated draft work. Do not infer authority from a task label such as "urgent" or "manage store."
 
 ## Procedure
 

@@ -114,7 +114,7 @@ merchant results or completed model evaluations.
 
 The five priority skills now have [authored worked examples](worked-examples.md)
 and a separate [answer-withheld comparison protocol](model-evaluations.md). The
-theme example additionally renders actual source through official Liquid core
+theme example also renders actual source through official Liquid core
 before local browser checks; [adapter limits](theme-verification.md) remain explicit.
 
 | Coverage | Scope | Evidence boundary |

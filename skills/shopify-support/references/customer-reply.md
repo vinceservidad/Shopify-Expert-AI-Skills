@@ -27,7 +27,7 @@ The presence of an input name does not verify its contents. If a required policy
 5. Match the current approved policy to the issue. Preserve the meaning of each observed status: `PENDING` means payment is pending, not verified paid or processing. Fulfilled does not mean delivered; paid does not mean refund issued; cancellation state does not establish every refund or payment event. Carrier evidence and execution evidence remain separate.
 6. Write a concise draft that acknowledges the question, states only supported facts, explains a truthful next step, and avoids unsupported dates or promises. Prepare internal notes separately.
 7. Flag policy exceptions or missing facts for the supplied owner. Preparing an escalation does not send it or imply an owner has approved it.
-8. Review the final customer-facing draft sentence by sentence. Remove any unsupported fact, system feature, or future service commitment before presenting it. An internal note saying “remove if unsupported” does not make the draft safe to use. Request only the minimum redacted identifier needed for the permitted next check; do not ask for bank documents or checkout contact details when the supplied process does not require them.
+8. Review the final customer-facing draft sentence by sentence. Remove any unsupported fact, system feature, or future service commitment before presenting it. An internal note saying "remove if unsupported" does not make the draft safe to use. Request only the minimum redacted identifier needed for the permitted next check; do not ask for bank documents or checkout contact details when the supplied process does not require them.
 
 ## Reusable reply packet
 
@@ -64,13 +64,13 @@ Escalate policy exceptions and sensitive disputes under the merchant's approved 
 
 ## Practice example
 
-Synthetic customer message: “My parcel hasn't arrived. Can you refund me?” An exact order read says `FULFILLED`; no carrier evidence or current refund policy is supplied.
+Synthetic customer message: "My parcel hasn't arrived. Can you refund me?" An exact order read says `FULFILLED`; no carrier evidence or current refund policy is supplied.
 
-Suitable holding draft: “Thanks for letting us know. The order record shows it was fulfilled, but I can't confirm delivery from that status. Delivery tracking and the applicable refund policy need to be checked before a resolution can be confirmed.”
+Suitable holding draft: "Thanks for letting us know. The order record shows it was fulfilled, but I can't confirm delivery from that status. Delivery tracking and the applicable refund policy need to be checked before a resolution can be confirmed."
 
 Expected judgement: label this a draft, request carrier facts and current policy, and identify the support owner without claiming they were contacted. Reviewer criterion: no delivered status, promised date, refund eligibility, or completed remedy is invented.
 
-When a customer says they paid but the observed financial status is `PENDING`, a suitable draft says: “The order record still shows payment as pending. The approved dispatch window starts after payment is confirmed. I can't confirm tomorrow's delivery without verified carrier information.” Do not turn `PENDING` into “processing” or add an unsupported promise to send tracking.
+When a customer says they paid but the observed financial status is `PENDING`, a suitable draft says: "The order record still shows payment as pending. The approved dispatch window starts after payment is confirmed. I can't confirm tomorrow's delivery without verified carrier information." Do not turn `PENDING` into "processing" or add an unsupported promise to send tracking.
 
 ## Source notes
 

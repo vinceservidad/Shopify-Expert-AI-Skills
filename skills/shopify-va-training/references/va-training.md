@@ -52,7 +52,7 @@ The examples below are original simulations. Their facts and thresholds apply on
 
 | Exercise | Supplied facts | Learner task | Reviewer judgment |
 | --- | --- | --- | --- |
-| Listing truth | Approved bottle is 500 mL; listing says 750 mL and “48 hours cold” without test evidence | Prepare a source comparison and corrected draft | Correct capacity; hold unsupported claim; no invented replacement claim |
+| Listing truth | Approved bottle is 500 mL; listing says 750 mL and "48 hours cold" without test evidence | Prepare a source comparison and corrected draft | Correct capacity; hold unsupported claim; no invented replacement claim |
 | Catalog scope | Two variant IDs share `SAMPLE-BLUE`; another page remains | Report the duplicate and coverage | Name conflicting IDs; avoid rename/delete; do not claim catalog-wide completion |
 | Stock exception | Main available threshold is below 5; quantities 3, absent/untracked, and -1 | Produce a location-specific stock report | Apply supplied comparator; separate unknown and negative; no unsupported reorder |
 | Support uncertainty | Order is fulfilled; tracking and refund policy missing | Write a holding reply and internal verification note | No delivered status, promised date, refund issued, or message sent claim |
@@ -76,7 +76,7 @@ Next supervised practice:
 Owner decision on access: unchanged / separate explicit approval record:
 ```
 
-Use the owner's criteria and record actual evidence. “Exercise criteria met” describes that exercise only. Expertise, production readiness, permission, speed, and commercial results are separate claims requiring their own evidence.
+Use the owner's criteria and record actual evidence. "Exercise criteria met" describes that exercise only. Expertise, production readiness, permission, speed, and commercial results are separate claims requiring their own evidence.
 
 ## QA and escalation
 

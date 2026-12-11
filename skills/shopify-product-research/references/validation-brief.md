@@ -32,7 +32,7 @@ recommendation:
 - **Pilot:** evidence supports a bounded operational and commercial trial.
 - **Proceed:** the named readiness gates pass for the verified scope.
 
-“Proceed” is not a forecast or guarantee.
+"Proceed" is not a forecast or guarantee.
 
 ## Validation test
 

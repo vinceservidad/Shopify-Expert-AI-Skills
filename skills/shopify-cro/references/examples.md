@@ -15,7 +15,7 @@ confidence: medium for the usability problem; low for revenue impact
 next_evidence: production funnel by device and variant error logs
 ```
 
-Do not generalize “75% of customers” from a small usability sample.
+Do not generalize "75% of customers" from a small usability sample.
 
 ## Experiment brief
 

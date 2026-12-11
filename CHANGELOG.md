@@ -4,6 +4,15 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Copy quality: full humanizer coverage (2026-12-11)
+
+- The shared `copy-quality-check.md` in 10 skills now has 26 rules. Rules 23 to 26 add the remaining humanizer patterns that matter for store copy: sales language, inflated significance, guesses written as facts, and copy that describes itself. A new example rewrites a "nestled" and "testament" product line into specs.
+- Straightened 94 curly quotes across 24 docs and skill files, replaced the em dash in the chargeback summary template with a colon, and changed two "additionally" to "also".
+
+### Guide: humanizer check of page copy (2026-12-11)
+
+- Checked the guide's homepage, setup, privacy, skill page and App Home copy against the humanizer patterns. One clipped contrast ("instead of guessing") in a sample task result was rewritten. The rest already passed.
+
 ### Guide: plugin download link (2026-12-11)
 
 - The guide's skills-only plugin button now downloads the v0.2.6 release asset instead of v0.2.4. Both `wrangler.guide.jsonc` and `wrangler.public.jsonc` set `PLUGIN_DOWNLOAD_URL`.

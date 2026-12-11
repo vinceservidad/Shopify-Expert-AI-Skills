@@ -26,6 +26,10 @@ Run this check on every piece of copy before handoff: product pages, listings, a
 20. **Long verbs in place of is and has** (serves as, stands as, boasts, features, offers). Write "is" or "has".
 21. **Stacked qualifiers** ("could potentially", "may possibly help"). Keep one qualifier when the evidence is uncertain and state what is uncertain.
 22. **Rebuilding context the reader already has.** In a reply or client update, lead with the decision or answer. Add only the fact they lack and the link they need to act.
+23. **Sales language** (nestled, stunning, breathtaking, renowned, must-have, "in the heart of", "rich heritage"). Say what the product is and what it does.
+24. **Inflated significance** ("a pivotal moment", "sets the stage for", "a testament to", "the future looks bright"). Keep the fact, drop the significance, and end on the last concrete fact.
+25. **Guesses written as facts** ("likely", "it is believed", "based on available information" followed by a plausible detail). Say what the source does not show, or mark the gap, for example `[NEEDS OWNER: launch year]`.
+26. **Copy that describes itself** ("This description highlights", "Below you'll find", "This email covers"). Write about the product, order, or result instead.
 
 ## Examples
 
@@ -37,6 +41,7 @@ Run this check on every piece of copy before handoff: product pages, listings, a
 | The best part: it's machine washable. | It is machine washable on a cold cycle. |
 | We've shipped your order, showcasing our commitment to speed. | Your order shipped on [verified date]. |
 | Great question! Your refund is on its way. Let me know if you need anything else. | Your refund of [verified amount] was issued on [verified date]. |
+| Nestled in our stunning new collection, this lamp is a testament to timeless design. | Brass lamp, 45 cm tall, with a linen shade. [source: spec sheet] |
 
 The examples are synthetic. Each fact in the After column needs a real source before use.
 
@@ -54,4 +59,4 @@ The examples are synthetic. Each fact in the After column needs a real source be
 
 ## Source
 
-Rules 16 to 22 adapt patterns from [humanizer](https://github.com/blader/humanizer) by Siqi Chen (MIT License, copyright 2025 Siqi Chen), which draws on Wikipedia's "Signs of AI writing" guide.
+Rules 16 to 26 adapt patterns from [humanizer](https://github.com/blader/humanizer) by Siqi Chen (MIT License, copyright 2025 Siqi Chen), which draws on Wikipedia's "Signs of AI writing" guide.

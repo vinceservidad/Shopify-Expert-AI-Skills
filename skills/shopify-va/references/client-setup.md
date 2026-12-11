@@ -65,7 +65,7 @@ If a separate editing connection is approved later, the handoff must name its ex
 
 ## Practice example
 
-Synthetic brief: “North Sample Goods, Philippines; VA may draft replies and review ten named products. Tone: warm and concise. Shipping policy absent; catalog owner is the listing reviewer.”
+Synthetic brief: "North Sample Goods, Philippines; VA may draft replies and review ten named products. Tone: warm and concise. Shipping policy absent; catalog owner is the listing reviewer."
 
 Expected judgement: prepare both task instructions, label the shipping policy missing, and keep sending/publishing outside the draft authority. Do not invent a delivery promise or broaden the ten-product scope. Reviewer criterion: all three boundaries appear in the guide and the missing policy has an accountable owner.
 

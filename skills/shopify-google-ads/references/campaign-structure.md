@@ -24,7 +24,7 @@ Group only when query intent, landing experience, value, and control needs are c
 
 ### Shopping and Performance Max
 
-Use product economics, availability, feed attributes, market, and business priority to determine listing-group or campaign separation. Do not call a product “high margin” without a sourced margin definition. Search-term and channel visibility can vary, so label evidence limits.
+Use product economics, availability, feed attributes, market, and business priority to determine listing-group or campaign separation. Do not call a product "high margin" without a sourced margin definition. Search-term and channel visibility can vary, so label evidence limits.
 
 ### Remarketing and customer acquisition
 

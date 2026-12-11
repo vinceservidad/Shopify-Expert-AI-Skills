@@ -423,7 +423,7 @@ campaigns, products, feed diagnostics, assets, landing pages, Shopify orders,
 economics, inventory, and capacity].
 
 Separate Brand Defence, non-brand Search, Shopping, Performance Max, products,
-and queries where evidence allows. Use “Primary conversion action” only for
+and queries where evidence allows. Use "Primary conversion action" only for
 the Google Ads setting. Do not equate blended ROAS with acquisition profit.
 Provide facts, calculations, unknowns, controlled recommendations, guardrails,
 stopping rules, and approval required. Do not change the account.
