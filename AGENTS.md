@@ -41,6 +41,6 @@ python -m unittest discover -s tests -v
 python scripts/worked_examples.py
 python scripts/check_evaluation_evidence.py
 ```
-CI runs on Cloudflare Workers Builds, not GitHub Actions. After pushing a branch to GitHub, run `bash scripts/push-to-artifacts.sh` and read the build result as described in [Cloudflare CI](docs/cloudflare-ci.md). Do not add GitHub Actions workflows.
+CI runs locally, not on GitHub Actions: run `bash scripts/ci.sh` before you push and report its result. After a merge to `main`, Cloudflare Workers Builds runs the connector typecheck and tests again before it deploys the guide and connector Workers (see [Deploying the guide](docs/artifacts-deploy.md)). Do not add GitHub Actions workflows.
 
 A workflow evaluation should cover correct skill routing, dependencies, blockers, missing evidence, approvals, QA and terminal state, not just keyword/heading presence.

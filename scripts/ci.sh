@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Repository CI. Runs the same checks the former GitHub Actions workflows ran.
-# Used locally and by Cloudflare Workers Builds (see docs/cloudflare-ci.md).
+# Run locally before opening a pull request.
 #
 #   bash scripts/ci.sh                 # every stage
 #   CI_STAGES="core plugin" bash scripts/ci.sh
