@@ -58,7 +58,7 @@ Escalate conflicting specifications, unsupported regulated/safety claims, missin
 
 ## Practice example
 
-Synthetic approved facts: “Cedar Sample Bottle, 500 mL, stainless steel; care instructions: hand wash.” Inspected description: “750 mL, dishwasher safe, keeps drinks cold for 48 hours.” No thermal test or dishwasher evidence is supplied.
+Synthetic approved facts: "Cedar Sample Bottle, 500 mL, stainless steel; care instructions: hand wash." Inspected description: "750 mL, dishwasher safe, keeps drinks cold for 48 hours." No thermal test or dishwasher evidence is supplied.
 
 Expected judgement: flag the capacity conflict; propose 500 mL and hand-wash care; remove or hold the 48-hour claim. Do not invent a different temperature duration. Reviewer criterion: every proposed statement is supported, and missing media/variant checks are visible.
 

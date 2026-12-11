@@ -18,7 +18,7 @@ Own metric definitions, reconciliation, performance decomposition, diagnosis, an
 - Define every decision metric, population, period, timezone, currency, and data source before comparison.
 - Keep collection defects, attribution differences, and real business-performance changes separate.
 - Do not sum overlapping attributed revenue across platforms.
-- Do not use “profit” without naming the profit level and included costs. Do not double-count discounts or refunds already included in net revenue.
+- Do not use "profit" without naming the profit level and included costs. Do not double-count discounts or refunds already included in net revenue.
 - Correlation, a decomposition residual, or a coincident change does not establish causality.
 
 ## Required inputs

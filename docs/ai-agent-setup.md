@@ -207,7 +207,7 @@ kept in [plugin and connector setup](plugin-and-connector.md).
 
 After setup, check that the assistant uses the requested workflow, names its
 sources, handles missing evidence, respects read-only scope, and returns the
-requested deliverable. A live store read additionally needs a successful read
+requested deliverable. A live store read also needs a successful read
 from the intended authorized store; an installed skill or connected status
 alone does not prove it.
 

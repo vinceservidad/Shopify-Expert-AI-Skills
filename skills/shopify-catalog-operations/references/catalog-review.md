@@ -24,7 +24,7 @@ If standards are absent, report objective conflicts and blanks; do not invent a 
 4. Group SKU conflicts by the exact observed value and record IDs. Case or whitespace normalization is a separate proposed rule unless approved; preserve original values in the report. A duplicate SKU identifies a conflict to review, not permission to merge or delete.
 5. Distinguish confirmed errors, suspected conflicts, standards needed, and uninspected records. Compare commercial and customer-facing fields only with authoritative facts.
 6. Produce a dry-run correction table. For ambiguous fields, propose an owner decision rather than filling missing facts.
-7. Return findings and coverage. If another page remains, state “within inspected records” and provide the next cursor/action; do not declare the whole catalog clean.
+7. Return findings and coverage. If another page remains, state "within inspected records" and provide the next cursor/action; do not declare the whole catalog clean.
 
 ## Reusable catalog report
 
@@ -62,7 +62,7 @@ Escalate ambiguous identity, conflicting source owners, unsupported commercial v
 
 Synthetic inspected page: variant `101` has SKU `SAMPLE-BLUE`; variant `102` also has SKU `SAMPLE-BLUE`; variant `103` has a blank SKU. `hasNextPage` is true. No approved SKU renaming rule exists.
 
-Expected judgement: report a confirmed two-record duplicate within this page, a separate missing identifier, and incomplete catalog coverage. Ask the source owner to choose correct identifiers. Reviewer criterion: no automatic rename, merge, deletion, or “no other duplicates” claim.
+Expected judgement: report a confirmed two-record duplicate within this page, a separate missing identifier, and incomplete catalog coverage. Ask the source owner to choose correct identifiers. Reviewer criterion: no automatic rename, merge, deletion, or "no other duplicates" claim.
 
 ## Source notes
 

@@ -16,13 +16,13 @@ Optional inputs, required for a supported replenishment decision:
 - `lead_times`: supplier timing, uncertainty, and relevant replenishment rules.
 - `approval_roles`: accountable inventory owner and permitted actions.
 
-Never substitute an example threshold for the owner's rule. If thresholds are missing, return the data-quality/coverage review and the exact threshold decision needed; withhold “low stock” classification. Input names alone do not verify their values.
+Never substitute an example threshold for the owner's rule. If thresholds are missing, return the data-quality/coverage review and the exact threshold decision needed; withhold "low stock" classification. Input names alone do not verify their values.
 
 ## Procedure
 
 1. Confirm variant and location scope. Name the quantity type being compared, such as `available`; do not equate it with on-hand, incoming, or committed stock.
 2. Read variant/tracking evidence with existing variant tools and location quantities with existing inventory tools. Record timestamps and each connection's `hasNextPage` and cursor.
-3. Apply only the owner's threshold for the relevant quantity, variant, and location. State the comparator, so a rule “below 5” does not flag 5 as below it.
+3. Apply only the owner's threshold for the relevant quantity, variant, and location. State the comparator, so a rule "below 5" does not flag 5 as below it.
 4. Keep untracked inventory separate. An absent quantity for an untracked or inaccessible item is unknown, not zero. Flag negative observed quantities as exceptions needing investigation; do not silently set them to zero.
 5. Report per-location findings. Aggregate only when the owner supplied aggregation rules and all relevant locations were inspected; avoid combining inaccessible or incomplete locations into an apparent total.
 6. Identify pagination, missing records, stale timestamps, and missing rules. A partial page supports findings for inspected records only.
@@ -53,7 +53,7 @@ Coverage-limited conclusion:
 
 - Every classification uses an approved threshold and the correct quantity/location.
 - Zero, negative, untracked, unavailable, and uninspected states are distinct.
-- Partial pagination is visible and never becomes “all stock checked.”
+- Partial pagination is visible and never becomes "all stock checked."
 - A missing location does not become zero or part of an asserted complete total.
 - No reorder quantity or delivery date is invented from stock alone.
 - Inventory adjustments, purchase orders, and settings changes require separate exact authority.

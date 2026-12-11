@@ -29,7 +29,7 @@ Use this playbook when preparing a Shopify Payments dispute or inquiry evidence 
 Keep the cover summary factual, concise, and chronological (card-issuer analysts spend minutes per case):
 
 ```text
-Dispute summary — Order [name], [dispute reason], [amount + currency]
+Dispute summary: Order [name], [dispute reason], [amount + currency]
 1. Order placed: [UTC/store timestamp], customer email/name verified, AVS/CVV [result].
 2. Fulfillment: shipped [date] via [carrier] tracking [number], delivered [date] to [city/state/postal].
 3. Policy & communication: [return/subscription policy accepted at checkout]; [summary of customer contact or note that customer did not contact support before disputing].
