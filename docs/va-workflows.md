@@ -41,7 +41,7 @@ You can use uploaded evidence without a store connection. For repeated work, kee
 
 ## Using the connector
 
-The plugin/connector source is **0.2.8** with **20 read-only tools**. The public-app Worker runs the same build, but its store sign-in is waiting for Shopify App Store review. The original development-store Worker is still **0.1.0 with eight tools**. Until public sign-in opens, use the local connector for store data.
+The plugin/connector source is **0.2.8** with **20 read-only tools**. The public-app Worker runs the same build, but its store sign-in is waiting for Shopify App Store review. The original 0.1.0 development-store Worker was retired on 2026-12-11. Until public sign-in opens, use the local connector for store data.
 
 With the connector connected, the AI can use:
 

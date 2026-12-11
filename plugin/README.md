@@ -33,10 +33,10 @@ task preparation returns guides, missing-input checks and review steps. It does
 not analyze your files or complete the job itself. Keep client briefs in your
 chat or project files. No scheduler or client-document storage is included.
 
-The original development-store Worker remains the separately deployed `0.1.0`
-release with eight tools. The public-app Worker runs `0.2.8`, but its store
-sign-in is waiting for Shopify App Store review. Installing this package does
-not change either service or grant access to another Shopify integration.
+The public-app Worker runs `0.2.8`, but its store sign-in is waiting for
+Shopify App Store review. The original `0.1.0` development-store Worker was
+retired on 2026-12-11. Installing this package does not change the hosted
+service or grant access to another Shopify integration.
 
 Start with: "Use shopify-va to review the connected store's products. Keep the
 work read-only and flag missing evidence." The skills guide reasoning; the tools

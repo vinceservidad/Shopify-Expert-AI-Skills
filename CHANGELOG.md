@@ -4,6 +4,12 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Retire the original development-store Worker (2026-12-11)
+
+- Deleted the `shopify-va-toolkit` Worker (0.1.0, eight tools, last deployed 2026-09-30) and its Durable Object data. It had no route or custom domain; its `workers.dev` URL now returns 404. The public connector at `shopify-mcp.mktskills.com` and the guide are unchanged.
+- Removed the `worker:deploy` script so the old Worker cannot be recreated by accident. `wrangler.jsonc` stays for local `worker:dev`, `worker:build` and `worker:test`.
+- `USAGE.md`, `plugin/README.md` and the docs no longer tell people to use the old hosted URL. Dated test records keep their original wording.
+
 ## [0.2.8] - 2026-12-11
 
 ### Plugin 0.2.8: Meta Ads attribution wording
