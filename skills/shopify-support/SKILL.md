@@ -4,7 +4,7 @@ description: "Drafts policy-grounded Shopify customer service replies, macros, e
 license: MIT
 metadata:
   author: vinceservidad
-  version: "0.1.6"
+  version: "0.1.7"
 ---
 
 # Shopify Support

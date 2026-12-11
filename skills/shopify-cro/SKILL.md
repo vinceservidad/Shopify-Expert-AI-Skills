@@ -4,7 +4,7 @@ description: "Diagnoses Shopify conversion rate drops, cart and checkout frictio
 license: MIT
 metadata:
   author: vinceservidad
-  version: "0.1.3"
+  version: "0.1.4"
 ---
 
 # Shopify CRO

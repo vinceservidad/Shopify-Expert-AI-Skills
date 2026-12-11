@@ -4,7 +4,7 @@ description: "Plans Shopify collections, collection sorting, featured or hidden 
 license: MIT
 metadata:
   author: vinceservidad
-  version: "0.2.4"
+  version: "0.2.5"
 ---
 
 # Shopify Merchandising

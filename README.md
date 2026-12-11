@@ -77,7 +77,7 @@ agy plugin install https://github.com/vinceservidad/Shopify-Expert-AI-Skills
 
 - Live site: https://mktskills.com/shopify-va
 - Start a free Shopify trial: [Shopify affiliate link](https://shopify.pxf.io/vinceservidad). We may earn a commission if you sign up through this link.
-- Standalone ZIPs and `.plugin` packages: [v0.2.5 release](releases/v0.2.5/README.md) (for [Claude Skills ZIP](docs/ai-agent-setup.md#claude-skills) or [ChatGPT Projects](docs/ai-agent-setup.md#chatgpt-projects-or-ordinary-chats))
+- Standalone ZIPs and `.plugin` packages: [v0.2.6 release](releases/v0.2.6/README.md) (for [Claude Skills ZIP](docs/ai-agent-setup.md#claude-skills) or [ChatGPT Projects](docs/ai-agent-setup.md#chatgpt-projects-or-ordinary-chats))
 - Full setup and MCP docs: [Agent setup guide](docs/ai-agent-setup.md) and [Plugin and MCP reference](docs/plugin-and-connector.md)
 
 The Anthropic Plugin Directory listing is under review. Use the CLI, no-login MCP URL, or GitHub plugin commands today.

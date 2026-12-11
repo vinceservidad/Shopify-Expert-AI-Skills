@@ -4,7 +4,7 @@ description: "Audits a whole Shopify store or its growth system across journey, 
 license: MIT
 metadata:
   author: vinceservidad
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 # Shopify Store Audit

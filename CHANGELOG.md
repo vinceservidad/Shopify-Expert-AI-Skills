@@ -4,6 +4,19 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.2.6] - 2026-12-11
+
+### Plugin 0.2.6: humanized copy check
+
+- Bump the six plugin manifests and the connector to 0.2.6 so `claude plugin update`
+  delivers the humanizer pass and the 22-rule copy quality check.
+- Bump the patch version of the 18 skills whose files changed since v0.2.5: 15 from the
+  humanizer pass, plus `shopify-cro`, `shopify-flow-automation` and `shopify-va-training`,
+  which changed earlier without a bump. Only `shopify-product-research` is unchanged.
+- Add `releases/v0.2.6` (both plugin targets, 19 skill ZIPs and `SHA256SUMS`) and
+  point the README and setup guides at it.
+- The guide's download links pointed at the v0.2.4 release. They now point at v0.2.6.
+
 ### Copy quality: humanizer pass (2026-12-11)
 
 - Ran the humanizer checks over the skills, docs and root guides. 18 files changed: prose em dashes, decorative bold, curly quotes, one strawman contrast, filler adverbs and two metaphors. Instructions, headings, code, links and numbers are unchanged, and a script check confirmed it.
