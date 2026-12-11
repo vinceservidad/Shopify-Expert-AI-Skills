@@ -4,7 +4,7 @@ description: "Audits Google Ads for Shopify, including ROAS, budgets, search ter
 license: MIT
 metadata:
   author: vinceservidad
-  version: "0.1.5"
+  version: "0.1.6"
 ---
 
 # Shopify Google Ads

@@ -4,7 +4,7 @@ description: "Researches and validates Shopify product ideas and winning-product
 license: MIT
 metadata:
   author: vinceservidad
-  version: "0.2.2"
+  version: "0.2.3"
 ---
 
 # Shopify Product Research

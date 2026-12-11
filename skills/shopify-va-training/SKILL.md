@@ -4,7 +4,7 @@ description: "Builds Shopify VA onboarding, SOPs, practice tasks, quizzes, QA sc
 license: MIT
 metadata:
   author: vinceservidad
-  version: "0.2.5"
+  version: "0.2.6"
 ---
 
 # Shopify VA Training

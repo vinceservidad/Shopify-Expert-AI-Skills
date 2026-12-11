@@ -4,7 +4,7 @@ description: "Analyzes Shopify sales, top sellers, AOV, and profit changes. Reco
 license: MIT
 metadata:
   author: vinceservidad
-  version: "0.1.6"
+  version: "0.1.7"
 ---
 
 # Shopify Analytics
