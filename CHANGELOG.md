@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Guide: plugin download link (2026-12-11)
+
+- The guide's skills-only plugin button now downloads the v0.2.6 release asset instead of v0.2.4. Both `wrangler.guide.jsonc` and `wrangler.public.jsonc` set `PLUGIN_DOWNLOAD_URL`.
+
 ## [0.2.6] - 2026-12-11
 
 ### Plugin 0.2.6: humanized copy check
