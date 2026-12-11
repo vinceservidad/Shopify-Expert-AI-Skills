@@ -229,3 +229,10 @@ test('guide copy on generated pages follows the copy rules: no banned words, em 
     assert.doesNotMatch(page, /class="[^"]*\bcard\b/);
   }
 });
+
+test('an unclosed code fence does not swallow the rest of the page', () => {
+  const out = renderMarkdown(['## Before', '', '```text', 'Dispute summary: Order [name]', '', '## After', '', 'Closing paragraph.'].join('\n'));
+  assert.match(out, /<h2[^>]*>After<\/h2>/, 'a heading after an unclosed fence still renders as a heading');
+  assert.match(out, /<p>Closing paragraph\.<\/p>/, 'a paragraph after an unclosed fence still renders as a paragraph');
+  assert.match(renderMarkdown('```\nclosed\n```\n\nAfter.'), /<pre[^>]*><code>closed<\/code><\/pre>[\s\S]*<p>After\.<\/p>/, 'a closed fence still renders as code');
+});

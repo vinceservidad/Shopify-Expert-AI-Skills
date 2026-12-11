@@ -153,6 +153,11 @@ function renderBlocks(lines: string[], context: Context): string {
         if (close.startsWith(marker[0]!.repeat(marker.length)) && /^[`~]+$/.test(close)) break;
         body.push(lines[j]!.slice(Math.min(indent, indentOf(lines[j]!))));
       }
+      if (j >= lines.length) {
+        // No closing fence: end the block at the first blank line so the rest of the page still renders.
+        const blank = body.findIndex(isBlank);
+        if (blank >= 0) { j = i + 1 + blank; body.length = blank; }
+      }
       const language = fence[3] ? ` data-lang="${escapeHtml(fence[3])}"` : '';
       out.push(`<pre class="md-code" tabindex="0"${language}><code>${escapeHtml(body.join('\n'))}</code></pre>`);
       i = j + 1; continue;

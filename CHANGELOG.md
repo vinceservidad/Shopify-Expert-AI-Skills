@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Guide: unclosed code fence and getting-started steps (2026-12-11)
+
+- The guide's Markdown renderer ended an unclosed code fence only at the end of the page, so everything after it rendered as code. It now ends the block at the first blank line. A new test fails on the old code and passes on the new.
+- `docs/getting-started.md` lost its step 3 heading, so the steps went 1, 2, 4, 5. "3. State the authorization boundary" is back.
+
 ## [0.2.7] - 2026-12-11
 
 ### Plugin 0.2.7: 26-rule copy check

@@ -10,7 +10,7 @@ A map of the state the connector, Worker and scripts keep without naming it as a
 | P4 | `/app/checks` skipped the abuse limiter. Each call makes a Shopify token exchange and a store read. | `connector/src/auth.ts` | Fixed in PR 8. Since PR 74, checks and owner approvals count as 2 against the Worker's per-IP limit. |
 | P2 | An approval whose token step returned nothing left the pairing stuck in `processing` until the code expired (600 s). | `connector/src/public-auth.ts` (`/app/pairing/approve`) | Fixed in PR 8: the pairing is released for a fresh review. |
 | P1 | The custom-app OAuth callback uses up the one-time `state` before it checks the HMAC, so a failed callback forces a restart. | `connector/src/auth.ts` (`/oauth/shopify/callback`) | By design. It fails closed. |
-| P5 | An unclosed code fence in Markdown swallows the rest of the page. | `connector/src/public-ui/markdown.ts` | Open, latent. No skill file has an unclosed fence today. |
+| P5 | An unclosed code fence in Markdown swallows the rest of the page. | `connector/src/public-ui/markdown.ts` | Fixed: an unclosed fence now ends at the first blank line, and a test covers it. |
 | — | If the Durable Object cleanup threw, the hourly alarm was not re-armed until the next request. | `connector/worker/index.ts` (`alarm()`) | Fixed in PR 8 with `sweepThenRearm`. |
 | — | `/health` reported version `0.2.0` and 12 tools. | `connector/src/http.ts` | Fixed in PR 8: it uses `CONNECTOR_VERSION` and `TOOLKIT_TOOL_COUNT`. |
 | — | Eval runner crash gaps: the reservation write was not atomic, and a crash during freeze or between judge provenance and `reviews.json` blocked a rerun. | `scripts/model_evaluations.py` | Fixed in PR 8, with crash and race tests. |
