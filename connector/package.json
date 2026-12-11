@@ -1,6 +1,6 @@
 {
   "name": "shopify-va-toolkit-connector",
-  "version": "0.2.7",
+  "version": "0.2.8",
   "private": true,
   "description": "Read-only Shopify MCP connector for the independent Shopify VA Toolkit",
   "type": "module",
