@@ -32,7 +32,7 @@ The toolkit should help those people understand **what to do first, what comes n
 | Shopify theme task | Tested scoped code, verified deployment state, rollback | `shopify-theme-development` |
 | Store reporting | Reconciled metrics, findings, decision | `shopify-analytics` |
 
-This table illustrates the *job-first* approach. The canonical full ownership map is [task routing](../skills/shopify-va/references/task-routing.md); do not create a duplicate catalog here.
+These rows are examples. The full ownership map is [task routing](../skills/shopify-va/references/task-routing.md); do not create a duplicate catalog here.
 
 ## Operating design
 

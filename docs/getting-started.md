@@ -1,7 +1,7 @@
 # Marketing Skills VA Toolkit: Your First Product Draft
 
 Use [the usage guide](../USAGE.md) for installation, your first assignment, and
-troubleshooting. This page is a short route to the supporting references.
+troubleshooting.
 
 ## 1. Choose one owner skill
 
