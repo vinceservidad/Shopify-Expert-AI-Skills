@@ -42,6 +42,6 @@ Shopify evaluates **Order Routing** rules in top-to-bottom priority order at che
 
 ## 3. Safe handoff & editing rules for routed orders
 
-- **Never blindly change fulfillment location** on an order already `Submitted` or `In progress` at a 3PL without confirming the 3PL accepted the cancellation—otherwise both locations may ship duplicate packages.
+- **Never blindly change fulfillment location** on an order already `Submitted` or `In progress` at a 3PL without confirming the 3PL accepted the cancellation, because both locations may ship duplicate packages.
 - **When editing or canceling a split order**, verify each fulfillment order separately (tracking number, carrier scan state, restock location) so restocked units return to the physical location that holds them.
 - **Pre-change check**: Capture current routing rule order and shipping profile assignments before modifying rules, and run a test checkout (without completing live payment, or using Bogus Gateway on a dev store) for each affected market and multi-item cart.

@@ -1,6 +1,6 @@
 # Designing step-by-step Shopify job workflows
 
-Use this when enhancing procedures inside the current skills. The aim is a **real assignment → correct sequence → verifiable deliverable**, not another abstract framework. Read [product brief](product-brief.md) and reuse canonical [lifecycle](../skills/shopify-va/references/store-operating-lifecycle.md), [routing](../skills/shopify-va/references/task-routing.md), [skill writing guidance](skill-writing-guide.md), and [operating checklists](../skills/shopify-va/references/operating-checklists.md).
+Use this when enhancing procedures inside the current skills. The aim is a **real assignment → correct sequence → verifiable deliverable**. Read [product brief](product-brief.md) and reuse canonical [lifecycle](../skills/shopify-va/references/store-operating-lifecycle.md), [routing](../skills/shopify-va/references/task-routing.md), [skill writing guidance](skill-writing-guide.md), and [operating checklists](../skills/shopify-va/references/operating-checklists.md).
 
 ## Required design questions
 

@@ -70,14 +70,14 @@ The toolkit also has eight repeatable workflows using the existing guides. A wor
 
 | Say... | Have ready |
 | --- | --- |
-| “Set up my client's work guide.” | Brand voice, policies, assigned tasks and who approves or handles exceptions. |
-| “Plan today's work.” | Client brief, dated task list, deadlines and available working time. |
-| “Check this product listing.” | Target product, current listing and approved product facts. |
-| “Review my product catalog.” | Products or export to check, approved identifiers and naming rules. |
-| “Review stock.” | Target items, stock by location and the owner's stock thresholds. |
-| “Help me answer this customer.” | Customer question, approved policy and verified order facts when relevant. |
-| “Prepare my handover.” | Work log, drafts, verification evidence, blocked tasks and next owners. |
-| “Train a new VA.” | Assigned task, current instructions, sanitized examples and reviewer criteria. |
+| "Set up my client's work guide." | Brand voice, policies, assigned tasks and who approves or handles exceptions. |
+| "Plan today's work." | Client brief, dated task list, deadlines and available working time. |
+| "Check this product listing." | Target product, current listing and approved product facts. |
+| "Review my product catalog." | Products or export to check, approved identifiers and naming rules. |
+| "Review stock." | Target items, stock by location and the owner's stock thresholds. |
+| "Help me answer this customer." | Customer question, approved policy and verified order facts when relevant. |
+| "Prepare my handover." | Work log, drafts, verification evidence, blocked tasks and next owners. |
+| "Train a new VA." | Assigned task, current instructions, sanitized examples and reviewer criteria. |
 
 Open [Practical VA jobs](docs/va-workflows.md), attach the job's owner guide and linked reference, then use its [sample request](docs/prompt-library.md#practical-va-jobs). Missing policies, facts or thresholds remain gaps for the owner to resolve. A checklist alone does not prove that a task or store change is complete.
 
@@ -93,9 +93,9 @@ Connecting a store lets the AI use current store information instead of relying 
 | This toolkit's hosted connector | Reading store details, products, variants, stock, and order summaries. It cannot edit the store. |
 | A separate approved Shopify editing connection | Supported changes allowed by that connection, your account permissions, and your approval. |
 
-Our hosted connector is **read-only**. It was verified on **VA Toolkit Connector Test**, a development store with sample data, on September 30, 2026. It has not been verified for every merchant store. The original hosted order test returned no orders. Later local 0.2.0 testing read an unpaid sample order and both item pages; that did not replace the hosted service or verify a public app.
+Our hosted connector is read-only. It was verified on VA Toolkit Connector Test, a development store with sample data, on September 30, 2026. It has not been verified for every merchant store. The original hosted order test returned no orders. Later local 0.2.0 testing read an unpaid sample order and both item pages; that did not replace the hosted service or verify a public app.
 
-The original hosted development-store Worker is **0.1.0 with eight tools**. The **0.2.5** plugin/connector source has **20 read-only tools**, adding workflow discovery, task preparation, product and order details, a daily store check, collections, metafields, reports, discounts, themes and customer totals. The public-app Worker runs 0.2.5, but its store sign-in is waiting for Shopify App Store review. Using the original hosted URL does not enable the newer tools. The upgrade keeps the existing read permissions (`read_products`, `read_inventory`, `read_orders`) and cannot edit the store. The new order-details read excludes customer identities, addresses and payment details.
+The original hosted development-store Worker is 0.1.0 with eight tools. The 0.2.5 plugin/connector source has 20 read-only tools, adding workflow discovery, task preparation, product and order details, a daily store check, collections, metafields, reports, discounts, themes and customer totals. The public-app Worker runs 0.2.5, but its store sign-in is waiting for Shopify App Store review. Using the original hosted URL does not enable the newer tools. The upgrade keeps the existing read permissions (`read_products`, `read_inventory`, `read_orders`) and cannot edit the store. The new order-details read excludes customer identities, addresses and payment details.
 
 Supported editing depends on the separate integration. See Shopify's instructions for [ChatGPT](https://help.shopify.com/en/manual/ai-powered-tools/connecting-ai-tools/shopify-plugin-for-chatgpt) or [Claude](https://help.shopify.com/en/manual/ai-powered-tools/connecting-ai-tools/shopify-connector-for-claude). Installing the guides alone does not give either app access to your store.
 

@@ -27,7 +27,7 @@ status_recommendation:  # keep | replace with native | test disable | uninstall 
 
 1. **Spot redundant paid apps**: Flag paid apps duplicating built-in Shopify features (e.g., basic search/filters vs. Shopify Search & Discovery, basic email capture vs. Shopify Forms, simple alerts vs. Shopify Flow, simple bundles vs. Shopify Bundles) only after checking whether the store relies on advanced app-only features.
 2. **Check orphaned code from old apps**: Uninstalling a legacy app in Shopify Admin does **not** always remove snippets or `<script>` tags it injected into `theme.liquid`, `product` templates, or `cart` files. Audit `theme.liquid` and `snippets/` (via `shopify-theme-development`) for dead script URLs or 404 console errors.
-3. **Check mobile script weight**: Inspect network requests and console errors on homepage, collection, and product pages—pop-ups, chat widgets, loyalty launchers, and review carousels often collide on `390px` mobile screens and block the Add-to-Cart button.
+3. **Check mobile script weight**: Inspect network requests and console errors on homepage, collection, and product pages. Pop-ups, chat widgets, loyalty launchers, and review carousels often collide on `390px` mobile screens and block the Add-to-Cart button.
 4. **Backup before removal**: Duplicate the live theme and export app data (reviews CSV, redirects, loyalty balances, quiz responses) before any approved uninstall.
 
 ## 2. Product Review Moderation & UGC Hygiene

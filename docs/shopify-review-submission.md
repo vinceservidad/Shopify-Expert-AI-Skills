@@ -11,7 +11,7 @@ Prepared September 30, 2026. **Deployed candidate; not submitted or approved.** 
 - Purpose: supply read-only store evidence and practical task instructions for use with the merchant's own ChatGPT, Claude or other supported MCP client.
 - Public product guide: `https://mktskills.com/shopify-va` (live candidate guide on `mkt-skills-shopify-guide`, version `99d1611b-3ac1-40cb-924f-07bdccfbcc28` at 100% traffic).
 - Privacy notice: `https://mktskills.com/shopify-va/privacy` (HTTP 200).
-- Support: `support@mktskills.com` — Cloudflare Email Routing forwarding rule `514a72c4bf03416fbbd8a939b82477d2` (`enabled: true`) is configured to the owner's verified Gmail address; one live test email receipt must still be confirmed.
+- Support: `support@mktskills.com`. Cloudflare Email Routing forwarding rule `514a72c4bf03416fbbd8a939b82477d2` (`enabled: true`) is configured to the owner's verified Gmail address; one live test email receipt must still be confirmed.
 - Candidate App Home: `https://shopify-mcp.mktskills.com/app` (HTTP 200 on deployed Worker `mkt-skills-shopify-preview`, version `8c382457-65a0-4b88-ab38-967abf0f0990` at 100% traffic; earlier Sep 30 preview URL was `https://mkt-skills-shopify-preview.vinceluxxe.workers.dev/app`). A successful live embedded Shopify session is still unverified.
 - Earlier preview guide URL: [Marketing Skills VA Toolkit preview](https://mkt-skills-shopify-guide.vinceluxxe.workers.dev/shopify-va) (Sep 30 `workers.dev` preview).
 - App ID: `429932052481`, Public distribution.
