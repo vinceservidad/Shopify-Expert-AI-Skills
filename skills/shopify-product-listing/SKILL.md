@@ -4,7 +4,7 @@ description: "Creates and quality-checks Shopify product listings from approved 
 license: MIT
 metadata:
   author: vinceservidad
-  version: "0.2.7"
+  version: "0.2.8"
 ---
 
 # Shopify Product Listing

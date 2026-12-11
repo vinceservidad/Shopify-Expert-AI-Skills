@@ -4,6 +4,17 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.2.7] - 2026-12-11
+
+### Plugin 0.2.7: 26-rule copy check
+
+- Bump the six plugin manifests and the connector to 0.2.7 so `claude plugin update`
+  delivers the 26-rule copy quality check and the quote cleanup.
+- Bump the patch version of the 16 skills whose files changed since v0.2.6. Only
+  `shopify-flow-automation`, `shopify-merchandising` and `shopify-theme-development` are unchanged.
+- Add `releases/v0.2.7` (both plugin targets, 19 skill ZIPs and `SHA256SUMS`) and point
+  the README, setup guides and the guide's download links at it.
+
 ### Copy quality: full humanizer coverage (2026-12-11)
 
 - The shared `copy-quality-check.md` in 10 skills now has 26 rules. Rules 23 to 26 add the remaining humanizer patterns that matter for store copy: sales language, inflated significance, guesses written as facts, and copy that describes itself. A new example rewrites a "nestled" and "testament" product line into specs.

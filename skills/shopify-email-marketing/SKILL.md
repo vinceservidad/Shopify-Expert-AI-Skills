@@ -4,7 +4,7 @@ description: "Plans and audits Shopify email and SMS flows, abandoned cart, welc
 license: MIT
 metadata:
   author: vinceservidad
-  version: "0.1.5"
+  version: "0.1.6"
 ---
 
 # Shopify Email Marketing

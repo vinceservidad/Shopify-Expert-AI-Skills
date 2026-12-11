@@ -4,7 +4,7 @@ description: "Plans, routes, tracks, and verifies mixed Shopify task lists throu
 license: MIT
 metadata:
   author: vinceservidad
-  version: "0.3.9"
+  version: "0.3.10"
 ---
 
 # Shopify VA
