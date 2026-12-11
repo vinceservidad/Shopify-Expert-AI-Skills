@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Copy quality: humanizer pass (2026-12-11)
+
+- Ran the humanizer checks over the skills, docs and root guides. 18 files changed: prose em dashes, decorative bold, curly quotes, one strawman contrast, filler adverbs and two metaphors. Instructions, headings, code, links and numbers are unchanged, and a script check confirmed it.
+- The shared `copy-quality-check.md` used by 10 skills now has 22 rules instead of 15. The 7 new rules cover chatbot leftovers, staged openers, deep-sounding sayings, answers to objections nobody raised, "serves as" in place of "is", stacked qualifiers and replies that rebuild context the reader already has. They adapt patterns from [humanizer](https://github.com/blader/humanizer) by Siqi Chen (MIT License).
+
 ### Docs: state machine map (2026-12-11)
 
 - Added `docs/state-machines.md`: the 31 implicit state machines in the connector, Worker and scripts, the probe findings and the PR that fixed each one.
