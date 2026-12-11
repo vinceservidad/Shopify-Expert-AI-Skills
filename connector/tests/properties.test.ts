@@ -143,7 +143,7 @@ test('Property 1: public-pages rejects invalid pluginDownloadUrl, openMcpUrl, an
   const validCustom: PublicPageConfig = {
     ...baseConfig,
     basePath: '/custom-va/tools',
-    pluginDownloadUrl: 'https://github.com/vinceservidad/Shopify-Expert-AI-Skills/releases/download/v0.2.7/shopify-va-toolkit-skills-only.plugin',
+    pluginDownloadUrl: 'https://github.com/vinceservidad/Shopify-Expert-AI-Skills/releases/download/v0.2.8/shopify-va-toolkit-skills-only.plugin',
     openMcpUrl: 'https://mcp.example.com/shopify-skills',
   };
   const productHtml = renderProductPage(validCustom);

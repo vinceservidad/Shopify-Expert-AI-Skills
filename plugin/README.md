@@ -27,14 +27,14 @@ repository and connect its real HTTPS `/mcp` URL. The repository URL is a source
 link, not an MCP endpoint. The supplied local plugin does not silently choose a
 hosted service or register an app in a public directory.
 
-This version, `0.2.7`, exposes 20 read-only tools locally. Ask "Plan today's work" or
+This version, `0.2.8`, exposes 20 read-only tools locally. Ask "Plan today's work" or
 "Prepare my end-of-day handover." The workflow list names the inputs needed;
 task preparation returns guides, missing-input checks and review steps. It does
 not analyze your files or complete the job itself. Keep client briefs in your
 chat or project files. No scheduler or client-document storage is included.
 
 The original development-store Worker remains the separately deployed `0.1.0`
-release with eight tools. The public-app Worker runs `0.2.7`, but its store
+release with eight tools. The public-app Worker runs `0.2.8`, but its store
 sign-in is waiting for Shopify App Store review. Installing this package does
 not change either service or grant access to another Shopify integration.
 

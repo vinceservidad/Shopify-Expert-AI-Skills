@@ -7,7 +7,7 @@ import { listWorkflows, prepareWorkflow, WORKFLOW_IDS } from './workflows.js';
 import { customerSummaryVariables, dailyCheckVariables, reportDescriptions, reportQuery, REPORT_IDS, REPORT_PERIODS, summarizeDailyCheck } from './reports.js';
 
 /** Matches package.json; tests fail if they drift. */
-export const CONNECTOR_VERSION = '0.2.7';
+export const CONNECTOR_VERSION = '0.2.8';
 /** Tools the signed-in toolkit server registers; tests compare it with tools/list. */
 export const TOOLKIT_TOOL_COUNT = 20;
 

@@ -4,6 +4,16 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.2.8] - 2026-12-11
+
+### Plugin 0.2.8: Meta Ads attribution wording
+
+- Bump the six plugin manifests and the connector to 0.2.8 so `claude plugin update`
+  delivers the humanizer audit fix to `shopify-meta-ads` (0.1.7). The other 18 skills
+  are unchanged, and their ZIPs are byte-identical to v0.2.7.
+- Add `releases/v0.2.8` (both plugin targets, 19 skill ZIPs and `SHA256SUMS`) and point
+  the README, setup guides and the guide's download links at it.
+
 ### Copy quality: humanizer audit (2026-12-11)
 
 - Six parallel readers checked the 134 in-scope Markdown files for humanizer's structural patterns. They flagged 44 lines. 40 were kept: most are "X is not Y" instructions that correct a mistake a VA would actually make, or legal and safety notes.
