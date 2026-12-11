@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Guide: humanizer check of page copy (2026-12-11)
+
+- Checked the guide's homepage, setup, privacy, skill page and App Home copy against the humanizer patterns. One clipped contrast ("instead of guessing") in a sample task result was rewritten. The rest already passed.
+
 ### Guide: plugin download link (2026-12-11)
 
 - The guide's skills-only plugin button now downloads the v0.2.6 release asset instead of v0.2.4. Both `wrangler.guide.jsonc` and `wrangler.public.jsonc` set `PLUGIN_DOWNLOAD_URL`.

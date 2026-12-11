@@ -186,7 +186,7 @@ const SAMPLE_OUTPUTS: readonly SampleOutput[] = [
     inputText: 'Supplier sheet for a 500 ml stainless steel travel mug. Product weight and dishwasher rules are missing.',
     outputPoints: [
       'Drafts the product title, short description, and three bullets from confirmed facts only.',
-      'Asks the store owner for product weight and care rules instead of guessing.',
+      'Asks the store owner for the missing product weight and care rules.',
       'Keeps the draft unsaved until the store owner confirms pricing and stock.',
     ],
   },
