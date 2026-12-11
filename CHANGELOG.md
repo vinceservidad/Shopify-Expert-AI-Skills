@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Docs: state machine map (2026-12-11)
+
+- Added `docs/state-machines.md`: the 31 implicit state machines in the connector, Worker and scripts, the probe findings and the PR that fixed each one.
+
 ### Retire the Cloudflare CI Worker (2026-12-10)
 
 - Deleted the `shopify-skills-ci` Worker, its build trigger and the `mkt-skills/shopify-expert-ai-skills` Cloudflare Artifacts repo that fed it.
