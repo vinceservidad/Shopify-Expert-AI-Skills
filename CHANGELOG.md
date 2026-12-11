@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Copy quality: humanizer audit (2026-12-11)
+
+- Six parallel readers checked the 134 in-scope Markdown files for humanizer's structural patterns. They flagged 44 lines. 40 were kept: most are "X is not Y" instructions that correct a mistake a VA would actually make, or legal and safety notes.
+- Fixed 4: a self-describing line in `docs/getting-started.md`, a self-describing line in `docs/product-brief.md`, present tense in the retired Artifacts mirror section of `docs/artifacts-deploy.md`, and the "a model, not a ledger" saying in `shopify-meta-ads/SKILL.md`, which now says plainly that attribution is a modeled estimate and does not record actual sales.
+
 ### Guide: unclosed code fence and getting-started steps (2026-12-11)
 
 - The guide's Markdown renderer ended an unclosed code fence only at the end of the page, so everything after it rendered as code. It now ends the block at the first blank line. A new test fails on the old code and passes on the new.

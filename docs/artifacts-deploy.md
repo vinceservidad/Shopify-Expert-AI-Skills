@@ -52,7 +52,7 @@ merge to feat/cloudflare-hosted-mcp
   → Workers Builds builds and deploys mkt-skills-shopify-guide
 ```
 
-Nobody deploys from a laptop. A commit that fails the checks is never mirrored, so it is never deployed.
+No one deployed from a laptop. A commit that failed the checks was never mirrored, so it was never deployed.
 
 ## Status and cost
 
