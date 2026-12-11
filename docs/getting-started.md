@@ -14,6 +14,8 @@ Complete the relevant fields in the [business context template](business-context
 
 If the app rejects them, make copies ending in `.txt`: **SKILL.txt**, **listing-fields.txt**, and **qa-checklist.txt**. Attach those copies, leaving the originals unchanged. You can also paste their contents from a text editor. Your account may have upload limits.
 
+## 3. State the authorization boundary
+
 Name read-only, draft-only, save-inactive, or exact approved implementation scope.
 See [evidence and authorization](evidence-and-authorization.md) for the rules.
 
