@@ -16,7 +16,7 @@ test('the hero animation is served from the guide origin as JavaScript', () => {
 
 test('the product page loads the hero script by URL and marks the canvas decorative', () => {
   const html = publicContent('/shopify-va', config)!.body as string;
-  assert.match(html, /<script src="\/shopify-va\/assets\/hero\.js" defer><\/script>/);
+  assert.match(html, /<script src="\/shopify-va\/assets\/hero\.js\?v=[0-9a-f]{8}" defer><\/script>/);
   assert.match(html, /<canvas class="hero-canvas" data-hero-canvas aria-hidden="true"><\/canvas>/);
 });
 

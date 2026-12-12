@@ -215,3 +215,14 @@ test('each skill row shows its category icon and a quiet secondary Copy prompt b
   assert.match(rule('.cat-icon'), /width:16px;height:16px;stroke-width:1\.5/);
   assert.match(rule('.skill-actions a'), /font-weight:600;color:var\(--accent\)/, '"Read the skill" stays the stronger action');
 });
+
+test('static asset URLs carry a content hash, so a deploy never pairs new HTML with a cached old stylesheet', () => {
+  const html = publicContent('/shopify-va', config)!.body as string;
+  for (const asset of ['public.css', 'theme.js', 'hero.js', 'sequence.js']) {
+    const match = html.match(new RegExp(`/shopify-va/assets/${asset.replace('.', '\\.')}\\?v=([0-9a-f]{8})"`));
+    assert.ok(match, `${asset} link has a ?v= content hash`);
+    const served = publicContent(`/shopify-va/assets/${asset}`, config);
+    assert.ok(served, `${asset} is still served at its plain path`);
+  }
+  assert.match(html, /<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor"/, 'the copy icon keeps its own size and outline without CSS');
+});
