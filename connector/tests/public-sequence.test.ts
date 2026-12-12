@@ -21,7 +21,7 @@ test('the strip script is served from the guide origin and loaded by URL under t
     assert.ok(content && typeof content.body === 'string', path);
     assert.equal(content.contentType, 'text/javascript; charset=utf-8');
   }
-  assert.match(page(), /<script src="\/shopify-va\/assets\/sequence\.js" defer><\/script>/);
+  assert.match(page(), /<script src="\/shopify-va\/assets\/sequence\.js\?v=[0-9a-f]{8}" defer><\/script>/);
   for (const tag of page().match(/<script\b[^>]*>/g) ?? []) {
     if (/type="application\/ld\+json"/.test(tag)) continue;
     assert.match(tag, /\ssrc="/, `executable inline script ${tag}`);

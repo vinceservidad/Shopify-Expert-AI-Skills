@@ -128,7 +128,8 @@ test('links inside skill files go to on-site reference pages, and every on-site 
     assert.doesNotMatch(page, /href="(?!https:\/\/github\.com\/)[^"]*references\/[a-z0-9-]+\.md/, `${path}: a reference link still points at a .md file`);
     for (const [, href] of page.matchAll(/href="(\/shopify-va[^"#]*)(?:#[^"]*)?"/g)) {
       if (href!.includes('/references/')) referenceLinks++;
-      assert.ok(publicContent(href!, config), `${path} links to ${href}, which is not served`);
+      // The Worker routes on url.pathname, so a ?v= asset hash is not part of the path it serves.
+      assert.ok(publicContent(href!.split('?')[0]!, config), `${path} links to ${href}, which is not served`);
     }
   }
   assert.ok(referenceLinks > 200, `found ${referenceLinks} on-site reference links`);
