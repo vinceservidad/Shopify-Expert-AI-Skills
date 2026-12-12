@@ -1,7 +1,8 @@
 /* Marketing Skills, Shopify VA public design system (anti-slop spec, 2026-11-27):
    - Dark charcoal ladder: ground #15191a, surface #1d2223 (wells, inputs, code, the open drawer), line #343c3d,
      ink #eff2f0, muted #b2bbb6. Two accents with separate roles: accent #62c597 for links, the primary button and
-     selected state; signal #eab04f for one thing only, the lit "What comes first" step (row number and gate).
+     selected state; signal #eab04f for the lit "What comes first" step (row number and gate) and for the flagged
+     cells and blocked rows in the Messy CSV sample, always beside a text label.
      Text passes 7:1 and accents 4.5:1 (in fact 7:1) on every surface they sit on (tests/public-contrast.test.ts).
    - Self-hosted OFL fonts served from 'self': Schibsted Grotesk (headings, variable 400-900), IBM Plex Sans 400/600
      (body and UI), IBM Plex Mono 400 (code, commands, the stage numbers). font-display:swap.
@@ -84,7 +85,7 @@ body.has-hero .top-bar{position:absolute;inset:0 0 auto 0;border-bottom:0;backgr
 body.has-hero .top-bar a:focus-visible,.site-footer a:focus-visible{outline-color:var(--accent)}
 
 /* Hero: the canvas is the one animated background; the content is a left-aligned split from 1024px */
-.hero.stage{position:relative;isolation:isolate;overflow:hidden;width:100%;padding:124px 0 var(--gap-end);color:var(--ink);background:var(--ground)}
+.hero.stage{position:relative;isolation:isolate;overflow:hidden;width:100%;padding:156px 0 var(--gap-end);color:var(--ink);background:var(--ground)}
 .hero-canvas{position:absolute;inset:0;z-index:-1;width:100%;height:100%;display:block;opacity:0}
 .hero-canvas.is-live{opacity:1}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:56px;align-items:start;text-align:left}
@@ -138,6 +139,23 @@ body.has-hero .top-bar a:focus-visible,.site-footer a:focus-visible{outline-colo
 .ex-input{margin:0 0 24px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius-well);background:var(--surface);font-family:var(--mono);font-size:14px;line-height:1.55;color:var(--ink)}
 .ex-points{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
 .ex-points li{padding:10px 0;margin:0;border-bottom:1px solid var(--line);color:var(--ink)}
+/* Messy CSV sample: the pasted export as a real table inside the input well, and the pilot or blocked split under
+   the first returned point. Flagged cells carry a text label in a dashed signal outline, never colour alone. The
+   well scrolls on its own if a very narrow screen cannot fit the four columns. */
+.ex-table-wrap{margin:0 0 24px;border:1px solid var(--line);border-radius:var(--radius-well);background:var(--surface);overflow-x:auto}
+.ex-table{width:100%;border-collapse:collapse;text-align:left}
+.ex-table caption{caption-side:bottom;padding:10px 12px;border-top:1px solid var(--line);font-size:14px;line-height:1.45;color:var(--muted);text-align:left}
+.ex-table th{padding:10px 12px 8px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600;line-height:1.3;color:var(--muted);vertical-align:bottom}
+.ex-table td{padding:8px 12px;font-family:var(--mono);font-size:14px;line-height:1.4;color:var(--ink);vertical-align:top}
+.ex-table tbody tr+tr{border-top:1px solid var(--line)}
+.ex-was{display:block;font-family:var(--sans);color:var(--muted);white-space:nowrap}
+.ex-flag{display:inline-block;padding:0 6px;border:1px dashed var(--signal);border-radius:var(--radius-well);font-family:var(--sans);font-weight:600;color:var(--signal)}
+.ex-split{list-style:none;padding:0;margin:8px 0 0}
+.ex-points .ex-split li{display:grid;grid-template-columns:104px 1fr;gap:0 12px;padding:4px 0 0;border-bottom:0;font-size:14px;line-height:1.45}
+.ex-split-label{font-weight:600}
+.ex-pilot{color:var(--accent)}
+.ex-blocked{color:var(--signal)}
+@media(max-width:440px){.ex-table th,.ex-table td{padding-left:8px;padding-right:8px}}
 
 /* Bands: spacing varies by role. A major section opens with a big gap and a hairline; a related one follows closely. */
 .band{width:100%;background:var(--ground)}
@@ -212,7 +230,13 @@ p{margin:0 0 14px;max-width:var(--measure);text-wrap:pretty}
 .skill-entry .copy-btn{position:relative;z-index:1}
 .skill-entry:hover .skill-link{text-decoration:underline}
 .skill-entry h3{font-size:20px;margin:0;color:var(--ink)}
-.skill-cat{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.skill-cat{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);margin-top:4px}
+.cat-icon{flex:none;width:16px;height:16px;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.seg-tab .cat-icon{margin-right:6px;vertical-align:-2px}
+.copy-btn-quiet{padding:6px 10px;border-color:transparent;background:transparent;color:var(--muted);font-weight:400}
+.copy-btn-quiet:hover{border-color:var(--line);background:transparent;color:var(--ink)}
+.copy-btn-quiet.is-copied{color:var(--accent)}
+.copy-btn-quiet svg{width:14px;height:14px;margin-right:6px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .skill-entry p{font-size:16px;line-height:1.5;margin:0;color:var(--ink)}
 .skill-empty{padding:40px 0;text-align:center}
 .skill-empty p{margin:0 auto 16px;max-width:none}
@@ -354,7 +378,7 @@ html:has(body.app-home){background:#f6f6f7;color-scheme:light}
   :root{--gap-major:80px;--gap-related:40px;--gap-end:64px}
   .family-header{gap:12px}
   .family-nav{gap:14px}
-  .hero.stage{padding-top:124px}
+  .hero.stage{padding-top:156px}
   .hero-sub{font-size:20px}
   .ex-tabs{display:flex;width:100%}
   .ex-tabs label{flex:1 1 auto}
@@ -366,6 +390,7 @@ html:has(body.app-home){background:#f6f6f7;color-scheme:light}
   .apps-matrix{grid-template-columns:1fr}
   .skill-entry{grid-template-columns:1fr;padding:16px 12px}
   .skill-actions{justify-content:space-between}
+  .skill-actions .copy-btn-quiet{margin-left:-10px}
   .seg-tabs{width:100%}
   .seg-tab{flex:1 1 auto;min-height:44px;padding:8px 10px}
   .doc-jump a,.seq-gates a{min-height:44px;line-height:44px}
@@ -398,7 +423,7 @@ html:has(body.app-home){background:#f6f6f7;color-scheme:light}
   .family-tabs{order:3;width:100%;height:44px;margin-top:0}
   .family-tabs a{padding:0 10px}
   .family-tabs a:first-child{padding-left:0}
-  .hero.stage{padding-top:140px}
+  .hero.stage{padding-top:176px}
 }
 @media(max-width:560px){
   .cmd-row{flex-direction:column;align-items:stretch;padding:10px}
@@ -423,7 +448,7 @@ html:has(body.app-home){background:#f6f6f7;color-scheme:light}
 /* 16px nav links no longer share a row with the brand on narrow phones: brand, links, then product tabs */
 @media(max-width:420px){
   .family-nav{order:2;width:100%;margin-left:0;justify-content:flex-start;gap:20px}
-  .hero.stage{padding-top:172px}
+  .hero.stage{padding-top:208px}
 }
 @media(max-width:360px){
   .skill-filter{flex-wrap:wrap;gap:8px 12px}

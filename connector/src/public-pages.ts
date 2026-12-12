@@ -4,7 +4,7 @@ import { PUBLIC_STYLES } from './public-ui/styles.js';
 import { THEME_SCRIPT } from './public-ui/theme.js';
 import { HERO_SCRIPT } from './public-ui/hero-canvas.js';
 import { SEQUENCE_SCRIPT } from './public-ui/sequence-canvas.js';
-import { SKILL_CATALOG, SKILL_CATEGORIES, SKILL_COUNT, type SkillCatalogEntry } from './public-ui/skill-groups.js';
+import { SKILL_CATALOG, SKILL_CATEGORIES, SKILL_COUNT, type SkillCatalogEntry, type SkillCategory } from './public-ui/skill-groups.js';
 import { FAVICON_DATA_URI } from './public-ui/favicon.js';
 import { SKILL_DOCS, SKILL_DOCS_UPDATED, SKILL_REFERENCES } from './public-ui/skill-docs.js';
 import { escapeHtml, firstParagraph, markdownTitle, renderMarkdown } from './public-ui/markdown.js';
@@ -148,11 +148,24 @@ const SUPPORTED_APPS: readonly { name: string; mode: string }[] = [
   { name: 'Antigravity', mode: 'Plugin or CLI' },
 ];
 
+/** A cell in a sample input table: a plain value, a value with its old price under it, or a flagged empty cell
+ *  whose label says what is wrong (the signal colour is never the only cue). */
+type SampleCell = string | { value: string; was: string } | { flag: string };
+
+type SampleTable = {
+  headers: readonly string[];
+  rows: readonly (readonly SampleCell[])[];
+  /** How the AI app splits the rows: a label (pilot or blocked) and one short line naming the rows. */
+  split: readonly { kind: 'pilot' | 'blocked'; label: string; text: string }[];
+};
+
 type SampleOutput = {
   id: 'ex-csv' | 'ex-cb' | 'ex-list';
   tab: string;
   skill: string;
+  /** The pasted input in words. With a table it becomes the table caption. */
   inputText: string;
+  inputTable?: SampleTable;
   outputPoints: readonly string[];
 };
 
@@ -162,6 +175,19 @@ const SAMPLE_OUTPUTS: readonly SampleOutput[] = [
     tab: 'Messy CSV',
     skill: 'Catalog & Inventory',
     inputText: 'Product export CSV with 4 rows: 2 price updates, 1 blank inventory count, and 1 variant missing a SKU.',
+    inputTable: {
+      headers: ['Handle', 'Variant SKU', 'Price', 'Inventory'],
+      rows: [
+        ['mug-12oz', 'MUG-BLK', { value: '16.00', was: '18.00' }, '42'],
+        ['tote-bag', 'TOTE-NAT', { value: '22.00', was: '24.00' }, '15'],
+        ['apron', 'APR-SAGE', '32.00', { flag: 'Blank' }],
+        ['mug-12oz', { flag: 'Missing' }, '18.00', '30'],
+      ],
+      split: [
+        { kind: 'pilot', label: 'Pilot import', text: '2 rows. MUG-BLK and TOTE-NAT get their new prices.' },
+        { kind: 'blocked', label: 'Blocked', text: '2 rows. APR-SAGE has a blank inventory count. The second mug-12oz variant has no SKU.' },
+      ],
+    },
     outputPoints: [
       'Splits the file into 2 clean rows for a pilot test and 2 blocked rows.',
       'Prevents the blank inventory cell from resetting live stock to 0.',
@@ -451,14 +477,32 @@ function heroWorkbench(openMcpUrl: string, guideUrl: string): string {
   </div>`;
 }
 
+/** The pasted CSV as a real table, so a merchant sees their own export. Flagged cells carry a text label. */
+function sampleTable(caption: string, table: SampleTable): string {
+  const cell = (value: SampleCell) => {
+    if (typeof value === 'string') return `<td>${escape(value)}</td>`;
+    if ('flag' in value) return `<td class="ex-flagged"><span class="ex-flag">${escape(value.flag)}</span></td>`;
+    return `<td>${escape(value.value)}<span class="ex-was">was ${escape(value.was)}</span></td>`;
+  };
+  const head = table.headers.map(header => `<th scope="col">${escape(header)}</th>`).join('');
+  const rows = table.rows.map(row => `<tr>${row.map(cell).join('')}</tr>`).join('');
+  return `<div class="ex-table-wrap"><table class="ex-table"><caption>${escape(caption)}</caption><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
 function sampleOutputsSection(): string {
   const radios = SAMPLE_OUTPUTS.map(
     (item, index) => `<input class="ex-radio" type="radio" name="ex" id="${item.id}"${index === 0 ? ' checked' : ''}>`,
   ).join('');
   const labels = SAMPLE_OUTPUTS.map(item => `<label for="${item.id}"><span data-tab>${escape(item.tab)}</span></label>`).join('');
-  const panels = SAMPLE_OUTPUTS.map(
-    item => `<div class="ex-panel ${item.id}" data-tabpanel><p class="ex-label">What you paste <span>(${escape(item.skill)})</span></p><p class="ex-input">${escape(item.inputText)}</p><p class="ex-label">What your AI app returns</p><ul class="ex-points">${item.outputPoints.map(point => `<li>${escape(point)}</li>`).join('')}</ul></div>`,
-  ).join('');
+  const panels = SAMPLE_OUTPUTS.map(item => {
+    const input = item.inputTable ? sampleTable(item.inputText, item.inputTable) : `<p class="ex-input">${escape(item.inputText)}</p>`;
+    // The split sits under the first point, which says the file is split, and names the rows on each side.
+    const split = item.inputTable
+      ? `<ul class="ex-split">${item.inputTable.split.map(part => `<li><span class="ex-split-label ex-${part.kind}">${escape(part.label)}</span><span>${escape(part.text)}</span></li>`).join('')}</ul>`
+      : '';
+    const points = item.outputPoints.map((point, index) => `<li>${escape(point)}${index === 0 ? split : ''}</li>`).join('');
+    return `<div class="ex-panel ${item.id}" data-tabpanel><p class="ex-label">What you paste <span>(${escape(item.skill)})</span></p>${input}<p class="ex-label">What your AI app returns</p><ul class="ex-points">${points}</ul></div>`;
+  }).join('');
   return `<div class="ex-box" data-tabs="examples">${radios}<div class="ex-tabs-wrap"><div class="ex-tabs" data-tablist aria-label="Sample tasks">${labels}</div></div><div class="ex-panels">${panels}</div></div>`;
 }
 
@@ -490,15 +534,24 @@ function bottleneckTable(config: PublicPageConfig): string {
   return `<div class="table-wrap"><table class="bottleneck-table"><thead><tr><th scope="col">Problem</th><th scope="col">Fix first</th><th scope="col">Check next</th><th scope="col">Starter prompt</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
+// One-colour 16px line icons for the four skill categories. They inherit the label colour through currentColor.
+const categoryIcon = (shapes: string) => `<svg class="cat-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">${shapes}</svg>`;
+export const CATEGORY_ICONS: Readonly<Record<SkillCategory, string>> = {
+  Catalog: categoryIcon('<path d="M2.5 2.5h5l6 6a1 1 0 0 1 0 1.4l-3.6 3.6a1 1 0 0 1-1.4 0l-6-6z"/><circle cx="5.6" cy="5.6" r=".9"/>'),
+  'Orders & Support': categoryIcon('<path d="M3.5 1.5h9v13l-2.25-1.5L8 14.5 5.75 13 3.5 14.5z"/><path d="M6 5.5h4M6 8.5h4"/>'),
+  'Growth & Ads': categoryIcon('<path d="M2 13.5h12M4.5 13.5v-3M8 13.5v-6.5M11.5 13.5v-10"/>'),
+  'Store & Theme': categoryIcon('<path d="M2 6.5l1.2-4h9.6l1.2 4zM3.5 6.5v7h9v-7M6.5 13.5V10h3v3.5"/>'),
+};
+
 function skillCatalogSection(config: PublicPageConfig): string {
   const tabs = ['All', ...SKILL_CATEGORIES]
     .map(
       (cat, index) =>
-        `<button type="button" class="seg-tab" data-skill-cat="${escape(cat)}" aria-pressed="${index === 0 ? 'true' : 'false'}">${escape(cat)}</button>`,
+        `<button type="button" class="seg-tab" data-skill-cat="${escape(cat)}" aria-pressed="${index === 0 ? 'true' : 'false'}">${cat === 'All' ? '' : CATEGORY_ICONS[cat as SkillCategory]}${escape(cat)}</button>`,
     )
     .join('');
   const items = SKILL_CATALOG.map(
-    skill => `<article class="skill-entry" data-skill-card data-cat="${escape(skill.category)}"><div class="skill-text"><div><h3>${escape(skill.name)}</h3><span class="skill-cat">${escape(skill.category)}</span></div><p>${escape(skill.summary)}</p></div><div class="skill-actions"><button type="button" class="copy-btn copy-btn-line" data-copy="${escape(skill.prompt)}">Copy prompt</button><a class="skill-link" href="${skillPath(config, skill.slug)}"><span>Read the<span class="sr-only"> ${escape(skill.name)}</span> skill</span></a></div></article>`,
+    skill => `<article class="skill-entry" data-skill-card data-cat="${escape(skill.category)}"><div class="skill-text"><div><h3>${escape(skill.name)}</h3><span class="skill-cat">${CATEGORY_ICONS[skill.category]}${escape(skill.category)}</span></div><p>${escape(skill.summary)}</p></div><div class="skill-actions"><button type="button" class="copy-btn copy-btn-quiet" data-copy="${escape(skill.prompt)}" aria-label="Copy prompt: ${escape(skill.name)}">${COPY_ICON}Copy prompt</button><a class="skill-link" href="${skillPath(config, skill.slug)}"><span>Read the<span class="sr-only"> ${escape(skill.name)}</span> skill</span></a></div></article>`,
   ).join('');
   return `<div class="catalog-controls" data-skill-filter-wrap hidden><div class="seg-tabs" role="group" aria-label="Filter skills by category">${tabs}</div><div class="skill-filter"><input type="search" data-skill-filter placeholder="Search skills (stock, ads, Flow)" aria-label="Search Shopify skills"><span data-skill-status role="status">${SKILL_COUNT} skills</span></div></div><div class="skill-index">${items}</div><div class="skill-empty" data-skill-empty hidden><p>No skills match <span class="skill-empty-q" data-skill-empty-query></span>.</p><button type="button" class="copy-btn copy-btn-line" data-skill-reset>Show all skills</button></div>`;
 }

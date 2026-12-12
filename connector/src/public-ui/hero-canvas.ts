@@ -2,7 +2,7 @@
  *  Decorative only (aria-hidden). It plays once: one slow settle of about 3 seconds (SETTLE), then it rests on a still
  *  final frame and no requestAnimationFrame loop keeps running (anti-slop v2: no looping animation). The settle pauses
  *  while the hero is offscreen or the tab is hidden, and reduced motion draws the final frame straight away.
- *  Motif: faint, calm waves in the guide accent (#62c597) and a sea-green second wave, with dots that fade in, kept to the
+ *  Motif: calm, clearly visible waves in the guide accent (#62c597) and a sea-green second wave, with dots that fade in, kept to the
  *  band between the header and the headline so nothing crosses the text. No glow, blur or gradient. */
 export const HERO_SCRIPT = `(function () {
   var canvas = document.querySelector('[data-hero-canvas]');
@@ -18,10 +18,11 @@ export const HERO_SCRIPT = `(function () {
   function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
   function rand(min, max) { return min + Math.random() * (max - min); }
 
+  /* Dots stay inside the wave band too, so none sit over the header links. */
   function seed() {
     dots = [];
     for (var j = 0; j < Math.min(64, Math.max(22, Math.round(width / 22))); j++) {
-      dots.push({ x: rand(0, width), y: rand(0, Math.min(height * .5, bandTop + bandH)), r: rand(.6, 1.6), tw: rand(0, Math.PI * 2), sp: rand(.5, 1.4) });
+      dots.push({ x: rand(0, width), y: rand(bandTop + 4, bandTop + Math.max(8, bandH - 4)), r: rand(.6, 1.6), tw: rand(0, Math.PI * 2), sp: rand(.5, 1.4) });
     }
   }
 
@@ -59,10 +60,10 @@ export const HERO_SCRIPT = `(function () {
     for (var i = 0; i < dots.length; i++) {
       var dot = dots[i], tw = (.3 + .3 * Math.sin(t * dot.sp + dot.tw)) * e;
       ctx.beginPath(); ctx.arc(dot.x, dot.y, dot.r, 0, Math.PI * 2);
-      ctx.fillStyle = rgba(MINT, tw * .42); ctx.fill();
+      ctx.fillStyle = rgba(MINT, tw * 1.2); ctx.fill();
     }
-    wave(t, .3, 14, 210, .30, EMERALD, .22, 1.4);
-    wave(t, .68, 10, 180, -.20, SEA, .14, 1.1);
+    wave(t, .3, 14, 210, .30, EMERALD, .55, 1.6);
+    wave(t, .68, 10, 180, -.20, SEA, .45, 1.4);
   }
 
   function frame(now) {
