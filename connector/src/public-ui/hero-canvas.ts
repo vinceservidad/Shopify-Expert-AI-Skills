@@ -18,10 +18,11 @@ export const HERO_SCRIPT = `(function () {
   function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
   function rand(min, max) { return min + Math.random() * (max - min); }
 
+  /* Dots stay inside the wave band too, so none sit over the header links. */
   function seed() {
     dots = [];
     for (var j = 0; j < Math.min(64, Math.max(22, Math.round(width / 22))); j++) {
-      dots.push({ x: rand(0, width), y: rand(0, Math.min(height * .5, bandTop + bandH)), r: rand(.6, 1.6), tw: rand(0, Math.PI * 2), sp: rand(.5, 1.4) });
+      dots.push({ x: rand(0, width), y: rand(bandTop + 4, bandTop + Math.max(8, bandH - 4)), r: rand(.6, 1.6), tw: rand(0, Math.PI * 2), sp: rand(.5, 1.4) });
     }
   }
 
