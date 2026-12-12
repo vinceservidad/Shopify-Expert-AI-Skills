@@ -4,7 +4,7 @@ import { PUBLIC_STYLES } from './public-ui/styles.js';
 import { THEME_SCRIPT } from './public-ui/theme.js';
 import { HERO_SCRIPT } from './public-ui/hero-canvas.js';
 import { SEQUENCE_SCRIPT } from './public-ui/sequence-canvas.js';
-import { SKILL_CATALOG, SKILL_CATEGORIES, SKILL_COUNT, type SkillCatalogEntry } from './public-ui/skill-groups.js';
+import { SKILL_CATALOG, SKILL_CATEGORIES, SKILL_COUNT, type SkillCatalogEntry, type SkillCategory } from './public-ui/skill-groups.js';
 import { FAVICON_DATA_URI } from './public-ui/favicon.js';
 import { SKILL_DOCS, SKILL_DOCS_UPDATED, SKILL_REFERENCES } from './public-ui/skill-docs.js';
 import { escapeHtml, firstParagraph, markdownTitle, renderMarkdown } from './public-ui/markdown.js';
@@ -490,15 +490,24 @@ function bottleneckTable(config: PublicPageConfig): string {
   return `<div class="table-wrap"><table class="bottleneck-table"><thead><tr><th scope="col">Problem</th><th scope="col">Fix first</th><th scope="col">Check next</th><th scope="col">Starter prompt</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
+// One-colour 16px line icons for the four skill categories. They inherit the label colour through currentColor.
+const categoryIcon = (shapes: string) => `<svg class="cat-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">${shapes}</svg>`;
+export const CATEGORY_ICONS: Readonly<Record<SkillCategory, string>> = {
+  Catalog: categoryIcon('<path d="M2.5 2.5h5l6 6a1 1 0 0 1 0 1.4l-3.6 3.6a1 1 0 0 1-1.4 0l-6-6z"/><circle cx="5.6" cy="5.6" r=".9"/>'),
+  'Orders & Support': categoryIcon('<path d="M3.5 1.5h9v13l-2.25-1.5L8 14.5 5.75 13 3.5 14.5z"/><path d="M6 5.5h4M6 8.5h4"/>'),
+  'Growth & Ads': categoryIcon('<path d="M2 13.5h12M4.5 13.5v-3M8 13.5v-6.5M11.5 13.5v-10"/>'),
+  'Store & Theme': categoryIcon('<path d="M2 6.5l1.2-4h9.6l1.2 4zM3.5 6.5v7h9v-7M6.5 13.5V10h3v3.5"/>'),
+};
+
 function skillCatalogSection(config: PublicPageConfig): string {
   const tabs = ['All', ...SKILL_CATEGORIES]
     .map(
       (cat, index) =>
-        `<button type="button" class="seg-tab" data-skill-cat="${escape(cat)}" aria-pressed="${index === 0 ? 'true' : 'false'}">${escape(cat)}</button>`,
+        `<button type="button" class="seg-tab" data-skill-cat="${escape(cat)}" aria-pressed="${index === 0 ? 'true' : 'false'}">${cat === 'All' ? '' : CATEGORY_ICONS[cat as SkillCategory]}${escape(cat)}</button>`,
     )
     .join('');
   const items = SKILL_CATALOG.map(
-    skill => `<article class="skill-entry" data-skill-card data-cat="${escape(skill.category)}"><div class="skill-text"><div><h3>${escape(skill.name)}</h3><span class="skill-cat">${escape(skill.category)}</span></div><p>${escape(skill.summary)}</p></div><div class="skill-actions"><button type="button" class="copy-btn copy-btn-line" data-copy="${escape(skill.prompt)}">Copy prompt</button><a class="skill-link" href="${skillPath(config, skill.slug)}"><span>Read the<span class="sr-only"> ${escape(skill.name)}</span> skill</span></a></div></article>`,
+    skill => `<article class="skill-entry" data-skill-card data-cat="${escape(skill.category)}"><div class="skill-text"><div><h3>${escape(skill.name)}</h3><span class="skill-cat">${CATEGORY_ICONS[skill.category]}${escape(skill.category)}</span></div><p>${escape(skill.summary)}</p></div><div class="skill-actions"><button type="button" class="copy-btn copy-btn-quiet" data-copy="${escape(skill.prompt)}" aria-label="Copy prompt: ${escape(skill.name)}">${COPY_ICON}Copy prompt</button><a class="skill-link" href="${skillPath(config, skill.slug)}"><span>Read the<span class="sr-only"> ${escape(skill.name)}</span> skill</span></a></div></article>`,
   ).join('');
   return `<div class="catalog-controls" data-skill-filter-wrap hidden><div class="seg-tabs" role="group" aria-label="Filter skills by category">${tabs}</div><div class="skill-filter"><input type="search" data-skill-filter placeholder="Search skills (stock, ads, Flow)" aria-label="Search Shopify skills"><span data-skill-status role="status">${SKILL_COUNT} skills</span></div></div><div class="skill-index">${items}</div><div class="skill-empty" data-skill-empty hidden><p>No skills match <span class="skill-empty-q" data-skill-empty-query></span>.</p><button type="button" class="copy-btn copy-btn-line" data-skill-reset>Show all skills</button></div>`;
 }

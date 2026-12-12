@@ -175,7 +175,7 @@ test('the whole skill row opens its page on this site while Copy prompt keeps wo
     assert.equal(links.length, 1, 'one link per row: the stretched "Read the skill" link');
     assert.match(links[0]!, /^\/shopify-va\/skills\/shopify-[a-z-]+$/);
     assert.doesNotMatch(entry, /github\.com|on GitHub/i);
-    assert.match(entry, /data-copy="[^"]+">Copy prompt<\/button>/);
+    assert.match(entry, /data-copy="[^"]+" aria-label="Copy prompt: [^"]+"><svg [^>]*aria-hidden="true"[\s\S]*?<\/svg>Copy prompt<\/button>/);
   }
   assert.match(rule('.section-head'), /text-align:center/, 'section headings outside the hero stay centred');
 });
@@ -188,4 +188,30 @@ test('the theme script no longer hides anything waiting for a scroll reveal', ()
   runInNewContext(THEME_SCRIPT, { document, window: { IntersectionObserver: IO }, IntersectionObserver: IO, matchMedia: () => ({ matches: false }), setTimeout, Array, Math });
   assert.equal(observed, 0);
   assert.equal(card.classes.size, 0);
+});
+
+test('each skill row shows its category icon and a quiet secondary Copy prompt button', () => {
+  const entries = [...html.matchAll(/<article class="skill-entry"[\s\S]*?<\/article>/g)].map(m => m[0]);
+  assert.equal(entries.length, 19);
+  const iconFor = (cat: string) => html.match(new RegExp(`data-skill-cat="${cat}"[^>]*>(<svg class="cat-icon"[\\s\\S]*?</svg>)`))?.[1];
+  const seen = new Set<string>();
+  for (const entry of entries) {
+    const cat = entry.match(/data-cat="([^"]+)"/)![1]!;
+    const label = entry.match(/<span class="skill-cat">(<svg class="cat-icon"[\s\S]*?<\/svg>)([^<]+)<\/span>/);
+    assert.ok(label, `${cat} row has an icon before its category label`);
+    assert.equal(label[2], cat, 'the label text matches the row category');
+    assert.equal(label[1], iconFor(cat), 'the row icon is the same drawing as its filter tab');
+    assert.match(label[1]!, /viewBox="0 0 16 16"[^>]*fill="none" stroke="currentColor" aria-hidden="true" focusable="false"/);
+    assert.doesNotMatch(label[1]!, /style=|<image|href=|url\(/, 'inline one-colour drawing, no external file or inline style');
+    seen.add(label[1]!);
+    assert.match(entry, /<button type="button" class="copy-btn copy-btn-quiet" data-copy="[^"]+" aria-label="Copy prompt: [^"]+">/);
+    assert.doesNotMatch(entry, /copy-btn-line/, 'the row button is no longer the outlined style');
+  }
+  assert.equal(seen.size, 4, 'four categories, four different icons');
+  assert.doesNotMatch(html, /data-skill-cat="All"[^>]*><svg/, 'the All tab has no icon');
+  assert.equal((html.match(/copy-btn-quiet/g) ?? []).length, 19, 'only the skill rows use the quiet button');
+  assert.match(rule('.copy-btn-quiet'), /border-color:transparent;background:transparent;color:var\(--muted\);font-weight:400/);
+  assert.match(rule('.copy-btn-quiet:hover'), /color:var\(--ink\)/);
+  assert.match(rule('.cat-icon'), /width:16px;height:16px;stroke-width:1\.5/);
+  assert.match(rule('.skill-actions a'), /font-weight:600;color:var\(--accent\)/, '"Read the skill" stays the stronger action');
 });
