@@ -148,11 +148,24 @@ const SUPPORTED_APPS: readonly { name: string; mode: string }[] = [
   { name: 'Antigravity', mode: 'Plugin or CLI' },
 ];
 
+/** A cell in a sample input table: a plain value, a value with its old price under it, or a flagged empty cell
+ *  whose label says what is wrong (the signal colour is never the only cue). */
+type SampleCell = string | { value: string; was: string } | { flag: string };
+
+type SampleTable = {
+  headers: readonly string[];
+  rows: readonly (readonly SampleCell[])[];
+  /** How the AI app splits the rows: a label (pilot or blocked) and one short line naming the rows. */
+  split: readonly { kind: 'pilot' | 'blocked'; label: string; text: string }[];
+};
+
 type SampleOutput = {
   id: 'ex-csv' | 'ex-cb' | 'ex-list';
   tab: string;
   skill: string;
+  /** The pasted input in words. With a table it becomes the table caption. */
   inputText: string;
+  inputTable?: SampleTable;
   outputPoints: readonly string[];
 };
 
@@ -162,6 +175,19 @@ const SAMPLE_OUTPUTS: readonly SampleOutput[] = [
     tab: 'Messy CSV',
     skill: 'Catalog & Inventory',
     inputText: 'Product export CSV with 4 rows: 2 price updates, 1 blank inventory count, and 1 variant missing a SKU.',
+    inputTable: {
+      headers: ['Handle', 'Variant SKU', 'Price', 'Inventory'],
+      rows: [
+        ['mug-12oz', 'MUG-BLK', { value: '16.00', was: '18.00' }, '42'],
+        ['tote-bag', 'TOTE-NAT', { value: '22.00', was: '24.00' }, '15'],
+        ['apron', 'APR-SAGE', '32.00', { flag: 'Blank' }],
+        ['mug-12oz', { flag: 'Missing' }, '18.00', '30'],
+      ],
+      split: [
+        { kind: 'pilot', label: 'Pilot import', text: '2 rows. MUG-BLK and TOTE-NAT get their new prices.' },
+        { kind: 'blocked', label: 'Blocked', text: '2 rows. APR-SAGE has a blank inventory count. The second mug-12oz variant has no SKU.' },
+      ],
+    },
     outputPoints: [
       'Splits the file into 2 clean rows for a pilot test and 2 blocked rows.',
       'Prevents the blank inventory cell from resetting live stock to 0.',
@@ -451,14 +477,32 @@ function heroWorkbench(openMcpUrl: string, guideUrl: string): string {
   </div>`;
 }
 
+/** The pasted CSV as a real table, so a merchant sees their own export. Flagged cells carry a text label. */
+function sampleTable(caption: string, table: SampleTable): string {
+  const cell = (value: SampleCell) => {
+    if (typeof value === 'string') return `<td>${escape(value)}</td>`;
+    if ('flag' in value) return `<td class="ex-flagged"><span class="ex-flag">${escape(value.flag)}</span></td>`;
+    return `<td>${escape(value.value)}<span class="ex-was">was ${escape(value.was)}</span></td>`;
+  };
+  const head = table.headers.map(header => `<th scope="col">${escape(header)}</th>`).join('');
+  const rows = table.rows.map(row => `<tr>${row.map(cell).join('')}</tr>`).join('');
+  return `<div class="ex-table-wrap"><table class="ex-table"><caption>${escape(caption)}</caption><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
 function sampleOutputsSection(): string {
   const radios = SAMPLE_OUTPUTS.map(
     (item, index) => `<input class="ex-radio" type="radio" name="ex" id="${item.id}"${index === 0 ? ' checked' : ''}>`,
   ).join('');
   const labels = SAMPLE_OUTPUTS.map(item => `<label for="${item.id}"><span data-tab>${escape(item.tab)}</span></label>`).join('');
-  const panels = SAMPLE_OUTPUTS.map(
-    item => `<div class="ex-panel ${item.id}" data-tabpanel><p class="ex-label">What you paste <span>(${escape(item.skill)})</span></p><p class="ex-input">${escape(item.inputText)}</p><p class="ex-label">What your AI app returns</p><ul class="ex-points">${item.outputPoints.map(point => `<li>${escape(point)}</li>`).join('')}</ul></div>`,
-  ).join('');
+  const panels = SAMPLE_OUTPUTS.map(item => {
+    const input = item.inputTable ? sampleTable(item.inputText, item.inputTable) : `<p class="ex-input">${escape(item.inputText)}</p>`;
+    // The split sits under the first point, which says the file is split, and names the rows on each side.
+    const split = item.inputTable
+      ? `<ul class="ex-split">${item.inputTable.split.map(part => `<li><span class="ex-split-label ex-${part.kind}">${escape(part.label)}</span><span>${escape(part.text)}</span></li>`).join('')}</ul>`
+      : '';
+    const points = item.outputPoints.map((point, index) => `<li>${escape(point)}${index === 0 ? split : ''}</li>`).join('');
+    return `<div class="ex-panel ${item.id}" data-tabpanel><p class="ex-label">What you paste <span>(${escape(item.skill)})</span></p>${input}<p class="ex-label">What your AI app returns</p><ul class="ex-points">${points}</ul></div>`;
+  }).join('');
   return `<div class="ex-box" data-tabs="examples">${radios}<div class="ex-tabs-wrap"><div class="ex-tabs" data-tablist aria-label="Sample tasks">${labels}</div></div><div class="ex-panels">${panels}</div></div>`;
 }
 

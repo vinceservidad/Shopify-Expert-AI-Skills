@@ -53,9 +53,9 @@ test('contrast table', () => {
   console.log([...rows, `on-accent ${t['on-accent']} on accent ${t.accent} = ${contrast(t['on-accent'], t.accent).toFixed(2)}:1`].join('\n'));
 });
 
-test('two accents with separate roles: signal marks only the lit stage', async () => {
+test('two accents with separate roles: signal marks only the lit stage and the flagged CSV sample cells', async () => {
   const signalRules = [...PUBLIC_STYLES.matchAll(/([^{}]+)\{[^}]*var\(--signal\)[^}]*\}/g)].map(m => m[1].trim());
-  assert.deepEqual(signalRules, ['.seq-gates a.is-focus', '.seq-item.is-lit .seq-num,.seq-item:target .seq-num']);
+  assert.deepEqual(signalRules, ['.ex-flag', '.ex-blocked', '.seq-gates a.is-focus', '.seq-item.is-lit .seq-num,.seq-item:target .seq-num']);
   const { SEQUENCE_SCRIPT } = await import('../src/public-ui/sequence-canvas.js');
   const { HERO_SCRIPT } = await import('../src/public-ui/hero-canvas.js');
   assert.match(SEQUENCE_SCRIPT, /var accent = '#62c597', muted = '#b2bbb6', ground = '#15191a', signal = '#eab04f'/);

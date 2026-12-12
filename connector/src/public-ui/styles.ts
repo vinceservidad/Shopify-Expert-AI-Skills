@@ -1,7 +1,8 @@
 /* Marketing Skills, Shopify VA public design system (anti-slop spec, 2026-11-27):
    - Dark charcoal ladder: ground #15191a, surface #1d2223 (wells, inputs, code, the open drawer), line #343c3d,
      ink #eff2f0, muted #b2bbb6. Two accents with separate roles: accent #62c597 for links, the primary button and
-     selected state; signal #eab04f for one thing only, the lit "What comes first" step (row number and gate).
+     selected state; signal #eab04f for the lit "What comes first" step (row number and gate) and for the flagged
+     cells and blocked rows in the Messy CSV sample, always beside a text label.
      Text passes 7:1 and accents 4.5:1 (in fact 7:1) on every surface they sit on (tests/public-contrast.test.ts).
    - Self-hosted OFL fonts served from 'self': Schibsted Grotesk (headings, variable 400-900), IBM Plex Sans 400/600
      (body and UI), IBM Plex Mono 400 (code, commands, the stage numbers). font-display:swap.
@@ -138,6 +139,23 @@ body.has-hero .top-bar a:focus-visible,.site-footer a:focus-visible{outline-colo
 .ex-input{margin:0 0 24px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius-well);background:var(--surface);font-family:var(--mono);font-size:14px;line-height:1.55;color:var(--ink)}
 .ex-points{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
 .ex-points li{padding:10px 0;margin:0;border-bottom:1px solid var(--line);color:var(--ink)}
+/* Messy CSV sample: the pasted export as a real table inside the input well, and the pilot or blocked split under
+   the first returned point. Flagged cells carry a text label in a dashed signal outline, never colour alone. The
+   well scrolls on its own if a very narrow screen cannot fit the four columns. */
+.ex-table-wrap{margin:0 0 24px;border:1px solid var(--line);border-radius:var(--radius-well);background:var(--surface);overflow-x:auto}
+.ex-table{width:100%;border-collapse:collapse;text-align:left}
+.ex-table caption{caption-side:bottom;padding:10px 12px;border-top:1px solid var(--line);font-size:14px;line-height:1.45;color:var(--muted);text-align:left}
+.ex-table th{padding:10px 12px 8px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600;line-height:1.3;color:var(--muted);vertical-align:bottom}
+.ex-table td{padding:8px 12px;font-family:var(--mono);font-size:14px;line-height:1.4;color:var(--ink);vertical-align:top}
+.ex-table tbody tr+tr{border-top:1px solid var(--line)}
+.ex-was{display:block;font-family:var(--sans);color:var(--muted);white-space:nowrap}
+.ex-flag{display:inline-block;padding:0 6px;border:1px dashed var(--signal);border-radius:var(--radius-well);font-family:var(--sans);font-weight:600;color:var(--signal)}
+.ex-split{list-style:none;padding:0;margin:8px 0 0}
+.ex-points .ex-split li{display:grid;grid-template-columns:104px 1fr;gap:0 12px;padding:4px 0 0;border-bottom:0;font-size:14px;line-height:1.45}
+.ex-split-label{font-weight:600}
+.ex-pilot{color:var(--accent)}
+.ex-blocked{color:var(--signal)}
+@media(max-width:440px){.ex-table th,.ex-table td{padding-left:8px;padding-right:8px}}
 
 /* Bands: spacing varies by role. A major section opens with a big gap and a hairline; a related one follows closely. */
 .band{width:100%;background:var(--ground)}
