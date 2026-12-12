@@ -413,6 +413,29 @@ test('example panel classes do not collide with the bullet lists inside them', (
   assert.equal((html.match(/<ul class="ex-points">/g) ?? []).length, 3);
 });
 
+test('Messy CSV sample shows the pasted export as a real table with 4 rows, 2 labelled flags and the pilot split', () => {
+  const html = renderProductPage(candidateConfig);
+  const panel = html.match(/<div class="ex-panel ex-csv"[\s\S]*?<\/ul><\/li>[\s\S]*?<\/ul><\/div>/)?.[0] ?? '';
+  assert.ok(panel, 'the Messy CSV panel renders');
+  const table = panel.match(/<table class="ex-table">[\s\S]*?<\/table>/)?.[0] ?? '';
+  assert.match(table, /<caption>Product export CSV with 4 rows: 2 price updates, 1 blank inventory count, and 1 variant missing a SKU\.<\/caption>/);
+  assert.deepEqual([...table.matchAll(/<th scope="col">([^<]+)<\/th>/g)].map(m => m[1]), ['Handle', 'Variant SKU', 'Price', 'Inventory']);
+  const rows = [...table.matchAll(/<tbody>([\s\S]*?)<\/tbody>/g)].flatMap(m => [...m[1]!.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(r => r[1]!));
+  assert.equal(rows.length, 4, '4 data rows');
+  assert.equal(rows.filter(row => row.includes('class="ex-was"')).length, 2, '2 price updates show the old price');
+  const cells = rows.map(row => [...row.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/g)].map(m => m[0]));
+  for (const row of cells) assert.equal(row.length, 4, 'every row has a cell for each column');
+  const flagged = cells.flatMap((row, r) => row.flatMap((cell, c) => (cell.includes('class="ex-flagged"') ? [[r, c, cell.replace(/<[^>]+>/g, '')] as const] : [])));
+  // One blank inventory count (column 4) and one variant missing a SKU (column 2), each with a text label, not colour alone.
+  assert.deepEqual(flagged, [[2, 3, 'Blank'], [3, 1, 'Missing']]);
+  assert.match(panel, /<span class="ex-split-label ex-pilot">Pilot import<\/span><span>2 rows\./);
+  assert.match(panel, /<span class="ex-split-label ex-blocked">Blocked<\/span><span>2 rows\./);
+  assert.ok(!panel.includes('class="ex-input"'), 'the plain text well is replaced by the table');
+  // The other two panels keep their plain text input.
+  assert.equal((html.match(/<p class="ex-input">/g) ?? []).length, 2);
+  assert.equal((html.match(/<table class="ex-table">/g) ?? []).length, 1);
+});
+
 /* The owner's anti-AI copy check: the full buzzword list, stock phrases and essay connectors, chatbot openers,
    "it's not X, it's Y", and colon reveals. Applied to the guide copy of every page and to the guide-written part
    of the text routes (llms-full.txt is cut before the first skill, because the skill library's text is out of scope). */
