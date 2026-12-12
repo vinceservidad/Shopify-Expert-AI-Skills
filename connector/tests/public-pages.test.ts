@@ -126,7 +126,7 @@ test('product page brand, 4-item header, 3-tab hero setup, bottleneck table, 19-
   assert.ok(!html.includes('compare-table'));
   assert.ok(!html.includes('Make the approved change'));
   assert.ok(html.includes('Someone with store permissions applies each approved change in Shopify Admin'), 'FAQ must keep the apply-in-Admin boundary');
-  // Common-problems copy buttons are quiet text buttons; the skill grid keeps its outlined ones
+  // Common-problems copy buttons are quiet text buttons; the skill rows use their own quiet secondary style
   const bottlenecks = html.slice(html.indexOf('id="bottlenecks"'), html.indexOf('id="skills"'));
   assert.equal((bottlenecks.match(/<button type="button" class="copy-btn copy-btn-text" data-copy=/g) ?? []).length, 10);
   assert.ok(!bottlenecks.includes('copy-btn-line'));

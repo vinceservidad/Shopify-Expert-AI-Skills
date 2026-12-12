@@ -212,7 +212,13 @@ p{margin:0 0 14px;max-width:var(--measure);text-wrap:pretty}
 .skill-entry .copy-btn{position:relative;z-index:1}
 .skill-entry:hover .skill-link{text-decoration:underline}
 .skill-entry h3{font-size:20px;margin:0;color:var(--ink)}
-.skill-cat{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.skill-cat{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);margin-top:4px}
+.cat-icon{flex:none;width:16px;height:16px;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.seg-tab .cat-icon{margin-right:6px;vertical-align:-2px}
+.copy-btn-quiet{padding:6px 10px;border-color:transparent;background:transparent;color:var(--muted);font-weight:400}
+.copy-btn-quiet:hover{border-color:var(--line);background:transparent;color:var(--ink)}
+.copy-btn-quiet.is-copied{color:var(--accent)}
+.copy-btn-quiet svg{width:14px;height:14px;margin-right:6px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .skill-entry p{font-size:16px;line-height:1.5;margin:0;color:var(--ink)}
 .skill-empty{padding:40px 0;text-align:center}
 .skill-empty p{margin:0 auto 16px;max-width:none}
@@ -366,6 +372,7 @@ html:has(body.app-home){background:#f6f6f7;color-scheme:light}
   .apps-matrix{grid-template-columns:1fr}
   .skill-entry{grid-template-columns:1fr;padding:16px 12px}
   .skill-actions{justify-content:space-between}
+  .skill-actions .copy-btn-quiet{margin-left:-10px}
   .seg-tabs{width:100%}
   .seg-tab{flex:1 1 auto;min-height:44px;padding:8px 10px}
   .doc-jump a,.seq-gates a{min-height:44px;line-height:44px}
