@@ -84,7 +84,7 @@ body.has-hero .top-bar{position:absolute;inset:0 0 auto 0;border-bottom:0;backgr
 body.has-hero .top-bar a:focus-visible,.site-footer a:focus-visible{outline-color:var(--accent)}
 
 /* Hero: the canvas is the one animated background; the content is a left-aligned split from 1024px */
-.hero.stage{position:relative;isolation:isolate;overflow:hidden;width:100%;padding:124px 0 var(--gap-end);color:var(--ink);background:var(--ground)}
+.hero.stage{position:relative;isolation:isolate;overflow:hidden;width:100%;padding:156px 0 var(--gap-end);color:var(--ink);background:var(--ground)}
 .hero-canvas{position:absolute;inset:0;z-index:-1;width:100%;height:100%;display:block;opacity:0}
 .hero-canvas.is-live{opacity:1}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:56px;align-items:start;text-align:left}
@@ -360,7 +360,7 @@ html:has(body.app-home){background:#f6f6f7;color-scheme:light}
   :root{--gap-major:80px;--gap-related:40px;--gap-end:64px}
   .family-header{gap:12px}
   .family-nav{gap:14px}
-  .hero.stage{padding-top:124px}
+  .hero.stage{padding-top:156px}
   .hero-sub{font-size:20px}
   .ex-tabs{display:flex;width:100%}
   .ex-tabs label{flex:1 1 auto}
@@ -405,7 +405,7 @@ html:has(body.app-home){background:#f6f6f7;color-scheme:light}
   .family-tabs{order:3;width:100%;height:44px;margin-top:0}
   .family-tabs a{padding:0 10px}
   .family-tabs a:first-child{padding-left:0}
-  .hero.stage{padding-top:140px}
+  .hero.stage{padding-top:176px}
 }
 @media(max-width:560px){
   .cmd-row{flex-direction:column;align-items:stretch;padding:10px}
@@ -430,7 +430,7 @@ html:has(body.app-home){background:#f6f6f7;color-scheme:light}
 /* 16px nav links no longer share a row with the brand on narrow phones: brand, links, then product tabs */
 @media(max-width:420px){
   .family-nav{order:2;width:100%;margin-left:0;justify-content:flex-start;gap:20px}
-  .hero.stage{padding-top:172px}
+  .hero.stage{padding-top:208px}
 }
 @media(max-width:360px){
   .skill-filter{flex-wrap:wrap;gap:8px 12px}
