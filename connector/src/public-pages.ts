@@ -106,7 +106,7 @@ const BOTTLENECKS: readonly BottleneckRow[] = [
     prompt: 'Build a factual Shopify Payments chargeback evidence packet from these order timestamps, carrier delivery scans, and support emails.',
   },
   {
-    problem: 'More support tickets or subscription cancellations',
+    problem: 'Support tickets or subscription cancellations are piling up',
     fixFirst: 'Customer Support',
     checkNext: 'Order Operations, Email & SMS Flows',
     prompt: 'Draft calm replies for these customer and subscription tickets using only our shipping and return rules. Flag any policy gaps first.',
@@ -130,7 +130,7 @@ const BOTTLENECKS: readonly BottleneckRow[] = [
     prompt: 'Review our Google Merchant Center feed and Shopping campaigns. Find price mismatches, missing GTINs, and products that should sit in separate margin groups.',
   },
   {
-    problem: 'Meta ads spend money but tracking is unreliable',
+    problem: 'Meta ads are running, but tracking doesn\'t match Shopify',
     fixFirst: 'Meta Ads',
     checkNext: 'Ad Creative Strategy, Theme Development',
     prompt: 'Check our Meta Advantage+ campaigns, Conversions API Event Match Quality, and creative mix. Tell me what to fix before we raise the budget.',
@@ -190,8 +190,8 @@ const SAMPLE_OUTPUTS: readonly SampleOutput[] = [
     },
     outputPoints: [
       'Splits the file into 2 clean rows for a pilot test and 2 blocked rows.',
-      'Prevents the blank inventory cell from resetting live stock to 0.',
-      'Returns a before-and-after rollback table you review before importing.',
+      'Keeps the blank inventory cell from resetting live stock to 0.',
+      'Gives you a before-and-after rollback table to check before importing.',
     ],
   },
   {
@@ -200,7 +200,7 @@ const SAMPLE_OUTPUTS: readonly SampleOutput[] = [
     skill: 'Order Operations',
     inputText: 'Order #4812 payment timestamps, carrier delivery scans, checkout policy URL, and two customer support emails.',
     outputPoints: [
-      'Builds a factual Shopify Payments evidence packet with AVS, CVV, and delivery timestamps.',
+      'Builds a Shopify Payments evidence packet with AVS, CVV, and delivery timestamps.',
       'Quotes the exact checkout return and shipping terms active on the order date.',
       'Flags a missing signed delivery receipt before you submit the response.',
     ],
@@ -212,8 +212,8 @@ const SAMPLE_OUTPUTS: readonly SampleOutput[] = [
     inputText: 'Supplier sheet for a 500 ml stainless steel travel mug. Product weight and dishwasher rules are missing.',
     outputPoints: [
       'Drafts the product title, short description, and three bullets from confirmed facts only.',
-      'Asks the store owner for the missing product weight and care rules.',
-      'Keeps the draft unsaved until the store owner confirms pricing and stock.',
+      'Asks for the missing weight and dishwasher rules instead of guessing.',
+      'Leaves the listing as a draft until you confirm pricing and stock.',
     ],
   },
 ];
@@ -223,43 +223,43 @@ const SKILL_SEQUENCE: readonly { step: string; stage: string; skills: string; ga
     step: '01',
     stage: 'Research and segment',
     skills: 'Product Research',
-    gate: 'Confirm buyer demand, segments, competitors, and landed cost before creating listings.',
+    gate: 'Check buyer demand, target segments, competitors, and landed cost before writing listings.',
   },
   {
     step: '02',
     stage: 'Target and product truth',
     skills: 'Product Listings, Catalog & Inventory, Merchandising',
-    gate: 'Lock confirmed specs, SKU structure, collections, and pricing before building pages.',
+    gate: 'Settle product specs, SKU structure, collections, and pricing before building store pages.',
   },
   {
     step: '03',
     stage: 'Storefront and tracking',
     skills: 'Product Pages, Theme Development, Store Audit, Conversion Rate (CRO)',
-    gate: 'Fix mobile product pages, Checkout Extensibility, Web Pixels, and speed before paid traffic.',
+    gate: 'Fix mobile product pages, Checkout Extensibility, Web Pixels, and page speed before sending traffic.',
   },
   {
     step: '04',
     stage: 'Operations and guardrails',
     skills: 'Order Operations, Shopify Flow, Customer Support',
-    gate: 'Verify shipping profiles, 3PL routing, fraud holds, and return rules before order spikes.',
+    gate: 'Test shipping profiles, 3PL routing, fraud holds, and return rules before order volume picks up.',
   },
   {
     step: '05',
     stage: 'Retention and organic',
     skills: 'Email & SMS Flows, Shopify SEO',
-    gate: 'Turn on welcome, abandoned cart, and post-purchase flows, and fix collection SEO, before you pay for traffic.',
+    gate: 'Set up welcome, abandoned cart, and post-purchase flows, plus collection SEO, so you keep visitors who don\'t buy right away.',
   },
   {
     step: '06',
     stage: 'Creative and paid ads',
     skills: 'Ad Creative Strategy, Google Ads & Shopping, Meta Ads',
-    gate: 'Build review-backed hooks, Merchant Center feeds, and Advantage+ campaigns after tracking passes.',
+    gate: 'Once tracking checks out, build review-backed hooks, Merchant Center feeds, and Advantage+ campaigns.',
   },
   {
     step: '07',
     stage: 'Reconcile and iterate',
     skills: 'Store Analytics, Daily Store Coordinator',
-    gate: 'Reconcile Shopify net sales, refunds, and profit after ad spend before scaling.',
+    gate: 'Match Shopify net sales against refunds and ad spend to see real profit before raising budgets.',
   },
 ];
 
@@ -267,7 +267,7 @@ export const FAQ_ITEMS: readonly { question: string; answer: string }[] = [
   {
     question: 'What are Shopify skills for AI agents?',
     answer:
-      'Shopify skills are instruction files that your AI app loads before doing store work. Each one tells your AI app which facts to ask the store owner for first and which Shopify rules to check. Together, the 19 skills cover catalog work, order operations, paid ads, and theme code.',
+      'Shopify skills are instruction files your AI app loads before working on a store. Each file tells it which facts to ask for first and which Shopify rules to check. The 19 skills cover catalog work, order operations, paid ads, and theme code.',
   },
   {
     question: 'Are these Shopify skills free?',
@@ -282,7 +282,7 @@ export const FAQ_ITEMS: readonly { question: string; answer: string }[] = [
   {
     question: 'Do I need to connect my live Shopify store?',
     answer:
-      'No. Paste product specs, CSV exports, support tickets, or ad reports into the chat, and the skills work from what you paste. The read-only live store connection is optional.',
+      'No. Paste product specs, CSV exports, support tickets, or ad reports into the chat, and the skills work directly from that. The read-only live store connection is optional.',
   },
   {
     question: 'Can these skills change my store, prices, or orders?',
@@ -627,7 +627,7 @@ export function renderProductPage(config: PublicPageConfig = {}): string {
         </div>
         <div class="hero-aside" id="examples" role="region" aria-labelledby="examples-heading">
           <h2 class="aside-h" id="examples-heading">Sample tasks</h2>
-          <p class="aside-sub">Paste store specs, exports, or order logs. Your AI app returns structured checks and asks about anything it can't confirm.</p>
+          <p class="aside-sub">Paste product specs, CSV exports, or order logs. Your AI app flags missing facts and drafts the work for you to review.</p>
           ${sampleOutputsSection()}
         </div>
       </div>
@@ -637,7 +637,7 @@ export function renderProductPage(config: PublicPageConfig = {}): string {
       <div class="shell">
         <div class="section-head">
           <h2 id="sequence-heading">What comes first</h2>
-          <p>A new store or a launch goes through these seven stages in order. If a live store has one clear problem, start at the stage it belongs to.</p>
+          <p>Follow these seven stages in order for a new store or launch. If your live store already has one clear problem, jump straight to that stage.</p>
         </div>
         ${sequenceSection(config)}
       </div>
@@ -647,7 +647,7 @@ export function renderProductPage(config: PublicPageConfig = {}): string {
       <div class="shell">
         <div class="section-head">
           <h2 id="bottlenecks-heading">Common store problems</h2>
-          <p>Pick the row that sounds like your store and copy its starter prompt.</p>
+          <p>Find what is slowing your store down and copy the prompt to start.</p>
         </div>
         ${bottleneckTable(config)}
       </div>
@@ -657,7 +657,7 @@ export function renderProductPage(config: PublicPageConfig = {}): string {
       <div class="shell">
         <div class="section-head">
           <h2 id="skills-heading">All ${SKILL_COUNT} Shopify skills</h2>
-          <p>Each skill has a starter prompt you can copy and a page with its full instructions. Filter by area or search for a task.</p>
+          <p>Copy a starter prompt right from the list, or open any skill to read its full instructions.</p>
         </div>
         ${skillCatalogSection(config)}
       </div>
@@ -689,7 +689,7 @@ export function renderProductPage(config: PublicPageConfig = {}): string {
         <details class="setup-drawer">
           <summary>Other ways to install (plugins, CLI, ZIP files, and live store)</summary>
           <div class="setup-drawer-body">
-            <p class="setup-intro">The skills work in these AI apps.</p>
+            <p class="setup-intro">Supported AI apps and how each one connects.</p>
             ${supportedAppsMatrix()}
             <div class="cmd-list">
               ${cmdItem('Agent Skills CLI', `All ${SKILL_COUNT} skills`, CLI_ADD_CMD)}
@@ -737,7 +737,7 @@ export function renderHelpPage(config: PublicPageConfig = {}): string {
       <div class="doc-head">
         ${breadcrumbNav(config, 'setup')}
         <h1>How to set up Shopify skills</h1>
-        <p>The quick start connects all ${SKILL_COUNT} skills and needs no account or store access.</p>
+        <p>Connect all ${SKILL_COUNT} skills without creating an account or granting store access.</p>
         <nav class="doc-jump" aria-label="On this page"><a href="#quick-start">Four steps</a><a href="#install-help">All ways to connect</a><a href="#store-connection">Live store data</a><a href="#fix-issues">Fix common issues</a><a href="#contact">Contact</a></nav>
       </div>
       <section id="quick-start">
@@ -766,7 +766,7 @@ export function renderHelpPage(config: PublicPageConfig = {}): string {
           <li>Treat every answer as a draft. Check it against the facts the store owner gave you before you use it.</li>
           <li>Get approval before any store change. Your AI app only reads and drafts, so you or the store owner apply changes in Shopify Admin.</li>
         </ol>
-        <p>Each skill is listed on the <a href="${pagePath(config, '#skills')}">main page</a> with a starter prompt you can copy.</p>
+        <p>Every skill on the <a href="${pagePath(config, '#skills')}">main page</a> comes with a starter prompt you can copy.</p>
       </section>
       <section id="install-help">
         <h2>All ways to connect</h2>
@@ -788,7 +788,7 @@ export function renderHelpPage(config: PublicPageConfig = {}): string {
           <dt>Claude web or desktop (Skills ZIP)</dt>
           <dd><p>Download <a href="${STARTER_SKILL_ZIP_URL}"><code>shopify-va.zip</code></a> or <a href="${PRODUCT_LISTING_ZIP_URL}"><code>shopify-product-listing.zip</code></a> from <a href="${RELEASE_TAG_URL}">Release ${RELEASE_VERSION}</a>. Upload the ZIP without unzipping it under Customize → Skills, then turn it on. The Anthropic Plugin Directory listing is under review.</p></dd>
           <dt>ChatGPT Projects (manual setup)</dt>
-          <dd><p>Download and unzip a skill ZIP from <a href="${RELEASE_TAG_URL}">${RELEASE_VERSION}</a>. Paste the text of <code>SKILL.md</code> into Project instructions. Upload the files in <code>references/</code> as project files.</p></dd>
+          <dd><p>Download and unzip a skill ZIP from <a href="${RELEASE_TAG_URL}">${RELEASE_VERSION}</a>, paste the text of <code>SKILL.md</code> into Project instructions, and upload the files from <code>references/</code> as project files.</p></dd>
         </dl>
         <p><a href="${sourceFile('docs/ai-agent-setup.md')}">Full coding agent setup guide</a> · <a href="${RELEASE_TAG_URL}">All ${RELEASE_VERSION} downloads</a> · <a href="${SOURCE_ZIP}">Full source ZIP</a></p>
       </section>
@@ -796,7 +796,7 @@ export function renderHelpPage(config: PublicPageConfig = {}): string {
         <h2>Read live store data (optional)</h2>
         ${
           install
-            ? `<ol class="steps"><li>The store owner installs <a href="${install}">Marketing Skills VA Toolkit</a> on the target Shopify store.</li><li>In Claude or ChatGPT connectors, enter <code>${escape(connectionUrl)}</code>.</li><li>Sign in, then paste the pairing code in Shopify Admin so the store owner can approve read access.</li><li>Ask your AI app to show the store name first, so you know it's the right store.</li></ol>`
+            ? `<ol class="steps"><li>The store owner installs <a href="${install}">Marketing Skills VA Toolkit</a> on the Shopify store.</li><li>In Claude or ChatGPT connectors, enter <code>${escape(connectionUrl)}</code>.</li><li>Sign in, then paste the pairing code in Shopify Admin so the store owner can approve read access.</li><li>Ask your AI app to show the store name first, so you know it's the right store.</li></ol>`
             : `<p>The live store connection is waiting for Shopify App Store review. Until then, use the connector link or CLI above. After approval, or on a development store, add this remote MCP server URL:</p>${cmdRow(connectionUrl, 'live store connection link')}`
         }
         <p>This connection can only read the store. By default it asks for three read scopes: <code>read_products</code>, <code>read_inventory</code>, and <code>read_orders</code>. It cannot edit products, send customer emails, take payments, or issue refunds. Sign-in uses OAuth 2.1 with PKCE.</p>
@@ -862,7 +862,7 @@ export function renderPrivacyPage(config: PublicPageConfig = {}): string {
       <section class="related">
         <h2>Your controls and contact</h2>
         <p>Store owners approve every live store connection in Shopify Admin. They can remove access or uninstall the app at any time. We respond to Shopify's customer data request and data deletion webhooks.</p>
-        <p>Email <a href="mailto:${SUPPORT}">${SUPPORT}</a> for privacy requests, or open <a href="${REPOSITORY}/issues">GitHub issues</a>. This service is free under the MIT license, with no payments, ad trackers, or data sales.</p>
+        <p>Email <a href="mailto:${SUPPORT}">${SUPPORT}</a> for privacy requests, or open a <a href="${REPOSITORY}/issues">GitHub issue</a>. This service is free under the MIT license, with no payments, ad trackers, or data sales.</p>
       </section>
     </div>`,
     config,
@@ -1026,7 +1026,7 @@ export function renderSkillPage(slug: string, config: PublicPageConfig = {}): st
       </section>
       <section id="instructions">
         <h2>The skill instructions</h2>
-        <p>Your AI app loads all of this text when it uses ${escape(skill.name)}.</p>
+        <p>Your AI app loads these instructions when it runs ${escape(skill.name)}.</p>
         <div class="md-body">${body}</div>
       </section>
       ${referenceList(config, skill, 'Reference files')}
@@ -1120,9 +1120,9 @@ export function renderLlmsTxt(config: PublicPageConfig = {}): string {
 
 ${llmsSummary()}
 
-Last updated: ${SKILL_DOCS_UPDATED} (date of the latest change to the skill files). Free under the MIT license, with no account or payment. The skills and both MCP servers only read data and write drafts. They cannot change a store, prices, orders, or ad accounts. Someone with store permissions applies each approved change in Shopify Admin or the ad platform. Not affiliated with Shopify.
+Last updated: ${SKILL_DOCS_UPDATED} (latest change to the skill files). Free under the MIT license, with no account or payment. The skills and both MCP servers only read data and write drafts. They cannot change a store, prices, orders, or ad accounts. Someone with store permissions applies each approved change in Shopify Admin or the ad platform. Not affiliated with Shopify.
 
-The no-sign-in MCP server is ${openMcpUrl}, over Streamable HTTP. Add it as a custom connector in Claude or ChatGPT. To install in a coding agent, run one of these commands. They run in a terminal, except /add-plugin, which runs in Cursor chat. The setup page also lists the command for inside a Claude Code session.
+The no-sign-in MCP server runs at ${openMcpUrl} over Streamable HTTP. Add it as a custom connector in Claude or ChatGPT. For coding agents, use one of the terminal commands below (except /add-plugin, which goes in Cursor chat). The setup page also lists the in-session command for Claude Code.
 
 ${installCommands()}
 
