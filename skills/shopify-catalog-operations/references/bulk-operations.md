@@ -21,7 +21,7 @@ Verify the current CSV template, fields, encoding, overwrite behavior, product-p
 
 ## Pilot
 
-Choose a small representative set containing simple and complex products, variants, images, metafields, and exceptions. The pilot must be large enough to exercise the transformation paths, not a universal percentage.
+Choose a small representative set containing simple and complex products, variants, images, metafields, and exceptions. The pilot must be large enough to exercise the field-mapping paths, not a universal percentage.
 
 ## Batch record
 

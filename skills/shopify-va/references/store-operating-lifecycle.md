@@ -41,7 +41,7 @@ Different roles may enter at different stages. Role does not change the evidence
 
 1. Identify the requested result and the current observed state.
 2. Check whether the request already supplies enough safe context and a bounded objective.
-3. Identify the **earliest unresolved stage that could reverse the requested decision**.
+3. Identify the earliest unresolved stage that could reverse the requested decision.
 4. Start there. Do not restart at `context` simply because the lifecycle begins there.
 5. Do not skip a blocking earlier stage. Missing product truth can block a listing; unclear economics can block a commercial decision; unresolved current state can block a second refund; missing authorization can block implementation.
 6. Route substantive decisions to one owner skill. Add another skill only for a distinct dependency.
@@ -117,7 +117,7 @@ Examples:
 - recover only corrupted catalog fields from the backup while preserving later authorized edits
 - protect current profitable product coverage while testing a narrower merchandising change
 
-Record what will **not** be changed when that boundary protects valuable state or learning.
+Record what will not be changed when that boundary protects valuable state or learning.
 
 ### 5. Plan
 
@@ -245,7 +245,7 @@ The request can satisfy earlier stages when the task is bounded, factual, and dr
 
 This lifecycle is the orchestration layer. The skills remain the decision and execution layer.
 
-`shopify-va` owns mixed routine-task intake, lifecycle state coordination, routing, execution tracking, QA, and handoff. It does **not** become the expert owner of every domain. Whole-store diagnosis remains with `shopify-store-audit`; funnel decisions with `shopify-cro`; theme code with `shopify-theme-development`; product/catalog/order/ads/SEO/email/analytics decisions remain with their respective skills.
+`shopify-va` owns mixed routine-task intake, lifecycle state coordination, routing, execution tracking, QA, and handoff. It does not become the expert owner of every domain. Whole-store diagnosis remains with `shopify-store-audit`; funnel decisions with `shopify-cro`; theme code with `shopify-theme-development`; product/catalog/order/ads/SEO/email/analytics decisions remain with their respective skills.
 
 For a single clear task, use the specialist directly and apply only the lifecycle stages needed. When coordinating a full store build, launch, or marketing push across skills, follow the seven-stage order in [skill-sequence.md](skill-sequence.md).
 

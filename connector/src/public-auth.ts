@@ -59,12 +59,12 @@ export class PublicShopifyAuth {
       <ol><li>Copy this connection code:<code id="pairing-code">${code.match(/.{1,4}/g)!.join('-')}</code><button id="copy" type="button">Copy code</button></li>
       <li>${install ? `<a href="${escape(install)}" target="_blank" rel="noopener noreferrer">Install or open the app in Shopify</a>` : 'Open Marketing Skills VA Toolkit from your Shopify Apps list. Public installation is awaiting approval.'}</li>
       <li>The store owner enters the code in the app, checks the client and store, then approves.</li></ol>
-      <p>Read permissions: products, inventory and order summaries. The connector cannot edit your store. Codes expire after 10 minutes.</p>
+      <p>Read permissions: products, inventory, and order summaries. The connector cannot edit your store. Codes expire after 10 minutes.</p>
       <p id="status" role="status">Waiting for store owner approval. Keep this window open.</p>
       <form id="complete" method="post" action="/oauth/public/complete"><input type="hidden" name="request" value="${id}"><button id="continue" type="submit" hidden>Continue to ${escape(clientName)}</button></form>
       <p>Close this window to cancel. Never approve a code you did not request.</p></main>
-      <script nonce="${nonce}">const requestId=${JSON.stringify(id)};const status=document.getElementById('status');document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById('pairing-code').textContent);status.textContent='Code copied. Enter it in the Shopify app.'}catch{status.textContent='Select and copy the displayed code.'}};
-      const until=Date.now()+600000;let stopped=false;async function check(){if(stopped)return;if(Date.now()>until){status.textContent='This code expired. Restart the connection from your AI app.';return}try{const result=await fetch('/oauth/public/status?request='+encodeURIComponent(requestId),{credentials:'same-origin',cache:'no-store'});if(!result.ok){status.textContent='This request is no longer available. Restart the connection.';return}const data=await result.json();if(data.status==='approved'){stopped=true;status.textContent='Owner approved '+data.shop+'. Continue to finish connecting.';document.getElementById('continue').hidden=false;return}}catch{status.textContent='Connection check unavailable. Retrying shortly.'}setTimeout(check,3000)}check();</script></body></html>`);
+      <script nonce="${nonce}">const requestId=${JSON.stringify(id)};const status=document.getElementById('status');document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById('pairing-code').textContent);status.textContent='Code copied. Enter it in the Shopify app.'}catch{status.textContent='Copy the code above manually.'}};
+      const until=Date.now()+600000;let stopped=false;async function check(){if(stopped)return;if(Date.now()>until){status.textContent='This code expired. Restart the connection from your AI app.';return}try{const result=await fetch('/oauth/public/status?request='+encodeURIComponent(requestId),{credentials:'same-origin',cache:'no-store'});if(!result.ok){status.textContent='This request is no longer available. Restart the connection.';return}const data=await result.json();if(data.status==='approved'){stopped=true;status.textContent='Owner approved '+data.shop+'. Continue to finish connecting.';document.getElementById('continue').hidden=false;return}}catch{status.textContent='Could not check approval status. Retrying shortly.'}setTimeout(check,3000)}check();</script></body></html>`);
   }
 
   install(app: Express): void {
@@ -363,10 +363,10 @@ export class PublicAuthError extends Error {
   constructor(readonly code: string, readonly status: number) {
     const messages: Record<string, string> = {
       invalid_session: 'Open the app inside Shopify and retry with a fresh sign-in token.',
-      missing_approved_scope: 'The required read permissions are unavailable. Ask the store owner to review the app installation.',
+      missing_approved_scope: 'The required read permissions are missing. Ask the store owner to check the app installation.',
       shopify_authorization_failed: 'Shopify could not confirm access. Reopen the app in Shopify and try again.',
       connection_reauthorization_required: 'The store connection has expired or was revoked. Ask the owner to approve a new connection inside Shopify.',
     };
-    super(messages[code] ?? 'The connection could not be verified. Reopen the app in Shopify and try again.');
+    super(messages[code] ?? 'Could not verify the connection. Reopen the app in Shopify and try again.');
   }
 }

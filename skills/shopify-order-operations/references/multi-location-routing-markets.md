@@ -17,11 +17,11 @@ Use this playbook when operating stores selling across multiple countries/curren
   - Check whether duties and import taxes are collected at checkout (Delivered Duty Paid / DDP) or billed to the buyer on delivery (DDU).
   - Ensure HS codes (Harmonized System codes) and country/region of origin are populated on every internationally shipped product; missing HS codes break automated duty calculation and stall customs clearance.
 - **Order-level reconciliation**:
-  - Shopify stores both **presentment currency** (what the customer paid) and **shop currency** (store accounting currency). When calculating partial refunds, shipping adjustments, or exchanges on international orders, confirm the exact currency, FX rate, and duty/tax refund rules before executing.
+  - Shopify stores both presentment currency (what the customer paid) and shop currency (store accounting currency). When calculating partial refunds, shipping adjustments, or exchanges on international orders, confirm the exact currency, FX rate, and duty/tax refund rules before executing.
 
 ## 2. Multi-location inventory & order routing rules
 
-Shopify evaluates **Order Routing** rules in top-to-bottom priority order at checkout and order creation to assign fulfillment locations without overselling.
+Shopify evaluates Order Routing rules in top-to-bottom priority order at checkout and order creation to assign fulfillment locations without overselling.
 
 ### Core routing rules to audit (`Settings → Shipping and delivery → Order routing`)
 
@@ -42,6 +42,6 @@ Shopify evaluates **Order Routing** rules in top-to-bottom priority order at che
 
 ## 3. Safe handoff & editing rules for routed orders
 
-- **Never blindly change fulfillment location** on an order already `Submitted` or `In progress` at a 3PL without confirming the 3PL accepted the cancellation, because both locations may ship duplicate packages.
-- **When editing or canceling a split order**, verify each fulfillment order separately (tracking number, carrier scan state, restock location) so restocked units return to the physical location that holds them.
-- **Pre-change check**: Capture current routing rule order and shipping profile assignments before modifying rules, and run a test checkout (without completing live payment, or using Bogus Gateway on a dev store) for each affected market and multi-item cart.
+- Never change the fulfillment location on an order already `Submitted` or `In progress` at a 3PL without confirming the 3PL accepted the cancellation, because both locations may ship duplicate packages.
+- When editing or canceling a split order, verify each fulfillment order separately (tracking number, carrier scan state, restock location) so restocked units return to the physical location that holds them.
+- Capture current routing rule order and shipping profile assignments before modifying rules, and run a test checkout (without completing live payment, or using Bogus Gateway on a dev store) for each affected market and multi-item cart.

@@ -1,6 +1,6 @@
 # Designing step-by-step Shopify job workflows
 
-Use this when enhancing procedures inside the current skills. The aim is a **real assignment → correct sequence → verifiable deliverable**. Read [product brief](product-brief.md) and reuse canonical [lifecycle](../skills/shopify-va/references/store-operating-lifecycle.md), [routing](../skills/shopify-va/references/task-routing.md), [skill writing guidance](skill-writing-guide.md), and [operating checklists](../skills/shopify-va/references/operating-checklists.md).
+Use this when enhancing procedures inside the current skills. The aim is to move from a real assignment through the right sequence to a verifiable deliverable. Read [product brief](product-brief.md) and reuse canonical [lifecycle](../skills/shopify-va/references/store-operating-lifecycle.md), [routing](../skills/shopify-va/references/task-routing.md), [skill writing guidance](skill-writing-guide.md), and [operating checklists](../skills/shopify-va/references/operating-checklists.md).
 
 ## Required design questions
 
@@ -15,7 +15,7 @@ For each assigned job, make these clear in its existing owner skill or linked re
 7. **QA & recovery:** What exact target state must be re-opened and verified? What changes need rollback?
 8. **Handoff & measurement:** What was done/blocked, what is draft/saved/live/verified, who owns the next step, and whether later measurement is needed?
 
-Use the shared nine-stage lifecycle as a **state model**, not a compulsory template for every task.
+Use the shared nine-stage lifecycle as a state model, not a compulsory template for every task.
 
 ## Workflow specification (design aid)
 
@@ -61,7 +61,7 @@ MEASURE LATER: <only if relevant, metric/baseline/window/owner>
 3. Route each bounded task to its specialist. Mark blocked items and escalation owners explicitly.
 4. Execute only the authorized action through an available tool, or prepare a reviewable draft/handoff.
 5. QA each result against the request and authoritative target. Do not report 'complete' for a plan, attempted API call, or unverified save.
-6. Deliver a concise client report: **verified done, draft/pending, blocked, QA evidence, next action/owner**.
+6. Deliver a concise client report covering verified done, draft/pending, blocked items, QA evidence, and next action/owner.
 
 **Done means:** the client can see which jobs are actually finished versus awaiting approval.
 

@@ -32,7 +32,7 @@ It is a state model, not a mandatory checklist. Start at the earliest unresolved
 
 ## Task intake
 
-When invoked through **ShopifySkills** with a broad request such as "do research,"
+When invoked through ShopifySkills with a broad request such as "do research,"
 ask only for the product/category, market, or deliverable needed to route it.
 Public-source or supplied-file research does not require a Shopify connection,
 store credentials, or a store audit first. Route product-opportunity research to

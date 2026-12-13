@@ -38,7 +38,7 @@ External sales channels rely on accurate variant-level product identifiers to ma
 
 For any physical product shipped across borders, populate both customs fields under the variant's Shipping and Customs section:
 
-- Country/Region of origin: the country where the product was manufactured or substantially transformed (confirmed from supplier documentation, not guessed from the warehouse address).
+- Country/Region of origin: the country where the product was manufactured, produced, or underwent its last major processing (confirmed from supplier documentation, not guessed from the warehouse address).
 - Harmonized System (HS) code: the 6-digit international tariff prefix (plus country-specific digits when required by the destination market).
 
 Missing HS codes or country of origin cause inaccurate duty estimates in Shopify Markets and increase the risk of customs holds or returned parcels.

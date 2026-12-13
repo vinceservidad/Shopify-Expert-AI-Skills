@@ -48,7 +48,7 @@ owner:
 Separate:
 
 - delivery, bounce, complaint, unsubscribe, and consent health
-- opens or clicks when technically meaningful and comparable
+- opens or clicks when technically reliable and comparable
 - sessions, product views, carts, checkouts, and purchases
 - attributed orders or revenue under the provider's named settings
 - realized Shopify orders, net revenue, contribution profit, refunds, and retention

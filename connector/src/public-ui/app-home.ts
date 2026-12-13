@@ -10,24 +10,24 @@ export const APP_HOME_SCRIPT = String.raw`(() => {
   };
   const disabled = (node, value) => { if (value) node.setAttribute('disabled', ''); else node.removeAttribute('disabled'); };
   const errors = {
-    invalid_session: 'Your Shopify session could not be verified. Reopen the app in Shopify, then try again.',
-    owner_approval_required: 'The store owner must review, approve or disconnect this AI connection.',
-    pairing_unavailable: 'This request code is missing, expired or already used. Start a new request from the original sign-in tab.',
-    approval_review_required: 'Review this request again before approving it. Its review may have expired.',
+    invalid_session: 'We could not verify your Shopify session. Reopen the app in Shopify and try again.',
+    owner_approval_required: 'The store owner must review, approve, or disconnect this AI connection.',
+    pairing_unavailable: 'This request code is missing, expired, or already used. Start a new request from the original sign-in tab.',
+    approval_review_required: 'Review this request again before approving it. Your previous review may have expired.',
     shopify_authorization_failed: 'Shopify could not verify this request. Try again. No connection was confirmed.',
     public_mode_required: 'Public store connection is not enabled on this service.',
-    MISSING_SCOPE: 'This read needs an approved permission that is not available. Ask the owner to check the app installation.',
+    MISSING_SCOPE: 'This read needs a permission that is not granted yet. Ask the store owner to check the app installation.',
     SHOPIFY_UNAUTHORIZED: 'Shopify access has expired or been removed. Reopen the app and reconnect.',
     SHOPIFY_FORBIDDEN: 'Shopify denied this read. Ask the owner to check the app permissions.',
-    SHOPIFY_THROTTLED: 'Shopify is limiting requests. Wait a moment and try the read again.',
-    GRAPHQL_ERROR: 'Shopify could not supply this read. Order information may require app data-access approval.',
+    SHOPIFY_THROTTLED: 'Shopify is limiting requests. Wait a moment and try again.',
+    GRAPHQL_ERROR: 'Shopify could not return this data. Order reads may need app data-access approval.',
     RESOURCE_NOT_FOUND: 'This record is unavailable in this store or access window. This does not prove it never existed.',
-    UPSTREAM_UNAVAILABLE: 'Shopify could not be reached. Try the read again later.',
-    INVALID_RESPONSE: 'The returned data could not be verified. No result is confirmed.',
-    rate_limit_exceeded: 'Too many requests were made. Wait a moment before trying again.',
+    UPSTREAM_UNAVAILABLE: 'Could not reach Shopify. Try again later.',
+    INVALID_RESPONSE: 'We could not verify the data returned by Shopify. No result is confirmed.',
+    rate_limit_exceeded: 'Too many requests. Wait a moment and try again.',
   };
   function errorText(error) {
-    return errors[error && error.code] || 'The request could not be completed. Try again or ask the owner for help. No result was verified.';
+    return errors[error && error.code] || 'The request failed. Try again or ask the store owner for help. No result was verified.';
   }
   async function api(path, body) {
     if (!window.shopify || typeof window.shopify.idToken !== 'function') throw {code: 'invalid_session'};
@@ -65,7 +65,7 @@ export const APP_HOME_SCRIPT = String.raw`(() => {
     return list;
   }
   function table(parent, caption, headings, rows) {
-    if (!rows.length) { add(parent, 'p', 'No records were returned for this checked page.'); return; }
+    if (!rows.length) { add(parent, 'p', 'No records found on this page.'); return; }
     const tableNode = add(parent, 'table');
     add(tableNode, 'caption', caption);
     const header = add(add(tableNode, 'thead'), 'tr');
@@ -123,14 +123,14 @@ export const APP_HOME_SCRIPT = String.raw`(() => {
     } else if (operation === 'productDetails') {
       const product = data.product || {};
       facts(result, [['Search title', product.seo && product.seo.title], ['Search description', product.seo && product.seo.description]]);
-      add(result, 'h3', 'Description from the checked record');
+      add(result, 'h3', 'Description from this record');
       // Untrusted descriptions are text only: no store HTML executes inside App Home.
       add(result, 'p', descriptionText(product.descriptionHtml));
       const source = add(result, 'details'); add(source, 'summary', 'View the description source');
       add(source, 'pre', product.descriptionHtml, 'request');
       connection = product.media;
       table(result, 'Checked media information', ['Alt text', 'Type', 'Status'], nodes(connection).map(media => [media.alt, media.mediaContentType, media.status]));
-      add(result, 'p', 'Compare the description and claims with approved product facts. Missing media alt text is a review item; this does not inspect the actual image.');
+      add(result, 'p', 'Compare the description and claims with approved product facts. Missing media alt text needs review; this check does not inspect the image itself.');
     } else if (operation === 'inventory') {
       const inventory = data.inventoryItem || {}; connection = inventory.inventoryLevels;
       facts(result, [['SKU', inventory.sku], ['Stock tracking', inventory.tracked === true ? 'Tracked' : inventory.tracked === false ? 'Not tracked' : 'Unknown']]);
@@ -139,33 +139,33 @@ export const APP_HOME_SCRIPT = String.raw`(() => {
         const quantity = name => { const item = quantities.find(value => value.name === name); return item && item.quantity; };
         return [level.location && level.location.id, quantity('available'), quantity('on_hand'), quantity('committed')];
       }));
-      add(result, 'p', 'Use the owner\'s location map and stock thresholds. Untracked stock is not confirmed out of stock. No reorder quantity or inventory change has been prepared.');
+      add(result, 'p', 'Use the owner\'s location map and stock thresholds. Untracked stock is not confirmed out of stock. This check does not calculate reorder quantities or change inventory.');
     } else if (operation === 'orders') {
       connection = data.orders;
       table(result, 'Checked order summaries', ['Order', 'Created', 'Financial status', 'Total', 'Read more'], nodes(connection).map(order => {
         const money = order.totalPriceSet && order.totalPriceSet.shopMoney;
         return [order.name, date(order.createdAt), order.displayFinancialStatus, money ? text(money.amount) + ' ' + text(money.currencyCode) : undefined, cell => readButton(cell, 'Order details', 'orderDetails', {id: order.id, first: 20})];
       }));
-      add(result, 'p', 'Only permitted recent orders are available. These summaries do not verify delivery dates, refunds or customer communication.');
+      add(result, 'p', 'Only permitted recent orders appear here. These summaries do not verify delivery dates, refunds, or customer messages.');
     } else if (operation === 'orderDetails') {
       const order = data.order || {}; connection = order.lineItems;
       facts(result, [['Financial status', order.displayFinancialStatus], ['Fulfillment status', order.displayFulfillmentStatus], ['Cancellation', order.cancelledAt ? date(order.cancelledAt) : 'No cancellation timestamp returned']]);
       table(result, 'Checked order items', ['Item', 'Quantity', 'SKU'], nodes(connection).map(item => [item.name, item.quantity, item.sku]));
-      add(result, 'p', 'Fulfillment status does not verify a delivery date. A customer reply remains a draft until there is separate evidence it was sent.');
+      add(result, 'p', 'Fulfillment status does not confirm a delivery date. Treat any customer reply as a draft until you have proof it was sent.');
     }
     const page = connection && connection.pageInfo;
     const more = page && page.hasNextPage === true && typeof page.endCursor === 'string';
     lastPage = more ? {operation, variables: {...variables, after: page.endCursor}} : undefined;
     element('next-page').hidden = !more;
-    add(result, 'p', more ? 'More records remain. Read the next page before claiming a complete check.' : connection ? 'End of this checked list. Other filters, products or nested lists may still need review.' : 'Store identity check only. No full catalog, stock or order review was performed.', 'evidence-meta');
-    status('evidence-status', 'Read completed. Review the evidence and coverage below.');
+    add(result, 'p', more ? 'More records remain. Read the next page before claiming a complete check.' : connection ? 'End of this list. Other filters, products, or nested lists may still need review.' : 'Store identity check only. This did not check your catalog, stock, or orders.', 'evidence-meta');
+    status('evidence-status', 'Read complete. Check the results and page coverage below.');
   }
   async function read(operation, variables) {
     if (reading) return;
     const generation = ++evidenceGeneration, session = sessionGeneration;
     reading = true; lastPage = undefined; element('next-page').hidden = true;
     for (const button of document.querySelectorAll('[data-read-action],#read-shop,#read-products,#read-orders,#next-page')) disabled(button, true);
-    element('evidence-result').replaceChildren(); status('evidence-status', 'Reading the selected store. Nothing is being changed…');
+    element('evidence-result').replaceChildren(); status('evidence-status', 'Reading store data. Nothing is changed…');
     try {
       const result = await api('/app/checks', {operation, variables});
       if (generation === evidenceGeneration && session === sessionGeneration) showEvidence(result, operation, variables);
@@ -210,7 +210,7 @@ export const APP_HOME_SCRIPT = String.raw`(() => {
     approvalInFlight = true;
     element('pairing-code').disabled = true;
     disabled(element('approve-pairing'), true); disabled(element('inspect-pairing'), true); disabled(element('cancel-pairing'), true);
-    status('pairing-status', 'Approving the displayed read-only connection…');
+    status('pairing-status', 'Approving read-only access…');
     try {
       const result = await api('/app/pairing/approve', {pairing_code: current.code, review_token: current.token});
       if (generation !== reviewGeneration || session !== sessionGeneration) return;
@@ -228,7 +228,7 @@ export const APP_HOME_SCRIPT = String.raw`(() => {
   }
   async function loadConnections() {
     const generation = ++connectionsGeneration, session = sessionGeneration;
-    disabled(element('refresh-connections'), true); status('connections-status', 'Reading approved connections…');
+    disabled(element('refresh-connections'), true); status('connections-status', 'Loading approved connections…');
     const container = element('connections-list'); container.replaceChildren();
     try {
       const result = await api('/app/connections');
@@ -249,10 +249,10 @@ export const APP_HOME_SCRIPT = String.raw`(() => {
               if (!confirmed) {
                 confirmed = true;
                 button.textContent = 'Confirm disconnect';
-                if (!warning) warning = add(card, 'p', 'This stops future access for this connection. Its existing AI conversations remain.');
+                if (!warning) warning = add(card, 'p', 'This stops future access for this connection. Existing chats in your AI app stay untouched.');
                 return;
               }
-              disabled(button, true); status('connections-status', 'Disconnecting the selected client…');
+              disabled(button, true); status('connections-status', 'Disconnecting…');
               try {
                 await api('/app/disconnect', {connection_id: connection.id});
                 if (generation === connectionsGeneration && session === sessionGeneration) await loadConnections();
@@ -279,8 +279,8 @@ export const APP_HOME_SCRIPT = String.raw`(() => {
       isOwner = result.is_owner === true;
       element('authenticated-content').hidden = false;
       for (const button of document.querySelectorAll('[data-read-action],#read-shop,#read-products,#read-orders,#next-page')) disabled(button, false);
-      status('session-status', 'Verified store: ' + text(result.shop) + '. ' + (isOwner ? 'Store owner approval is available.' : 'Your staff permissions apply to store reads. Owner approval is required for AI connections.'));
-      element('owner-guidance').textContent = isOwner ? 'Review the connection request from ChatGPT or Claude before approving read access to this store.' : 'You can view permitted store evidence. Ask the store owner to review connection requests inside this app.';
+      status('session-status', 'Verified store: ' + text(result.shop) + '. ' + (isOwner ? 'You can approve or disconnect AI connections.' : 'Your staff permissions apply to store reads. Only the store owner can approve AI connections.'));
+      element('owner-guidance').textContent = isOwner ? 'Review the connection request from ChatGPT or Claude before approving read access to this store.' : 'You can run permitted store checks. Ask the store owner to review connection requests inside this app.';
       disabled(element('inspect-pairing'), !isOwner);
       await showOptionalScopes();
       if (generation !== sessionGeneration) return;
@@ -302,19 +302,19 @@ export const APP_HOME_SCRIPT = String.raw`(() => {
       status('optional-scopes-status', missing.length ? 'Not granted yet: ' + missing.join(', ') + '.' : 'All extra read permissions are granted.');
       disabled(button, !isOwner || !missing.length);
     } catch {
-      if (session === sessionGeneration) { status('optional-scopes-status', 'Permission status could not be checked. Try again later.', true); disabled(button, true); }
+      if (session === sessionGeneration) { status('optional-scopes-status', 'Could not check permission status. Try again later.', true); disabled(button, true); }
     }
   }
   element('request-optional-scopes').addEventListener('click', async () => {
     const session = sessionGeneration;
     const api_ = scopesApi(), button = element('request-optional-scopes');
     if (!api_ || !isOwner) return;
-    disabled(button, true); status('optional-scopes-status', 'Waiting for the store owner to answer the Shopify permission request…');
+    disabled(button, true); status('optional-scopes-status', 'Waiting for the store owner to respond to the Shopify permission prompt…');
     try {
       const response = await api_.request(OPTIONAL_SCOPES);
       if (session !== sessionGeneration) return;
       const declined = response && response.detail && Array.isArray(response.detail.declined) ? response.detail.declined : [];
-      status('optional-scopes-status', declined.length ? 'Not granted: ' + declined.join(', ') + '. Tools that need them stay unavailable.' : 'Granted. Connected AI apps can use the new reads after their access next refreshes, within about an hour.');
+      status('optional-scopes-status', declined.length ? 'Not granted: ' + declined.join(', ') + '. Tools that need them stay unavailable.' : 'Granted. Connected AI apps can use the new reads within about an hour, once their access refreshes.');
     } catch { if (session === sessionGeneration) status('optional-scopes-status', 'The permission request did not complete. Nothing was changed.', true); }
     if (session === sessionGeneration) await showOptionalScopes();
   });

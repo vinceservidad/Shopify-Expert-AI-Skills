@@ -18,9 +18,9 @@ Use these five operational recipes as starting blueprints when designing or audi
 - **Actions**:
   - `Hold fulfillment order` (reason: `HIGH_RISK_OF_FRAUD`) for each fulfillment order
   - `Add order tags`: `fraud-review-queued`
-  - `Send internal email` or `Send Slack message` to ops with **order name/ID and admin link only** (never include raw payment details or full customer PII)
+  - `Send internal email` or `Send Slack message` to ops with order name/ID and admin link only (never include raw payment details or full customer PII)
 - **Manual fallback & release**: Ops reviews Shopify Fraud Analysis signals (AVS/CVV, IP distance, velocity), then either releases the fulfillment hold or cancels/refunds per policy.
-- **Note**: Confirm store payment capture is set to **manual capture** (or delayed capture) if the store wants to avoid non-refundable gateway fees on canceled high-risk orders.
+- **Note**: Confirm store payment capture is set to manual capture (or delayed capture) if the store wants to avoid non-refundable gateway fees on canceled high-risk orders.
 
 ## Recipe 2: Low-stock threshold alert & out-of-stock merchandising action
 
@@ -41,7 +41,7 @@ Use these five operational recipes as starting blueprints when designing or audi
 - **Goal**: Identify repeat or high-lifetime-value customers automatically for loyalty email flows and faster support handling.
 - **Trigger**: `Order paid`
 - **Conditions**:
-  - `Customer → amountSpent` `>=` merchant-defined VIP spend threshold **OR** `Customer → numberOfOrders` `>=` merchant-defined repeat threshold
+  - `Customer → amountSpent` `>=` merchant-defined VIP spend threshold or `Customer → numberOfOrders` `>=` merchant-defined repeat threshold
   - `Customer → tags` does not already include `VIP`
 - **Actions**:
   - `Add customer tags`: `VIP`
@@ -75,4 +75,4 @@ Use these five operational recipes as starting blueprints when designing or audi
 1. Confirm every field path and app connector exists in the target store's Flow editor.
 2. Add an explicit duplicate guard (tag, metafield marker, or prior-quantity check) so retries or consecutive events cannot spam alerts or loop.
 3. Verify PII minimization: keep emails/Slack messages to order IDs, SKUs, counts, and admin links.
-4. Test with a controlled test order/variant, inspect the **Flow Run log** (`Recent runs`), and verify the real downstream Shopify state before enabling for all traffic.
+4. Test with a controlled test order/variant, inspect the Flow Run log (`Recent runs`), and verify the real downstream Shopify state before enabling for all traffic.

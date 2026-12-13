@@ -76,7 +76,7 @@ Run both automated checks (Lighthouse Accessibility or axe) and manual keyboard 
 2. Focus Not Obscured (WCAG 2.2 SC 2.4.11, Level AA): when tabbing down and back up a page, the focused element must never be completely hidden behind sticky headers, announcement bars, cookie banners, or chat launchers. Add CSS `scroll-margin-top` or `scroll-padding-top` to match sticky header height.
 3. Target Size Minimum (WCAG 2.2 SC 2.5.8, Level AA): clickable and tappable controls such as color swatches, pagination dots, close buttons, and quantity steppers must be at least `24 x 24` CSS pixels (unless they meet a documented WCAG exception such as inline text links or sufficient spacing).
 4. Visible focus and contrast: never strip `:focus-visible` outlines without providing a clear replacement. Check text contrast (at least `4.5:1` for normal text and `3:1` for large text or UI components).
-5. Semantics, labels, and alt text: pair every form input with a visible `<label for="...">` because placeholder text alone is not a label. Keep heading levels ordered, and output meaningful `alt` text on product media (or empty `alt=""` on purely decorative images).
+5. Semantics, labels, and alt text: pair every form input with a visible `<label for="...">` because placeholder text alone is not a label. Keep heading levels ordered, and output descriptive `alt` text on product media (or empty `alt=""` on purely decorative images).
 6. Dialogs and live updates: trap focus inside open drawers or modals, return focus to the trigger on close, and announce dynamic cart or error updates using `aria-live="polite"` or `role="alert"`.
 
 ## 5. Verification before handoff

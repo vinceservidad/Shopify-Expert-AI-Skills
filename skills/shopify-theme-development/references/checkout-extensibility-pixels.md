@@ -9,7 +9,7 @@ Use this playbook when migrating legacy checkout customizations, diagnosing miss
 
 ## 1. Legacy sunset rules (`checkout.liquid` & Additional Scripts)
 
-- **No theme edits for checkout**: `checkout.liquid` is deprecated/replaced by Checkout Extensibility, and `Settings → Checkout → Order status page → Additional scripts` (plus legacy ScriptTag checkout injections) are deprecated in favor of **Web Pixels** and **Checkout UI Extensions**.
+- **No theme edits for checkout**: `checkout.liquid` is deprecated/replaced by Checkout Extensibility, and `Settings → Checkout → Order status page → Additional scripts` (plus legacy ScriptTag checkout injections) are deprecated in favor of Web Pixels and Checkout UI Extensions.
 - **Do not promise theme-level checkout hacks**: Standard Liquid theme files (`layout/`, `templates/`, `sections/`, `assets/`) cannot modify Shopify's hosted Checkout, Thank You, or Order Status markup or inject inline `<script>` tags into checkout.
 - **Migration check**: When a merchant asks why a Thank You page survey, upsell, trust badge, or ad pixel stopped firing or shows an upgrade warning in Shopify Admin, inspect `Settings → Customer events` (Web Pixels) and `Settings → Checkout → Customize` (Checkout Editor / UI Extensions) instead of patching `theme.liquid`.
 
@@ -20,7 +20,7 @@ Use this playbook when migrating legacy checkout customizations, diagnosing miss
 | Storefront pages (home, collection, product, cart drawer, blog) | **Online Store 2.0 Theme** (Liquid, JSON templates, app blocks, app embeds) | All plans; keep theme code clean and avoid editing third-party app code directly |
 | Checkout branding (logo, colors, typography, corner radius) | **Checkout Editor** (`Settings → Checkout → Customize`) + Branding API | Available on all plans (full Branding API / UI extensions inside checkout steps require Shopify Plus; Thank You & Order Status extensions work broadly) |
 | Custom UI blocks in Checkout / Thank You / Order Status (upsells, delivery notes, loyalty, surveys, trust banners) | **Checkout UI Extensions** (installed via Shopify App) | Runs in a strict sandbox; cannot read arbitrary DOM or inject raw HTML/CSS/scripts |
-| Ad pixels, GA4, Meta, TikTok, affiliate & conversion tracking across storefront + checkout | **Web Pixels** (App Pixels via official sales channels or **Custom Pixels** under `Settings → Customer events`) | Runs in a strict sandbox (`lax` or `strict` iframe) subscribing to standard `analytics.subscribe(...)` events; respects Shopify Customer Privacy API consent automatically |
+| Ad pixels, GA4, Meta, TikTok, affiliate & conversion tracking across storefront + checkout | **Web Pixels** (App Pixels via official sales channels or Custom Pixels under `Settings → Customer events`) | Runs in a strict sandbox (`lax` or `strict` iframe) subscribing to standard `analytics.subscribe(...)` events; respects Shopify Customer Privacy API consent automatically |
 | Custom discount logic, volume tiers, shipping rate hiding/reordering, payment method rules, cart validation, order routing | **Shopify Functions** (WebAssembly app extensions) | Replaces legacy Shopify Scripts (`Ruby`); executes server-side within Shopify's published Functions execution limits |
 
 ## 3. Web Pixels tracking checklist (Custom Pixels & App Pixels)
@@ -37,9 +37,9 @@ Use this playbook when migrating legacy checkout customizations, diagnosing miss
 ## 4. Shopify Functions diagnostic checklist
 
 - When auditing legacy Shopify Scripts migrations or complex checkout pricing/shipping/payment rules:
-  - Check **discount combinations** (product + order + shipping stacking rules) in `Discounts` admin.
-  - Check **Cart & Checkout Validation Functions** if valid customers are blocked from completing checkout (e.g., PO box rules, max-quantity rules, B2B minimums).
-  - Check **Delivery Customization** and **Payment Customization** Functions when shipping options or payment gateways unexpectedly hide or reorder for specific countries, cart totals, or customer tags.
+  - Check discount combinations (product + order + shipping stacking rules) in `Discounts` admin.
+  - Check Cart & Checkout Validation Functions if valid customers are blocked from completing checkout (e.g., PO box rules, max-quantity rules, B2B minimums).
+  - Check Delivery Customization and Payment Customization Functions when shipping options or payment gateways unexpectedly hide or reorder for specific countries, cart totals, or customer tags.
 
 ## 5. Verification before closing
 

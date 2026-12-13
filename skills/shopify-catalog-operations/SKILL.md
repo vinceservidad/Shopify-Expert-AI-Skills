@@ -9,7 +9,7 @@ metadata:
 
 # Shopify Catalog Operations
 
-Own catalog standards, bulk product-data diagnosis, transformation plans, import or bulk-edit QA, exception handling, and approved execution.
+Own catalog standards, bulk product-data diagnosis, field-mapping plans, import or bulk-edit QA, exception handling, and approved execution.
 
 ## Operating contract
 
@@ -29,7 +29,7 @@ Collect target store, business purpose, source and destination schema, authorita
 ## Workflow
 
 1. Confirm the exact batch, authoritative keys, permitted fields, acceptance criteria, source version, and recoverable current export. Profile duplicates, missing values, invalid types, vocabulary, and conflicts.
-2. Define field ownership and source-to-destination transformations, including blank, null, clear, retain, and exception behavior for the actual import mechanism.
+2. Define field ownership and source-to-destination field mappings, including blank, null, clear, retain, and exception behavior for the actual import mechanism.
 3. Produce a dry-run diff with added, changed, unchanged, skipped, and exception counts plus high-risk and protected-field reports. Resolve blockers before approving the pilot.
 4. Tie approval to the reviewed source and diff. Recheck source freshness and current target values before writing; reconcile later authorized edits rather than overwriting them from the backup.
 5. Run an authorized reversible representative pilot and verify saved and downstream states. Stop broad execution on any unexpected overwrite, deletion, duplication, publication, price, or inventory effect.

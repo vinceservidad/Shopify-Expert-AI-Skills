@@ -1,12 +1,12 @@
 # Product brief: Shopify VA Toolkit
 
-This is the **project context** for Codex, Claude Code, and contributors. It describes intent, not a second operational framework.
+This is the project context for Codex, Claude Code, and contributors. It describes intent, not a second operational framework.
 
 ## Why it exists
 
 Merchants and ecommerce agencies hire Shopify VAs, freelancers, specialists, and developers for concrete jobs: product research, product listings, catalog maintenance, merchandising, store audits, CRO, SEO, ads, email, support, order workflows, analytics, automations, and theme development.
 
-The toolkit should help those people understand **what to do first, what comes next, what is blocked, how to check the result, and what to hand back to the client**. A beginner should have a clear path; an experienced operator should avoid unnecessary steps. The goal is less guesswork/rework and more consistent delivery. Do not claim proven time or revenue gains without evidence.
+The toolkit should help those people see what to do first, what comes next, what is blocked, how to check the result, and what to hand back to the client. A beginner should have a clear path; an experienced operator should skip unnecessary steps. The goal is to reduce guesswork and rework while keeping delivery consistent. Do not claim proven time or revenue gains without evidence.
 
 ## What it is and is not
 
@@ -71,11 +71,11 @@ The repository's custom MCP currently exposes **read-only** Shopify shop, produc
 
 1. Identify frequently hired Shopify jobs from actual postings, client SOPs, support tasks, or provided briefs. Label evidence versus assumptions.
 2. Map each to an existing skill and inspect workflow gaps: missing prerequisites, incorrect order, vague acceptance, unsafe permissions, poor QA, weak handoff.
-3. Improve **one valuable workflow at a time** with [job workflow design](job-workflow-design.md). Reuse canonical references.
+3. Improve one workflow at a time with [job workflow design](job-workflow-design.md). Reuse canonical references.
 4. Validate with realistic cases that test decisions, missing data, handoffs, and failure modes, not answer-style mimicry.
 5. Add platform/tool integration only when it materially improves the job and can be permissioned and verified.
 6. Measure usefulness when real observations exist (completion accuracy, defects, escalation quality, time to verified completion); never invent productivity claims.
 
 ## Definition of success
 
-A Shopify VA or specialist can identify the right first action, dependencies, approved scope, skill owner, next step, completion criteria, QA, and client-facing handoff **without guessing**. Blocked work is honestly marked blocked; a polished answer is not confused with an implemented store change.
+A Shopify VA or specialist can identify the right first action, dependencies, approved scope, skill owner, next step, completion criteria, QA, and client-facing handoff without guessing. Blocked work is marked blocked; a polished answer is not confused with an implemented store change.

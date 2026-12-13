@@ -14,7 +14,7 @@ Use this playbook when diagnosing Shopping or Performance Max feed quality, item
 
 - **Primary product source**: Typically the Shopify Google & YouTube app or a dedicated feed app. Confirm which app owns the primary source before editing titles, variants, or shipping; editing two overlapping sources causes overwrites and duplicate item IDs.
 - **Supplemental data sources**: Use supplemental feeds (Google Sheets or hosted file keyed on exact `id` matching the primary source) to override titles, `product_type`, `custom_label_0` to `custom_label_4`, or excluded destinations without altering storefront product copy.
-- **Attribute rules**: Use Merchant Center attribute rules for deterministic transformations (for example, prepending brand to title or mapping Shopify tags to `custom_label_*`) only when the primary source cannot emit the clean value directly.
+- **Attribute rules**: Use Merchant Center attribute rules for deterministic field updates (for example, prepending brand to title or mapping Shopify tags to `custom_label_*`) only when the primary source cannot emit the clean value directly.
 
 ## 2. High-impact feed attributes for Shopping & PMax
 

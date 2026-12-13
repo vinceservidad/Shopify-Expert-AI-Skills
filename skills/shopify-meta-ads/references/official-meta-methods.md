@@ -144,7 +144,7 @@ Ads and landing pages cannot assert or imply direct knowledge of a viewer's pers
 Health, supplement, fitness, and cosmetic stores face strict enforcement.
 
 - Prohibited claims: do not claim to cure, treat, or prevent diseases, and avoid unrealistic time-bound promises (such as guaranteed weight loss in a fixed number of days).
-- Before-and-after imagery: avoid side-by-side physical transformation grids, close-up body-shaming shots, or content that promotes negative self-perception. Show product ingredients, usage process, and experience-focused customer feedback instead.
+- Before-and-after imagery: avoid side-by-side body-change grids, close-up body-shaming shots, or content that promotes negative self-perception. Show product ingredients, usage process, and experience-focused customer feedback instead.
 - Age and tracking controls: apply required 18+ targeting for restricted wellness or weight-management categories, and prevent sensitive health terms or diagnostic quiz fields from leaking into Pixel or Conversions API URLs and custom events.
 
 ### Landing-page continuity

@@ -39,7 +39,7 @@ export const SKILL_CATALOG: readonly SkillCatalogEntry[] = [
     slug: 'shopify-catalog-operations',
     name: 'Catalog & Inventory',
     category: 'Catalog',
-    summary: 'Checks bulk CSV imports, stock cleanups, and TikTok Shop and Amazon SKU sync before anything is changed.',
+    summary: 'Checks bulk CSV imports, stock cleanups, and TikTok Shop and Amazon SKU sync before you change anything.',
     prompt: 'Check my Shopify product CSV for missing prices, blank inventory, duplicate SKUs, and channel sync issues. Give me a fix plan before I change anything.',
   },
   {
@@ -60,7 +60,7 @@ export const SKILL_CATALOG: readonly SkillCatalogEntry[] = [
     slug: 'shopify-product-research',
     name: 'Product Research',
     category: 'Catalog',
-    summary: 'Checks real demand, margin, and competitor pricing before a store commits budget to a new product.',
+    summary: 'Checks real demand, margin, and competitor pricing before you put budget into a new product.',
     prompt: 'Research this product idea using public reviews and competitor prices. Show the pros, risks, and missing facts.',
   },
   {
@@ -116,14 +116,14 @@ export const SKILL_CATALOG: readonly SkillCatalogEntry[] = [
     slug: 'shopify-creative-strategy',
     name: 'Ad Creative Strategy',
     category: 'Growth & Ads',
-    summary: 'Turns customer reviews into distinct ad angles, short video hooks, and structured test briefs.',
+    summary: 'Turns customer reviews into ad angles, short video hooks, and test briefs.',
     prompt: 'Turn our top buyer reviews into five distinct ad angles and short video hooks for Meta and TikTok.',
   },
   {
     slug: 'shopify-seo',
     name: 'Shopify SEO',
     category: 'Growth & Ads',
-    summary: 'Works on collection pages, product titles, and internal links for organic search.',
+    summary: 'Finds SEO gaps in collection pages, product titles, and internal links.',
     prompt: 'Review our top Shopify collections and product titles for organic search gaps. List the fixes with the most impact for the least work first.',
   },
   {

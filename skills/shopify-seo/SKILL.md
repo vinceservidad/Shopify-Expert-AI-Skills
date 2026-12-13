@@ -28,14 +28,14 @@ Collect objective, markets and languages, business outcomes, product and collect
 
 1. Confirm the assigned market, language, page scope, organic-search decision, current evidence, and draft or implementation boundary.
 2. Audit crawlability, indexability, canonicals, redirects, internal links, rendering, mobile behavior, performance, structured data, and duplicated URL states using dated evidence.
-3. Map each meaningful intent to a primary destination. Check existing page purpose, query history, backlinks, and conversion role before creating, merging, or redirecting pages.
+3. Map each distinct search intent to a primary destination. Check existing page purpose, query history, backlinks, and conversion role before creating, merging, or redirecting pages.
 4. Review content for truth, completeness, uniqueness, and conversion continuity. Missing demand or index evidence limits recommendations; it does not justify invented volume or creating duplicate pages.
 5. Prioritize technical blockage, business relevance, existing authority, effort, risk, and measurement readiness. Capture original URLs, metadata, directives, links, and configuration for scoped changes.
 6. Draft the exact content, link, redirect, or technical map and QA destinations, status codes, redirect chains or loops, canonicals, market scope, and approved product facts before implementation approval.
 7. After approved implementation, verify live response and rendered content, metadata, internal links, directives, structured data, and relevant sitemap state. Escalate unexpected access or indexability regressions before expanding changes.
 8. Handoff the change map, rollback, technical verification, and dated follow-up owner for crawl, index, ranking, traffic, and business outcomes. A live page or accepted submission does not prove indexation or improvement.
 
-Read [references/keyword-framework.md](references/keyword-framework.md) for query and page mapping. Read [references/content-map.md](references/content-map.md) for architecture and briefs. Read [references/technical-seo-standards.md](references/technical-seo-standards.md) for ecommerce structured data, Shopify canonicals, and Core Web Vitals. Before handoff, run [references/copy-quality-check.md](references/copy-quality-check.md) as a separate pass on every draft that a customer or client will read.
+Use [references/keyword-framework.md](references/keyword-framework.md) for query and page mapping, [references/content-map.md](references/content-map.md) for architecture and briefs, and [references/technical-seo-standards.md](references/technical-seo-standards.md) for ecommerce structured data, Shopify canonicals, and Core Web Vitals. Before handoff, run [references/copy-quality-check.md](references/copy-quality-check.md) as a separate pass on every draft that a customer or client will read.
 
 ## Output contract
 

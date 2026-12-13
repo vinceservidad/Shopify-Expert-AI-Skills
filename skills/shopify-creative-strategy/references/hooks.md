@@ -49,5 +49,5 @@ restricted_language:
 - supported by product truth and proof
 - distinct enough to answer a learning question
 - usable within placement safe zones and accessibility needs
-- free of fabricated urgency, shame, impersonation, or unsupported transformation
+- free of fabricated urgency, shame, impersonation, or unsupported before-and-after claims
 - passes [copy-quality-check.md](copy-quality-check.md)

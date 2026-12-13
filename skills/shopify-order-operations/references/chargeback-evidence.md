@@ -3,7 +3,7 @@
 Official starting point:
 - <https://help.shopify.com/en/manual/payments/chargebacks> (Chargebacks and inquiries)
 
-Use this playbook when preparing a Shopify Payments dispute or inquiry evidence packet for owner review. A VA prepares the verified evidence packet and timeline; **only an authorized owner/finance lead approves and submits** the dispute response before the card-network deadline.
+Use this playbook when preparing a Shopify Payments dispute or inquiry evidence packet for owner review. A VA prepares the verified evidence packet and timeline; only an authorized owner or finance lead approves and submits the dispute response before the card-network deadline.
 
 ## 1. Immediate triage on receipt
 

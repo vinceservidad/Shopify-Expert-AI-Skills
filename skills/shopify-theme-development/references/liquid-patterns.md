@@ -51,7 +51,7 @@ app_compatibility:
 
 ## Media
 
-Use appropriately sized responsive media, intrinsic dimensions, meaningful alternative text rules, and loading priority based on page position. Do not lazy-load a likely largest-content element by default. Validate with the actual theme and page, not a universal snippet.
+Use appropriately sized responsive media, intrinsic dimensions, descriptive alternative text rules, and loading priority based on page position. Do not lazy-load a likely largest-content element by default. Validate with the actual theme and page, not a universal snippet.
 
 ## JavaScript state
 
