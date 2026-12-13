@@ -10,7 +10,7 @@ import { SecretStore } from './store.js';
 import type { Fetch } from './shopify.js';
 import { installAppChecks } from './app-checks.js';
 import { renderAppHome, type PublicPageConfig } from './public-pages.js';
-import { publicContent, SECURITY_HEADERS } from './public-routes.js';
+import { etagMatches, publicContent, SECURITY_HEADERS, trailingSlashRedirectPath } from './public-routes.js';
 
 export function createApp(options: AuthOptions & PublicPageConfig & { skillsRoot: string; upstreamFetcher?: Fetch }) {
   const base = new URL(options.publicUrl), host = base.hostname;
@@ -35,10 +35,26 @@ export function createApp(options: AuthOptions & PublicPageConfig & { skillsRoot
   auth.install(app);
   app.get('/health', (_request, response) => response.json({ status: 'ok', name: 'shopify-va-toolkit', mode: 'read-only', version: CONNECTOR_VERSION, authMode: options.mode ?? 'custom', tools: TOOLKIT_TOOL_COUNT, skills: 19 }));
   if (options.mode === 'public') installAppChecks(app, auth, options.upstreamFetcher);
-  app.get(['/', '/shopify-va', '/shopify-va/', '/help', '/setup', '/privacy', '/shopify-va/setup', '/shopify-va/privacy', '/llms.txt', '/shopify-va/llms.txt', '/llms-full.txt', '/shopify-va/llms-full.txt', '/og-shopify-va.png', '/shopify-va/og-shopify-va.png', '/assets/public.css', '/shopify-va/assets/public.css', '/assets/theme.js', '/shopify-va/assets/theme.js', '/assets/hero.js', '/shopify-va/assets/hero.js', '/assets/sequence.js', '/shopify-va/assets/sequence.js', '/assets/app-home.js', '/shopify-va/sitemap.xml', /^\/shopify-va\/skills\/[a-z0-9-]+(?:\/references\/[a-z0-9-]+)?\/?$/], (request, response) => {
+  app.get(['/', '/shopify-va', '/shopify-va/', '/help', '/setup', '/privacy', '/shopify-va/help', '/shopify-va/setup', '/shopify-va/privacy', '/llms.txt', '/shopify-va/llms.txt', '/llms-full.txt', '/shopify-va/llms-full.txt', '/og-shopify-va.png', '/shopify-va/og-shopify-va.png', '/assets/public.css', '/shopify-va/assets/public.css', '/assets/theme.js', '/shopify-va/assets/theme.js', '/assets/hero.js', '/shopify-va/assets/hero.js', '/assets/sequence.js', '/shopify-va/assets/sequence.js', '/assets/app-home.js', '/shopify-va/sitemap.xml', /^\/shopify-va\/skills\/[a-z0-9-]+(?:\/references\/[a-z0-9-]+)?\/?$/], (request, response) => {
+    const searchIndex = request.originalUrl.indexOf('?');
+    const search = searchIndex >= 0 ? request.originalUrl.slice(searchIndex) : '';
+    if (request.path === '/shopify-va/help' || request.path === '/shopify-va/help/') {
+      response.status(301).set('Location', `/shopify-va/setup${search}`).end();
+      return;
+    }
+    const redirectPath = trailingSlashRedirectPath(request.path, options);
+    if (redirectPath) {
+      response.status(301).set('Location', `${redirectPath}${search}`).end();
+      return;
+    }
     const content = publicContent(request.path, options);
     if (!content) { response.status(404).end(); return; }
-    if (content.cacheControl) response.set('Cache-Control', content.cacheControl);
+    response.set('Cache-Control', content.cacheControl);
+    response.set('ETag', content.etag);
+    if (etagMatches(request.get('if-none-match'), content.etag)) {
+      response.status(304).end();
+      return;
+    }
     response.type(content.contentType).send(typeof content.body === 'string' ? content.body : Buffer.from(content.body));
   });
   app.all('/mcp/shopify-skills', async (request: Request, response) => {

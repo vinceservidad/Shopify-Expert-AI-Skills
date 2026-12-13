@@ -5,9 +5,9 @@ import { THEME_SCRIPT } from './public-ui/theme.js';
 import { HERO_SCRIPT } from './public-ui/hero-canvas.js';
 import { SEQUENCE_SCRIPT } from './public-ui/sequence-canvas.js';
 import { SKILL_CATALOG, SKILL_CATEGORIES, SKILL_COUNT, type SkillCatalogEntry, type SkillCategory } from './public-ui/skill-groups.js';
-import { FAVICON_DATA_URI } from './public-ui/favicon.js';
+import { FAVICON_LINKS } from './public-ui/favicon.js';
 import { SKILL_DOCS, SKILL_DOCS_UPDATED, SKILL_REFERENCES } from './public-ui/skill-docs.js';
-import { escapeHtml, firstParagraph, markdownTitle, renderMarkdown } from './public-ui/markdown.js';
+import { escapeHtml, markdownTitle, renderMarkdown } from './public-ui/markdown.js';
 
 export { APP_HOME_SCRIPT, HERO_SCRIPT, PUBLIC_STYLES, SEQUENCE_SCRIPT, THEME_SCRIPT };
 
@@ -53,16 +53,16 @@ const SUPPORT = 'support@mktskills.com';
 const escape = escapeHtml;
 const sourceFile = (path: string) => `${REPOSITORY}/blob/main/${path}`;
 
-// Titles stay under 60 characters with the topic first; descriptions stay under 160 (pinned by tests/public-seo.test.ts).
-const PRODUCT_TITLE = 'Shopify Skills for AI Agents | Marketing Skills';
+// Titles stay under 60 characters with the topic first; descriptions stay between 125 and 155 characters.
+const PRODUCT_TITLE = 'Shopify VA Skills & MCP Server | Marketing Skills';
 const PRODUCT_DESCRIPTION =
-  '19 free MIT-licensed Shopify skills for ChatGPT, Claude, and coding agents. Your AI app drafts the store work, and you approve every change in Shopify Admin.';
-const HELP_TITLE = 'Shopify Skills Setup for AI Agents | Marketing Skills';
+  '19 free MIT-licensed Shopify AI skills with a read-only Shopify MCP server for ChatGPT, Claude, and coding agents. Built for daily Shopify VA work.';
+const HELP_TITLE = 'Shopify MCP Server & VA Skills Setup | Marketing Skills';
 const HELP_DESCRIPTION =
-  'Add 19 free Shopify skills to ChatGPT, Claude, or a coding agent in four steps, with every install command and fixes for common setup problems.';
+  'Set up 19 free Shopify AI skills and the Shopify MCP server in ChatGPT, Claude, or coding agents in four steps for daily Shopify VA work.';
 const PRIVACY_TITLE = 'Shopify Skills Privacy Notice | Marketing Skills';
 const PRIVACY_DESCRIPTION =
-  'What the read-only Shopify skills MCP server reads, what it stores, how long it keeps it, and how store owners remove access.';
+  'What the read-only Shopify MCP server reads, which OAuth tokens it stores, how long records stay, and how store owners remove access.';
 const ORGANIZATION_ID = `${SITE_ORIGIN}/#organization`;
 const MARKETING_WEBSITE_ID = `${SITE_ORIGIN}/#website`;
 const OG_IMAGE_ALT = 'Shopify Skills for AI Agents: 19 free MIT-licensed skills for ChatGPT, Claude, and coding agents';
@@ -277,7 +277,7 @@ export const FAQ_ITEMS: readonly { question: string; answer: string }[] = [
   {
     question: 'Which AI apps work with Shopify VA Skills?',
     answer:
-      'In ChatGPT and Claude, you paste the connector link into a new custom connector. Most coding agents, including Claude Code, OpenAI Codex, and Cursor, install all 19 skills with a single CLI command.',
+      'In ChatGPT and Claude, paste the Shopify MCP server link https://mktskills.com/mcp/shopify-skills into a new custom connector. Coding agents such as Claude Code, OpenAI Codex, and Cursor install all 19 Shopify AI skills with npx skills add vinceservidad/Shopify-Expert-AI-Skills.',
   },
   {
     question: 'Do I need to connect my live Shopify store?',
@@ -287,7 +287,7 @@ export const FAQ_ITEMS: readonly { question: string; answer: string }[] = [
   {
     question: 'Can these skills change my store, prices, or orders?',
     answer:
-      'No. The skills and the live store connection only read data and write drafts. Someone with store permissions applies each approved change in Shopify Admin or the ad platform.',
+      'No. The skills and the read-only Shopify MCP server only read data and write drafts. By default, the live store connection requests read_products, read_inventory, and read_orders. Someone with store permissions applies each approved change in Shopify Admin or the ad platform.',
   },
   {
     question: 'How do I know which skill to use first?',
@@ -462,7 +462,7 @@ function layout(meta: LayoutMeta, content: string, config: PublicPageConfig): st
   const sourceLinks = meta.doc ? '' : `<a href="${REPOSITORY}">GitHub</a><a href="${REPOSITORY}/blob/main/LICENSE">MIT License</a>`;
   const heroScript = meta.hasHero ? `<script src="${assetUrl('/assets/hero.js', pagePath(config))}" defer></script>` : '';
   const sequenceScript = meta.hasSequence ? `<script src="${assetUrl('/assets/sequence.js', pagePath(config))}" defer></script>` : '';
-  return `<!doctype html><html lang="en" class="site"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>${escape(title)}</title><meta name="description" content="${escape(description)}"><meta name="author" content="Vince Servidad"><meta name="robots" content="index, follow, max-image-preview:large"><meta name="theme-color" content="#15191a"><meta name="color-scheme" content="dark"><link rel="canonical" href="${escape(canonical)}">${socialTags}<link rel="icon" href="${FAVICON_DATA_URI}" type="image/png" sizes="32x32">${ldTag}<script src="${assetUrl('/assets/theme.js', pagePath(config))}" defer></script>${heroScript}${sequenceScript}${fontPreloads(config)}<link rel="stylesheet" href="${assetUrl('/assets/public.css', pagePath(config))}"></head><body${meta.hasHero ? ' class="has-hero"' : ''}><a class="skip-link" href="#main">Skip to content</a><div class="top-bar"><header class="family-header shell"><a class="setup-brand" href="${FAMILY_HOME}">Marketing Skills</a><nav class="family-tabs" aria-label="Marketing Skills products"><a href="${FAMILY_HOME}">marketing/</a><a href="${pagePath(config)}" data-product="va" aria-current="page">shopify-va/</a></nav><nav class="family-nav" aria-label="Site"><a href="${pagePath(config, '#bottlenecks')}">Problems</a><a href="${pagePath(config, '#skills')}">Skills</a><a href="${pagePath(config, '/setup')}"${meta.currentNav === 'setup' ? ' aria-current="page"' : ''}>How to set up</a></nav></header></div><main id="main">${content}</main><div class="footer-band"><footer class="site-footer shell"><p>Independent open-source project by <a href="${AUTHOR}">Vince Servidad</a>. Not affiliated with Shopify. We may earn a commission if you sign up for Shopify through our links.</p><nav aria-label="Footer navigation"><a href="${FAMILY_HOME}">Marketing Skills</a>${affiliateLink('Start a free Shopify trial')}<a href="${pagePath(config, '/setup')}">How to set up</a><a href="${pagePath(config, '/privacy')}">Privacy</a><a href="${pagePath(config, '/llms.txt')}">llms.txt</a>${sourceLinks}</nav></footer></div></body></html>`;
+  return `<!doctype html><html lang="en" class="site"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>${escape(title)}</title><meta name="description" content="${escape(description)}"><meta name="author" content="Vince Servidad"><meta name="robots" content="index, follow, max-image-preview:large"><meta name="theme-color" content="#15191a"><meta name="color-scheme" content="dark"><link rel="canonical" href="${escape(canonical)}">${socialTags}${FAVICON_LINKS}${ldTag}<script src="${assetUrl('/assets/theme.js', pagePath(config))}" defer></script>${heroScript}${sequenceScript}${fontPreloads(config)}<link rel="stylesheet" href="${assetUrl('/assets/public.css', pagePath(config))}"></head><body${meta.hasHero ? ' class="has-hero"' : ''}><a class="skip-link" href="#main">Skip to content</a><div class="top-bar"><header class="family-header shell"><a class="setup-brand" href="${FAMILY_HOME}">Marketing Skills</a><nav class="family-tabs" aria-label="Marketing Skills products"><a href="${FAMILY_HOME}">marketing/</a><a href="${pagePath(config)}" data-product="va" aria-current="page">shopify-va/</a></nav><nav class="family-nav" aria-label="Site"><a href="${pagePath(config, '#bottlenecks')}">Problems</a><a href="${pagePath(config, '#skills')}">Skills</a><a href="${pagePath(config, '/setup')}"${meta.currentNav === 'setup' ? ' aria-current="page"' : ''}>How to set up</a></nav></header></div><main id="main">${content}</main><div class="footer-band"><footer class="site-footer shell"><p>Independent open-source project by <a href="${AUTHOR}">Vince Servidad</a>. Not affiliated with Shopify. We may earn a commission if you sign up for Shopify through our links.</p><nav aria-label="Footer navigation"><a href="${FAMILY_HOME}">Marketing Skills</a>${affiliateLink('Start a free Shopify trial')}<a href="${pagePath(config, '/setup')}">How to set up</a><a href="${pagePath(config, '/privacy')}">Privacy</a><a href="${pagePath(config, '/llms.txt')}">llms.txt</a>${sourceLinks}</nav></footer></div></body></html>`;
 }
 
 function heroWorkbench(openMcpUrl: string, guideUrl: string): string {
@@ -596,6 +596,42 @@ function faqSection(): string {
   ).join('')}</div>`;
 }
 
+function flagshipPlaybooksBlock(config: PublicPageConfig): string {
+  const playbooks = [
+    {
+      slug: 'shopify-order-operations',
+      file: 'chargeback-evidence',
+      title: 'Shopify Chargeback & Payment Dispute Evidence Playbook',
+      summary: 'Evidence checklist, order timestamps, carrier scans, and policy quotes for Shopify Payments disputes.',
+    },
+    {
+      slug: 'shopify-store-audit',
+      file: 'launch-migration-bfcm',
+      title: 'Shopify Launch, Migration & BFCM Readiness Playbook',
+      summary: 'Pre-launch redirects, discount stacking checks, safety stock, and mobile checkout QA for peak sales.',
+    },
+    {
+      slug: 'shopify-google-ads',
+      file: 'merchant-center-next-pmax',
+      title: 'Google Merchant Center & Performance Max Feed Playbook',
+      summary: 'Suspension checks, price mismatch fixes, GTIN cleanup, and margin splits for Shopify Shopping feeds.',
+    },
+    {
+      slug: 'shopify-meta-ads',
+      file: 'advantage-plus-capi',
+      title: 'Meta Advantage+, Performance 5 & Conversions API Playbook',
+      summary: 'Conversions API deduplication, Event Match Quality checks, and Advantage+ structure for Shopify stores.',
+    },
+    {
+      slug: 'shopify-theme-development',
+      file: 'checkout-extensibility-pixels',
+      title: 'Shopify Checkout Extensibility, Web Pixels & Functions Playbook',
+      summary: 'Migration checks from legacy checkout scripts to Checkout UI extensions, custom Web Pixels, and Functions.',
+    },
+  ];
+  return `<div class="related"><h3>Flagship Shopify playbooks</h3><ul class="doc-links">${playbooks.map(item => `<li><a href="${referencePath(config, item.slug, item.file)}">${escape(item.title)}</a><span>${escape(item.summary)}</span></li>`).join('')}</ul></div>`;
+}
+
 export function renderProductPage(config: PublicPageConfig = {}): string {
   const install = config.launchStage === 'public' ? appLink(config) : undefined;
   const plugin = releaseLink(config);
@@ -621,8 +657,8 @@ export function renderProductPage(config: PublicPageConfig = {}): string {
       <canvas class="hero-canvas" data-hero-canvas aria-hidden="true"></canvas>
       <div class="shell hero-grid">
         <div class="hero-main">
-          <h1 class="hero-h1">Shopify skills for AI agents</h1>
-          <p class="hero-sub">19 free Shopify skills under the MIT license for product listings, orders, ads, and Liquid themes. Connect them to ChatGPT, Claude, or a coding agent. Your AI app drafts the work, and you approve every change in Shopify Admin.</p>
+          <h1 class="hero-h1">Shopify VA skills for AI agents</h1>
+          <p class="hero-sub">19 free Shopify AI skills under the MIT license for Shopify VA tasks across listings, orders, ads, and Liquid themes. Connect the Shopify MCP server to ChatGPT or Claude, or install via CLI for coding agents. Your AI app drafts the work, and you approve every change in Shopify Admin.</p>
           ${heroWorkbench(openMcpUrl, pagePath(config, '/setup'))}
         </div>
         <div class="hero-aside" id="examples" role="region" aria-labelledby="examples-heading">
@@ -650,6 +686,7 @@ export function renderProductPage(config: PublicPageConfig = {}): string {
           <p>Find what is slowing your store down and copy the prompt to start.</p>
         </div>
         ${bottleneckTable(config)}
+        ${flagshipPlaybooksBlock(config)}
       </div>
     </section>
 
@@ -736,8 +773,8 @@ export function renderHelpPage(config: PublicPageConfig = {}): string {
     <div class="page-body shell">
       <div class="doc-head">
         ${breadcrumbNav(config, 'setup')}
-        <h1>How to set up Shopify skills</h1>
-        <p>Connect all ${SKILL_COUNT} skills without creating an account or granting store access.</p>
+        <h1>How to set up Shopify AI skills and the MCP server</h1>
+        <p>Connect all ${SKILL_COUNT} Shopify AI skills through the Shopify MCP server or CLI for Shopify VA work, with no account or store access needed.</p>
         <nav class="doc-jump" aria-label="On this page"><a href="#quick-start">Four steps</a><a href="#install-help">All ways to connect</a><a href="#store-connection">Live store data</a><a href="#fix-issues">Fix common issues</a><a href="#contact">Contact</a></nav>
       </div>
       <section id="quick-start">
@@ -906,31 +943,603 @@ function canonicalSkillPagePaths(): string[] {
   return [...skills, ...references.filter(path => { const [, slug, file] = /^\/shopify-va\/skills\/([a-z0-9-]+)\/references\/([a-z0-9-]+)$/.exec(path)!; return canonicalReferencePath(slug!, file!) === path; })];
 }
 
-/** Whole sentences of `text` that fit in `max` characters; one long sentence is cut at a word and ends with an ellipsis. */
-function clipSentences(text: string, max = 158): string {
-  let out = '';
-  for (const sentence of text.split(/(?<=[.!?])\s+/)) {
-    const next = out ? `${out} ${sentence}` : sentence;
-    if (next.length > max) break;
-    out = next;
-  }
-  if (out.length >= 80 || out === text) return out;
-  const cut = text.slice(0, max - 1);
-  return `${cut.slice(0, cut.lastIndexOf(' ') > 40 ? cut.lastIndexOf(' ') : cut.length).replace(/[,;:]$/, '')}…`;
+const BRAND_SUFFIX = ' | Marketing Skills';
+
+function skillHeading(name: string): string {
+  return /\bshopify\b/i.test(name) ? name : `Shopify ${name}`;
 }
 
-const BRAND_SUFFIX = ' | Marketing Skills';
 function skillTitle(name: string): string {
-  const full = `${name}: Shopify skill for AI agents${BRAND_SUFFIX}`;
-  return full.length < 60 ? full : `${name}: Shopify skill${BRAND_SUFFIX}`;
+  return `${skillHeading(name)} AI Skill${BRAND_SUFFIX}`;
 }
+
+/** Human SERP meta descriptions (125-155 chars) for every skill page, replacing raw YAML router triggers. */
+const SKILL_DESCRIPTIONS: Readonly<Record<string, string>> = {
+  'shopify-product-listing':
+    'Draft and check Shopify product listings from confirmed specs, covering titles, descriptions, variants, pricing, inventory, and product SEO.',
+  'shopify-catalog-operations':
+    'Plan bulk Shopify catalog edits, CSV imports, variant updates, metafields, taxonomy, and multi-channel SKU sync with pilot checks and rollbacks.',
+  'shopify-product-page':
+    'Review and rewrite Shopify product pages to clarify mobile layout, proof placement, product claims, and offer details without guessing specs.',
+  'shopify-merchandising':
+    'Organize Shopify collections, sorting rules, featured in-stock items, native bundles, upsells, and discount codes with full checkout QA tests.',
+  'shopify-product-research':
+    'Evaluate Shopify product ideas with buyer demand, competitor pricing, supplier checks, landed unit margins, and operational risk before sourcing.',
+  'shopify-order-operations':
+    'Handle Shopify order edits, fulfillment routing, shipping errors, returns, refunds, fraud holds, and chargeback evidence packets with approval.',
+  'shopify-support':
+    'Draft policy-grounded Shopify customer support replies, helpdesk macros, Inbox instant answers, FAQs, and escalation notes from verified facts.',
+  'shopify-flow-automation':
+    'Design and audit Shopify Flow automations for fraud holds, low-stock alerts, VIP tags, and error handling with test steps before activation.',
+  'shopify-va':
+    'Coordinate daily Shopify VA tasks across all 19 skills, prioritize client queues, track missing owner facts, and write clear shift handovers.',
+  'shopify-va-training':
+    'Create Shopify VA onboarding plans, role SOPs, least-privilege staff access checklists, sanitized practice tasks, and QA review scorecards.',
+  'shopify-google-ads':
+    'Audit Shopify Google Ads, Shopping feeds, Performance Max campaigns, search terms, and Merchant Center issues before changing budgets or bids.',
+  'shopify-meta-ads':
+    'Audit Shopify Meta Ads across Advantage+ campaigns, Conversions API tracking, pixel deduplication, creative mix, and net margin before scaling.',
+  'shopify-creative-strategy':
+    'Turn verified Shopify customer reviews into Meta and TikTok ad angles, short video hooks, creator briefs, and structured creative test plans.',
+  'shopify-seo':
+    'Improve Shopify organic search with keyword mapping, collection and product page structure, Product JSON-LD, internal links, and crawl checks.',
+  'shopify-cro':
+    'Find where Shopify shoppers drop off across product pages, cart, and checkout, and plan statistically valid A/B tests ranked by impact.',
+  'shopify-email-marketing':
+    'Plan and review Shopify email and SMS flows, including welcome, abandoned cart, post-purchase, and win-back series with sender compliance.',
+  'shopify-store-audit':
+    'Audit a full Shopify store across mobile UX, checkout, installed apps, tracking, and pre-launch or BFCM readiness, then rank the top fixes.',
+  'shopify-analytics':
+    'Break down Shopify net sales, refunds, AOV, and ad spend, and reconcile Shopify Analytics with GA4 and ad platforms for clear weekly reports.',
+  'shopify-theme-development':
+    'Plan and build scoped Shopify Liquid theme edits, JSON templates, Checkout UI extensions, and Web Pixels safely on a duplicate theme first.',
+};
+
+type ReferenceMeta = { title: string; description: string };
+
+/** Human SERP titles (<= 60 chars, single "Shopify") and meta descriptions (125-155 chars) for every reference page. */
+const REFERENCE_META: Readonly<Record<string, ReferenceMeta>> = {
+  // Store Analytics
+  'shopify-analytics/diagnosis-framework': {
+    title: 'Shopify Sales Performance Breakdown Guide',
+    description:
+      'Break down Shopify revenue swings into sessions, conversion rate, and AOV, then log verified store changes before naming a root cause.',
+  },
+  'shopify-analytics/reporting-framework': {
+    title: 'Shopify Analytics Reporting Framework | Marketing Skills',
+    description:
+      'Define Shopify metric contracts, net sales and contribution formulas, cross-platform reconciliation tables, and weekly client report structure.',
+  },
+  'shopify-analytics/shopify-analytics-ga4-consent': {
+    title: 'Shopify Analytics, GA4 & Consent Mode v2 Guide',
+    description:
+      'Reconcile Shopify Analytics, ShopifyQL, and GA4 Web Pixels with Consent Mode v2 signals so order counts and ad attribution stay accurate.',
+  },
+  'shopify-analytics/worked-example': {
+    title: 'Shopify Margin vs Revenue Worked Example',
+    description:
+      'Worked example showing why higher Shopify gross sales can hide lower contribution profit once discounts, refunds, shipping, and ad spend count.',
+  },
+
+  // Catalog & Inventory
+  'shopify-catalog-operations/bulk-operations': {
+    title: 'Shopify Bulk Catalog & CSV Import Guide',
+    description:
+      'Run safe Shopify bulk CSV imports with preflight checks, small pilot tests, batch records, and post-import verification before live rollout.',
+  },
+  'shopify-catalog-operations/catalog-governance': {
+    title: 'Shopify Catalog Governance & Field Rules',
+    description:
+      'Assign field ownership, allowed values, naming standards, and exception rules so Shopify product data stays clean across teams and channels.',
+  },
+  'shopify-catalog-operations/catalog-review': {
+    title: 'Shopify Product Catalog Review Workflow',
+    description:
+      'Inspect a Shopify catalog read-only for missing prices, duplicate SKUs, messy tags, and variant errors, then hand off a reviewable fix plan.',
+  },
+  'shopify-catalog-operations/change-files': {
+    title: 'Shopify CSV Change Files & Diff QA Guide',
+    description:
+      'Prepare Shopify import files with before-and-after diff tables and stop gates so store owners approve catalog edits before any live import.',
+  },
+  'shopify-catalog-operations/high-variant-combined-listings': {
+    title: 'Shopify High-Variant & Combined Listings Guide',
+    description:
+      'Plan Shopify catalogs above 100 variants, 2,048-variant limits, Combined Listings on Plus, and Category Metafields without breaking feeds.',
+  },
+  'shopify-catalog-operations/reorder-planning': {
+    title: 'Shopify Reorder Planning & Purchase Orders',
+    description:
+      'Combine Shopify stock counts with confirmed supplier lead times, case packs, and unit costs to plan product reorders without guessing numbers.',
+  },
+  'shopify-catalog-operations/stock-review': {
+    title: 'Shopify Inventory & Stock Review Workflow',
+    description:
+      'Review Shopify inventory levels read-only against owner thresholds to flag stockouts, oversell risks, and untracked variants before updating.',
+  },
+  'shopify-catalog-operations/subscriptions-multichannel': {
+    title: 'Shopify Subscriptions & Multi-Channel Sync',
+    description:
+      'Audit Shopify SKU sync for TikTok Shop, Shop App, and Amazon alongside subscription selling plans so inventory and pricing stay consistent.',
+  },
+  'shopify-catalog-operations/worked-example': {
+    title: 'Shopify Bulk Price Update Safety Example',
+    description:
+      'Worked example showing how a preflight dry run catches blank inventory cells and missing SKUs before a risky Shopify bulk price import runs.',
+  },
+
+  // Ad Creative Strategy
+  'shopify-creative-strategy/ftc-endorsement-compliance': {
+    title: 'Shopify Ad FTC Endorsement & Review Rules',
+    description:
+      'Apply US FTC endorsement and review disclosure rules (16 CFR Parts 255 and 465) when scripting Shopify UGC ads, creator briefs, and claims.',
+  },
+  'shopify-creative-strategy/hooks': {
+    title: 'Shopify Ad Hook Development Guide | Marketing Skills',
+    description:
+      'Write review-backed Shopify ad hooks that lead with clear product proof, real numbers, and demonstrations instead of hollow teaser openers.',
+  },
+  'shopify-creative-strategy/testing-framework': {
+    title: 'Shopify Ad Creative Testing Framework',
+    description:
+      'Plan and log Shopify ad creative tests across concept, hook, format, creator, and landing page so you isolate what actually moved results.',
+  },
+
+  // Conversion Rate (CRO)
+  'shopify-cro/conversion-frameworks': {
+    title: 'Shopify CRO Funnel & Experiment Frameworks',
+    description:
+      'Work backward from Shopify orders and contribution profit to write testable CRO hypotheses, check traffic readiness, and rank store experiments.',
+  },
+  'shopify-cro/examples': {
+    title: 'Shopify CRO Problem & Experiment Examples',
+    description:
+      'Sample Shopify CRO problem records, experiment briefs, backlog rows, and inconclusive test write-ups built around evidence rather than guesses.',
+  },
+  'shopify-cro/experiment-validity-friction': {
+    title: 'Shopify A/B Test Validity & Mobile Friction',
+    description:
+      'Check sample size, sample ratio mismatch, and mobile checkout friction so Shopify CRO experiments produce reliable decisions you can act on.',
+  },
+
+  // Email & SMS Flows
+  'shopify-email-marketing/deliverability-sms-compliance': {
+    title: 'Shopify Email Deliverability & SMS Compliance',
+    description:
+      'Meet Gmail and Yahoo bulk sender authentication rules (SPF, DKIM, DMARC), warm sending domains, sunset inactive contacts, and check US SMS rules.',
+  },
+  'shopify-email-marketing/flow-library': {
+    title: 'Shopify Email & SMS Flow Library | Marketing Skills',
+    description:
+      'Design welcome, browse abandonment, cart recovery, post-purchase, and win-back flows for Shopify with clear consent checks and exit rules.',
+  },
+  'shopify-email-marketing/lifecycle-framework': {
+    title: 'Shopify Email Lifecycle & Segment Framework',
+    description:
+      'Map Shopify customer lifecycle stages, event contracts, segment rules, and message briefs so retention campaigns match verified store events.',
+  },
+
+  // Shopify Flow
+  'shopify-flow-automation/automation-patterns': {
+    title: 'Shopify Flow Automation Design Patterns',
+    description:
+      'Structure Shopify Flow triggers, conditions, idempotency checks, error handling, and staged rollouts so automations run cleanly without duplicates.',
+  },
+  'shopify-flow-automation/examples': {
+    title: 'Shopify Flow Specification Examples | Marketing Skills',
+    description:
+      'Example Shopify Flow specs for low-stock internal alerts, high-value order review queues, and test matrices ready to verify in your store.',
+  },
+  'shopify-flow-automation/official-flow-recipes': {
+    title: 'Official Shopify Flow Operational Recipes',
+    description:
+      'Five practical Shopify Flow recipes for fraud order holds, low-stock alerts, VIP tagging, preorder checks, and daily exception digests.',
+  },
+
+  // Google Ads & Shopping
+  'shopify-google-ads/audit-checklist': {
+    title: 'Shopify Google Ads Audit Checklist | Marketing Skills',
+    description:
+      'Audit Shopify Google Ads accounts across unit economics, conversion tracking, Search, Shopping, Performance Max, and Merchant Center health.',
+  },
+  'shopify-google-ads/campaign-structure': {
+    title: 'Shopify Google Ads Campaign Structure Guide',
+    description:
+      'Decide how to split Shopify Google Ads campaigns by query intent, brand terms, margin tiers, and geography with clear gates before scaling.',
+  },
+  'shopify-google-ads/merchant-center-next-pmax': {
+    title: 'Shopify Merchant Center Next & PMax Feed Guide',
+    description:
+      'Fix Google Merchant Center Next disapprovals, supplemental feeds, GTINs, and Performance Max margin splits for Shopify Shopping campaigns.',
+  },
+  'shopify-google-ads/official-google-methods': {
+    title: 'Official Google Ads & Merchant Center for Shopify',
+    description:
+      'Verify Enhanced Conversions, Consent Mode v2, Smart Bidding value rules, brand exclusions, and Merchant Center policy checks for Shopify.',
+  },
+
+  // Merchandising
+  'shopify-merchandising/discount-setup': {
+    title: 'Shopify Discount Setup & Checkout QA Guide',
+    description:
+      'Configure Shopify discount codes and automatic offers with owner sign-off, combination rules, and full cart-to-checkout tests before launch.',
+  },
+  'shopify-merchandising/merchandising-framework': {
+    title: 'Shopify Store Merchandising Framework',
+    description:
+      'Plan Shopify homepage, navigation, collection sorting, in-stock filters, bundles, and cart recommendations around verified inventory and profit.',
+  },
+  'shopify-merchandising/planning-template': {
+    title: 'Shopify Collection & Merchandising Templates',
+    description:
+      'Structured templates for Shopify collection plans, campaign merchandising layouts, and pre-launch QA checks tied to real business goals.',
+  },
+  'shopify-merchandising/search-discovery-bundles': {
+    title: 'Shopify Search & Discovery and Native Bundles',
+    description:
+      'Set up Shopify Search and Discovery filters, synonyms, product boosts, and native Shopify Bundles with clear inventory and checkout checks.',
+  },
+
+  // Meta Ads
+  'shopify-meta-ads/advantage-plus-capi': {
+    title: 'Shopify Meta Advantage+ & Conversions API Guide',
+    description:
+      'Audit the Shopify Facebook and Instagram channel, Conversions API deduplication, Event Match Quality, and Advantage+ structure before scaling.',
+  },
+  'shopify-meta-ads/campaign-framework': {
+    title: 'Shopify Meta Ads Audit & Analysis Framework',
+    description:
+      'Review Shopify Meta Ads across net margin, tracking reliability, creative delivery, and funnel drop-off before deciding which campaigns to change.',
+  },
+  'shopify-meta-ads/official-meta-methods': {
+    title: 'Official Meta Ads Methods & Performance 5 for Shopify',
+    description:
+      'Apply Meta Performance 5 validation, bid strategies, Advantage+ Catalog Ads, Placement Asset Customization, and policy checks for Shopify.',
+  },
+  'shopify-meta-ads/optimization-rules': {
+    title: 'Shopify Meta Ads Budget & Scaling Decision Rules',
+    description:
+      'Avoid judging Shopify Meta Ads on CTR or CPM alone by enforcing pre-change gates, attribution checks, and controlled budget scaling rules.',
+  },
+
+  // Order Operations
+  'shopify-order-operations/b2b-wholesale': {
+    title: 'Shopify B2B & Wholesale Orders Guide',
+    description:
+      'Handle Shopify B2B company accounts, wholesale price catalogs, payment terms, draft orders, and minimum order rules with clear approval gates.',
+  },
+  'shopify-order-operations/chargeback-evidence': {
+    title: 'Shopify Chargeback & Dispute Evidence Playbook',
+    description:
+      'Assemble factual Shopify Payments chargeback evidence packets using order timestamps, AVS and CVV checks, carrier scans, and policy quotes.',
+  },
+  'shopify-order-operations/exception-handling': {
+    title: 'Shopify Order Exception & Escalation Guide',
+    description:
+      'Know when to escalate Shopify chargebacks, fraud flags, high-value orders, and data requests, and log every proposed action before approval.',
+  },
+  'shopify-order-operations/multi-location-routing-markets': {
+    title: 'Shopify Markets & Multi-Location Order Routing',
+    description:
+      'Audit Shopify Markets setup, multi-location inventory priorities, and order routing rules to stop surprise split shipments and fulfillment delays.',
+  },
+  'shopify-order-operations/order-workflows': {
+    title: 'Shopify Order Edits, Refunds & Fulfillment Guide',
+    description:
+      'Follow safe step-by-step checks for Shopify order edits, payment capture, fulfillment holds, returns, refunds, cancellations, and draft orders.',
+  },
+  'shopify-order-operations/pos-operations': {
+    title: 'Shopify POS Daily Operations & Exchanges Guide',
+    description:
+      'Manage Shopify POS in-store orders, returns, exchanges, warehouse stock transfers, and end-of-day register checks across Lite and Pro setups.',
+  },
+  'shopify-order-operations/shipping-3pl-exceptions': {
+    title: 'Shopify Shipping Profiles & 3PL Exceptions Guide',
+    description:
+      'Audit Shopify shipping profiles, carrier checkout rates, and stuck 3PL or dropship orders with a safe verification checklist before live edits.',
+  },
+
+  // Product Listings
+  'shopify-product-listing/listing-fields': {
+    title: 'Shopify Product Listing Field Contract',
+    description:
+      'Map every Shopify product field from titles, handles, and media alt text to pricing, variants, barcodes, and channels using verified facts.',
+  },
+  'shopify-product-listing/markets-localization': {
+    title: 'Shopify Markets & Localized Product Listings',
+    description:
+      'Check translated product copy, market-specific pricing, currency display, and catalog publishing rules before selling across Shopify Markets.',
+  },
+  'shopify-product-listing/product-listing-check': {
+    title: 'Shopify Product Listing Check Workflow',
+    description:
+      'Compare live Shopify product fields against confirmed specs read-only to spot missing details, claim errors, and edits for owner approval.',
+  },
+  'shopify-product-listing/qa-checklist': {
+    title: 'Shopify Product Listing QA Checklist',
+    description:
+      'Verify target store, SKUs, barcodes, pricing, claims, and images before saving and publishing a new or updated Shopify product listing.',
+  },
+  'shopify-product-listing/taxonomy-compliance': {
+    title: 'Shopify Product Taxonomy, GTIN & GPSR Guide',
+    description:
+      'Set Shopify Standard Product Taxonomy, Category Metafields, GTIN and MPN identifiers, HS codes, and EU GPSR safety fields cleanly.',
+  },
+  'shopify-product-listing/worked-example': {
+    title: 'Shopify Truthful Product Draft Worked Example',
+    description:
+      'Worked example showing how to draft a Shopify product listing from partial supplier specs while flagging every unconfirmed fact for review.',
+  },
+
+  // Product Pages
+  'shopify-product-page/copy-frameworks': {
+    title: 'Shopify Product Page Copy Frameworks',
+    description:
+      'Build a product truth table and evidence-backed message map so Shopify product pages answer buyer objections clearly without invented claims.',
+  },
+  'shopify-product-page/proof-compliance-mobile-ux': {
+    title: 'Shopify PDP Proof Compliance & Mobile UX Checks',
+    description:
+      'Check Shopify product pages against FTC review rules (16 CFR Parts 465 and 255) alongside mobile fold clarity, accessibility, and proof checks.',
+  },
+  'shopify-product-page/templates': {
+    title: 'Shopify Product Page Brief & Copy Templates',
+    description:
+      'Ready-to-fill templates for Shopify product page briefs, above-the-fold sections, benefit blocks, FAQs, and owner review handoffs.',
+  },
+
+  // Product Research
+  'shopify-product-research/research-framework': {
+    title: 'Shopify Product Research Framework | Marketing Skills',
+    description:
+      'Evaluate new Shopify product ideas across buyer demand, competitor pricing, landed unit margins, fulfillment constraints, and compliance risks.',
+  },
+  'shopify-product-research/validation-brief': {
+    title: 'Shopify Product Opportunity & Validation Brief',
+    description:
+      'Document Shopify product opportunities with demand evidence, supplier question sets, small validation tests, and clear go or hold criteria.',
+  },
+
+  // Shopify SEO
+  'shopify-seo/content-map': {
+    title: 'Shopify SEO Content Map & Internal Linking',
+    description:
+      'Organize Shopify homepage, commercial collections, product pages, buying guides, and internal links so search engines crawl priority URLs.',
+  },
+  'shopify-seo/keyword-framework': {
+    title: 'Shopify SEO Query & Page Mapping Framework',
+    description:
+      'Map Search Console query data to the right Shopify collection, product, or guide page and spot keyword cannibalization before rewriting copy.',
+  },
+  'shopify-seo/technical-seo-standards': {
+    title: 'Technical SEO Standards for Shopify | Marketing Skills',
+    description:
+      'Audit Shopify Product JSON-LD, duplicate collection-product URLs, canonical tags, crawl rules, and Core Web Vitals (LCP, INP, CLS).',
+  },
+
+  // Store Audit
+  'shopify-store-audit/app-stack-reviews': {
+    title: 'Shopify App Stack Hygiene & Review Moderation',
+    description:
+      'Audit installed Shopify apps for theme script bloat, duplicate billing, and unused permissions alongside product review moderation hygiene.',
+  },
+  'shopify-store-audit/checklist': {
+    title: 'Shopify Store Audit Checklist | Marketing Skills',
+    description:
+      'Inspect a Shopify storefront section by section across domain settings, navigation, collections, product pages, cart, checkout, and retention.',
+  },
+  'shopify-store-audit/frameworks': {
+    title: 'Shopify Store Audit Frameworks & Priority Logic',
+    description:
+      'Document exact Shopify audit scope, evaluate stores across six lenses, rank issues by impact, and protect working elements from needless edits.',
+  },
+  'shopify-store-audit/growth-audit': {
+    title: 'Shopify Ecommerce Growth Audit Guide',
+    description:
+      'Find what limits a Shopify store across acquisition, conversion, average order value, retention, and tracking, then plan the right skill order.',
+  },
+  'shopify-store-audit/launch-migration-bfcm': {
+    title: 'Shopify Launch, Migration & BFCM Readiness Guide',
+    description:
+      'Run pre-launch QA, 301 redirect maps for WooCommerce or Magento migrations, discount stacking audits, and BFCM readiness checks on Shopify.',
+  },
+  'shopify-store-audit/worked-example': {
+    title: 'Shopify Limited Store Audit Worked Example',
+    description:
+      'Worked example showing how to check denominator math and prioritize fixes accurately when a Shopify store audit only has partial data.',
+  },
+
+  // Customer Support
+  'shopify-support/customer-reply': {
+    title: 'Shopify Customer Support Reply Workflow',
+    description:
+      'Draft factual Shopify customer service replies from verified order records and store policies while flagging any escalation before sending.',
+  },
+  'shopify-support/faq-framework': {
+    title: 'Shopify Support FAQ, Macro & Inbox Framework',
+    description:
+      'Build policy-backed Shopify helpdesk macros, storefront FAQs, and Shopify Inbox instant answers from real support ticket patterns.',
+  },
+  'shopify-support/privacy-requests': {
+    title: 'Shopify Customer Data & Privacy Request Guide',
+    description:
+      'Process Shopify customer data access and erasure requests safely with identity checks, Admin privacy tools, and clear legal stop gates.',
+  },
+  'shopify-support/response-guidelines': {
+    title: 'Shopify Support Response & Subscription Guidelines',
+    description:
+      'Write calm Shopify support replies grounded in order and carrier facts, including skip, swap, dunning, and cancellation subscription tickets.',
+  },
+
+  // Theme Development
+  'shopify-theme-development/checkout-extensibility-pixels': {
+    title: 'Shopify Checkout Extensibility & Web Pixels Guide',
+    description:
+      'Replace legacy checkout.liquid and Additional Scripts with Checkout UI extensions, custom Web Pixels, and Shopify Functions without data loss.',
+  },
+  'shopify-theme-development/debugging': {
+    title: 'Shopify Theme Debugging & Validation Guide',
+    description:
+      'Reproduce Shopify theme bugs across templates, markets, and viewports, isolate Liquid or script causes, and validate fixes on a preview theme.',
+  },
+  'shopify-theme-development/liquid-patterns': {
+    title: 'Shopify Theme Architecture & Liquid Patterns',
+    description:
+      'Follow Shopify Online Store 2.0 section design, JSON template structure, responsive media, JavaScript state, and high-variant Liquid rules.',
+  },
+  'shopify-theme-development/performance-accessibility-extensions': {
+    title: 'Shopify Theme Speed, WCAG 2.2 AA & Extensions',
+    description:
+      'Verify Shopify Theme Check linting, Web Performance Dashboard Core Web Vitals, Theme App Extensions, and WCAG 2.2 AA accessibility standards.',
+  },
+  'shopify-theme-development/worked-example': {
+    title: 'Shopify Variant State Theme Worked Example',
+    description:
+      'Worked example showing how to keep selected Shopify product variants, price updates, availability, and cart state synced in theme code.',
+  },
+
+  // Daily Store Coordinator (shopify-va)
+  'shopify-va/client-setup': {
+    title: 'Shopify Client Work Guide Setup Workflow',
+    description:
+      'Build a reusable Shopify client operating guide covering store rules, approval boundaries, and recurring routines from owner-confirmed facts.',
+  },
+  'shopify-va/connected-store-work': {
+    title: 'Shopify Connected Store MCP Evidence Guide',
+    description:
+      'Use optional read-only Shopify MCP server tools alongside exported files to gather verified store evidence before routing work to a skill.',
+  },
+  'shopify-va/copy-quality-check': {
+    title: 'Shopify Copy Quality Check | Marketing Skills',
+    description:
+      'Run a final plain-language QA pass on Shopify product pages, listings, ads, emails, SMS, SEO text, and support drafts before client handoff.',
+  },
+  'shopify-va/daily-store-check': {
+    title: 'Shopify Daily Store Check Workflow | Marketing Skills',
+    description:
+      'Run a read-only morning check on Shopify orders, low stock, and broken storefront signals to build a ranked daily task list and client update.',
+  },
+  'shopify-va/daily-work-plan': {
+    title: 'Shopify Daily VA Work Plan Workflow',
+    description:
+      'Turn a Shopify client task queue, operating guide, and prior handover into a ranked daily work plan with clear missing facts and approval gates.',
+  },
+  'shopify-va/deliverable-templates': {
+    title: 'Shopify VA Client Deliverable Templates',
+    description:
+      'Four copy-ready Shopify VA deliverables: bulk CSV rollback QA sheet, launch and BFCM checklist, chargeback packet, and daily shift handover.',
+  },
+  'shopify-va/end-of-day-handover': {
+    title: 'Shopify VA End-of-Day Handover Workflow',
+    description:
+      'Summarize completed Shopify VA checks, open blockers, unconfirmed owner facts, and next steps so the next shift continues from verified state.',
+  },
+  'shopify-va/initiative-record': {
+    title: 'Shopify Multi-Stage Initiative Record Guide',
+    description:
+      'Track multi-skill Shopify launches, migrations, or recovery projects in one shared initiative record across merchants, VAs, and developers.',
+  },
+  'shopify-va/operating-checklists': {
+    title: 'Shopify VA Operating Checklists & Approval Rules',
+    description:
+      'Standard Shopify VA task records, safe execution order, QA sampling steps, handover notes, and an approval matrix for store changes.',
+  },
+  'shopify-va/skill-sequence': {
+    title: 'Shopify Skill Sequence & Stage Dependencies',
+    description:
+      'Follow the seven-stage build, launch, and marketing order across all 19 Shopify AI skills with five prerequisite gates before paid traffic.',
+  },
+  'shopify-va/store-operating-lifecycle': {
+    title: 'Shopify Store Operating Lifecycle Framework',
+    description:
+      'Shared nine-stage operating model connecting all 19 Shopify AI skills from context and goal setting through verification and iteration.',
+  },
+  'shopify-va/task-routing': {
+    title: 'Shopify VA Task Routing & Role Boundaries',
+    description:
+      'Route mixed Shopify store requests to the right specialist skill, keep one clear owner per output, and verify store permissions first.',
+  },
+
+  // VA Onboarding & SOPs
+  'shopify-va-training/sop-framework': {
+    title: 'Shopify VA SOP Framework & QA Levels',
+    description:
+      'Write clear Shopify VA standard operating procedures with owner rules, triggers, QA verification levels, and structured error records.',
+  },
+  'shopify-va-training/store-access': {
+    title: 'Shopify VA Store Access & Offboarding Guide',
+    description:
+      'Grant least-privilege Shopify collaborator or staff permissions before a VA or agency starts work, verify access, and revoke it at offboarding.',
+  },
+  'shopify-va-training/training-plan': {
+    title: 'Shopify VA Onboarding & Training Plan Guide',
+    description:
+      'Build a Shopify VA role charter, week-one progression, practical test scenarios, and competency checklists with clear owner approval rules.',
+  },
+  'shopify-va-training/va-training': {
+    title: 'Shopify New VA Training Workflow | Marketing Skills',
+    description:
+      'Prepare role-specific Shopify VA instructions, sanitized practice tasks, exception drills, and a reviewer checklist without granting live access.',
+  },
+
+  // Canonicalized copy-quality-check twins (each carries unique SERP metadata while canonicalizing to shopify-va/copy-quality-check)
+  'shopify-analytics/copy-quality-check': {
+    title: 'Shopify Copy Quality Check: Store Analytics',
+    description:
+      'Final plain-language QA pass for Shopify Analytics weekly reports, reconciliation summaries, and KPI commentary before client handoff.',
+  },
+  'shopify-creative-strategy/copy-quality-check': {
+    title: 'Shopify Copy Quality Check: Ad Creative Strategy',
+    description:
+      'Final plain-language QA pass for Shopify ad hooks, UGC creator scripts, and creative test briefs to strip hype and unverified claims.',
+  },
+  'shopify-email-marketing/copy-quality-check': {
+    title: 'Shopify Copy Quality Check: Email & SMS Flows',
+    description:
+      'Final plain-language QA pass for Shopify welcome, abandoned cart, post-purchase, and SMS flow copy before loading drafts into your ESP.',
+  },
+  'shopify-google-ads/copy-quality-check': {
+    title: 'Shopify Copy Quality Check: Google Ads & Shopping',
+    description:
+      'Final plain-language QA pass for Shopify Search ad headlines, Performance Max assets, and Google Shopping feed copy before campaign upload.',
+  },
+  'shopify-meta-ads/copy-quality-check': {
+    title: 'Shopify Copy Quality Check: Meta Ads',
+    description:
+      'Final plain-language QA pass for Shopify Meta primary text, headlines, and Advantage+ ad copy to remove buzzwords and unsupported claims.',
+  },
+  'shopify-product-listing/copy-quality-check': {
+    title: 'Shopify Copy Quality Check: Product Listings',
+    description:
+      'Final plain-language QA pass for Shopify product titles, descriptions, bullets, and alt text so every claim matches confirmed product specs.',
+  },
+  'shopify-product-page/copy-quality-check': {
+    title: 'Shopify Copy Quality Check: Product Pages',
+    description:
+      'Final plain-language QA pass for Shopify product page headlines, benefit sections, social proof, and FAQs before publishing storefront edits.',
+  },
+  'shopify-seo/copy-quality-check': {
+    title: 'Copy Quality Check for Shopify SEO | Marketing Skills',
+    description:
+      'Final plain-language QA pass for Shopify SEO title tags, meta descriptions, collection intros, and buying guides before publishing updates.',
+  },
+  'shopify-support/copy-quality-check': {
+    title: 'Shopify Copy Quality Check: Customer Support',
+    description:
+      'Final plain-language QA pass for Shopify customer service replies, helpdesk macros, and Inbox answers so messages stay clear and factual.',
+  },
+};
+
 const DUPLICATE_REFERENCE_TITLES = new Set([...REFERENCE_PAGES.values()].map(page => page.title).filter((title, index, all) => all.indexOf(title) !== index));
 function referenceHeading(page: ReferencePage): string {
   return DUPLICATE_REFERENCE_TITLES.has(page.title) ? `${page.title} for ${page.skill.name}` : page.title;
 }
 function referenceTitle(page: ReferencePage): string {
+  const custom = REFERENCE_META[`${page.skill.slug}/${page.file}`]?.title;
+  if (custom) return custom;
   const heading = referenceHeading(page);
-  return `${heading}${BRAND_SUFFIX}`.length < 60 ? `${heading}${BRAND_SUFFIX}` : heading;
+  const withShopify = /\bshopify\b/i.test(heading) ? heading : `Shopify ${heading}`;
+  return withShopify.length <= 60 ? withShopify : `${withShopify.slice(0, 59).trimEnd()}`;
 }
 /** A reference file copied word for word into several skills (copy-quality-check.md) is one document: each copy
  *  points its canonical at the Daily Store Coordinator copy (or the first one), and only that copy is in the sitemap. */
@@ -944,12 +1553,9 @@ function canonicalReferencePath(slug: string, file: string): string {
   return `/shopify-va/skills/${primarySlug}/references/${primaryFile}`;
 }
 function referenceDescription(page: ReferencePage): string {
-  // A first paragraph that only introduces a list ("Examples:") says nothing on its own, so it is left out.
-  // Dated "Last checked:" and "Source:" lines are provenance, not a summary, so they are skipped too.
-  const first = firstParagraph(page.body.replace(/^#\s.*$/m, '').replace(/^(?:Last checked|Source):.*$/gm, '')), lead = first && !first.endsWith(':') ? first : undefined;
-  if (PRIMARY_REFERENCE.has(`${page.skill.slug}/${page.file}`)) return clipSentences(`${referenceHeading(page)}. ${lead ?? ''}`.trim());
-  // A short or missing first paragraph is led by the file's own heading and skill, so the description stays specific.
-  return clipSentences(lead && lead.length >= 80 ? lead : `${page.title}, a reference file of the ${page.skill.name} Shopify skill.${lead ? ` ${lead}` : ''}`);
+  const custom = REFERENCE_META[`${page.skill.slug}/${page.file}`]?.description;
+  if (custom) return custom;
+  return `Reference guide for ${skillHeading(page.skill.name)}: ${page.title}. Practical checklists and owner approval steps for Shopify store work.`;
 }
 
 function skillsTrail(): { name: string; url: string }[] {
@@ -1004,23 +1610,59 @@ function referenceList(config: PublicPageConfig, skill: SkillCatalogEntry, headi
   return files.length ? `<section id="references" class="related"><h2>${escape(heading)}</h2><ul class="doc-links">${files.map(page => `<li><a href="${referencePath(config, skill.slug, page.file)}">${escape(page.title)}</a></li>`).join('')}</ul></section>` : '';
 }
 
+/** Post-process rendered skill/reference Markdown HTML:
+ *  1) Replace raw `.md` link anchors pointing to on-site pages with the resolved human page title.
+ *  2) Auto-link inline `<code>shopify-*</code>` skill slugs outside `<pre>` and `<a>` (skipping self-links). */
+function enhanceDocLinks(html: string, config: PublicPageConfig, selfSkillSlug?: string): string {
+  const base = pagePath(config).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const onSitePattern = new RegExp(`^${base}/skills/([a-z0-9-]+)(?:/references/([a-z0-9-]+))?(?:#[^"]*)?$`);
+  const withHumanAnchors = html.replace(/<a href="([^"]+)">([\s\S]*?)<\/a>/g, (full, href: string, inner: string) => {
+    const match = onSitePattern.exec(href);
+    if (!match) return full;
+    const plain = inner.replace(/^<code>([\s\S]*)<\/code>$/, '$1').trim();
+    if (!/^(?:(?:references|\.\.)\/)*[a-z0-9/_-]+\.md$/i.test(plain)) return full;
+    const [, targetSlug, targetFile] = match;
+    if (targetFile) {
+      const targetRef = REFERENCE_PAGES.get(`${targetSlug}/${targetFile}`);
+      return targetRef ? `<a href="${href}">${escape(targetRef.title)}</a>` : full;
+    }
+    const targetSkill = SKILL_PAGES.get(targetSlug!);
+    return targetSkill ? `<a href="${href}">${escape(targetSkill.skill.name)}</a>` : full;
+  });
+  return withHumanAnchors
+    .split(/(<pre\b[\s\S]*?<\/pre>|<a\b[\s\S]*?<\/a>)/g)
+    .map((chunk, index) => {
+      if (index % 2 === 1) return chunk;
+      return chunk.replace(/<code>(shopify-[a-z0-9-]+)<\/code>/g, (full, slug: string) => {
+        if (slug === selfSkillSlug || !SKILL_PAGES.has(slug)) return full;
+        return `<a href="${skillPath(config, slug)}"><code>${slug}</code></a>`;
+      });
+    })
+    .join('');
+}
+
 export function renderSkillPage(slug: string, config: PublicPageConfig = {}): string | undefined {
   const entry = SKILL_PAGES.get(slug);
   if (!entry) return undefined;
-  const { skill, doc } = entry, url = skillUrl(slug), title = skillTitle(skill.name), description = clipSentences(doc.description);
+  const { skill, doc } = entry, url = skillUrl(slug), heading = skillHeading(skill.name), title = skillTitle(skill.name);
+  const description = SKILL_DESCRIPTIONS[slug] ?? doc.description;
   const trail = [...skillsTrail(), { name: skill.name, url }];
-  const body = renderMarkdown(doc.body, { dropTitle: true, baseLevel: 3, resolveLink: skillLinkResolver(config, `skills/${slug}`) });
+  const body = enhanceDocLinks(
+    renderMarkdown(doc.body, { dropTitle: true, baseLevel: 3, resolveLink: skillLinkResolver(config, `skills/${slug}`) }),
+    config,
+    slug,
+  );
   return layout({ page: 'guide', doc: { path: `/shopify-va/skills/${slug}`, title, description, trail, jsonLd: docJsonLd(url, title, description, trail) } }, `
     <div class="page-body shell skill-page">
       <div class="doc-head">
         ${docCrumbs(config, [{ name: 'Marketing Skills', href: FAMILY_HOME }, { name: 'Shopify VA', href: pagePath(config) }, { name: 'Skills', href: pagePath(config, '#skills') }, { name: skill.name, href: '' }])}
-        <h1>${escape(skill.name)}</h1>
+        <h1>${escape(heading)}</h1>
         <p>${escape(skill.summary)}</p>
         <p class="muted">Category: ${escape(skill.category)}</p>
       </div>
       <section id="starter-prompt" class="related">
         <h2>Starter prompt</h2>
-        <p>Paste this into your AI app with the skills connected, then add your own store facts.</p>
+        <p>Paste this into your AI app with the skills connected, then add your own store facts. Not connected yet? Follow the <a href="${pagePath(config, '/setup')}">Shopify MCP server and CLI setup guide</a>.</p>
         <pre class="request" tabindex="0"><code>${escape(skill.prompt)}</code></pre>
         <button type="button" class="copy-btn copy-btn-line" data-copy="${escape(skill.prompt)}" hidden>Copy prompt</button>
       </section>
@@ -1040,14 +1682,18 @@ export function renderReferencePage(slug: string, file: string, config: PublicPa
   if (!page) return undefined;
   const { skill } = page, url = referenceUrl(slug, file), heading = referenceHeading(page), title = referenceTitle(page), description = referenceDescription(page);
   const trail = [...skillsTrail(), { name: skill.name, url: skillUrl(slug) }, { name: heading, url }];
-  const body = renderMarkdown(page.body, { dropTitle: true, baseLevel: 2, resolveLink: skillLinkResolver(config, `skills/${slug}/references`) });
+  const body = enhanceDocLinks(
+    renderMarkdown(page.body, { dropTitle: true, baseLevel: 2, resolveLink: skillLinkResolver(config, `skills/${slug}/references`) }),
+    config,
+  );
   const canonicalPath = canonicalReferencePath(slug, file);
-  return layout({ page: 'guide', doc: { path: `/shopify-va/skills/${slug}/references/${file}`, canonicalPath, title, description, trail, jsonLd: docJsonLd(url, title, description, trail) } }, `
+  const canonicalUrl = `${SITE_ORIGIN}${canonicalPath}`;
+  return layout({ page: 'guide', doc: { path: `/shopify-va/skills/${slug}/references/${file}`, canonicalPath, title, description, trail, jsonLd: docJsonLd(canonicalUrl, title, description, trail) } }, `
     <div class="page-body shell skill-page">
       <div class="doc-head">
         ${docCrumbs(config, [{ name: 'Marketing Skills', href: FAMILY_HOME }, { name: 'Shopify VA', href: pagePath(config) }, { name: 'Skills', href: pagePath(config, '#skills') }, { name: skill.name, href: skillPath(config, slug) }, { name: heading, href: '' }])}
         <h1${heading.length > 64 ? ' class="h1-longer"' : heading.length > 40 ? ' class="h1-long"' : ''}>${escape(heading)}</h1>
-        <p>Your AI app reads this file when the <a href="${skillPath(config, slug)}">${escape(skill.name)}</a> skill points to it.</p>
+        <p>Your AI app reads this file when the <a href="${skillPath(config, slug)}">${escape(skill.name)}</a> skill points to it. Need to connect the skills first? See the <a href="${pagePath(config, '/setup')}">setup guide</a>.</p>
       </div>
       <section id="reference" class="md-body">${body}</section>
       ${referenceList(config, skill, `More ${skill.name} reference files`, file)}
@@ -1065,35 +1711,15 @@ ${[...Object.values(PAGES).map(page => url(page.path)), ...canonicalSkillPagePat
 `;
 }
 
-const REFERENCE_FILES: readonly { title: string; path: string }[] = [
-  { title: 'Google Merchant Center Next & Performance Max Feed guide', path: 'skills/shopify-google-ads/references/merchant-center-next-pmax.md' },
-  { title: 'Meta Advantage+ Shopping & Conversions API (CAPI) guide', path: 'skills/shopify-meta-ads/references/advantage-plus-capi.md' },
-  { title: 'Checkout Extensibility, Web Pixels & Shopify Functions guide', path: 'skills/shopify-theme-development/references/checkout-extensibility-pixels.md' },
-  { title: 'Shopify Markets & Multi-Location Order Routing guide', path: 'skills/shopify-order-operations/references/multi-location-routing-markets.md' },
-  { title: 'Official Shopify Flow Operational Recipes', path: 'skills/shopify-flow-automation/references/official-flow-recipes.md' },
-  { title: 'Chargeback & Payment Dispute Evidence guide', path: 'skills/shopify-order-operations/references/chargeback-evidence.md' },
-  { title: 'Shipping Profiles, Carrier Rates & 3PL Exceptions guide', path: 'skills/shopify-order-operations/references/shipping-3pl-exceptions.md' },
-  { title: 'Store Launch, Migration & Peak-Sale (BFCM) Readiness guide', path: 'skills/shopify-store-audit/references/launch-migration-bfcm.md' },
-  { title: 'App Stack Hygiene & Product Review Moderation guide', path: 'skills/shopify-store-audit/references/app-stack-reviews.md' },
-  { title: 'Subscriptions & Multi-Channel Sales Sync guide', path: 'skills/shopify-catalog-operations/references/subscriptions-multichannel.md' },
-  { title: 'Cross-Skill Build, Launch & Marketing Sequence guide', path: 'skills/shopify-va/references/skill-sequence.md' },
-  { title: 'Client Deliverable Templates: CSV QA, BFCM, Chargeback & Handover', path: 'skills/shopify-va/references/deliverable-templates.md' },
-  { title: 'Official Meta Ads Experiments, Auction, Catalog & Compliance guide', path: 'skills/shopify-meta-ads/references/official-meta-methods.md' },
-  { title: 'Official Google Ads Enhanced Conversions, Smart Bidding & Merchant Center guide', path: 'skills/shopify-google-ads/references/official-google-methods.md' },
-  { title: 'Email Deliverability & TCPA/CTIA SMS Compliance guide', path: 'skills/shopify-email-marketing/references/deliverability-sms-compliance.md' },
-  { title: 'Technical SEO, Product JSON-LD & Core Web Vitals Standards', path: 'skills/shopify-seo/references/technical-seo-standards.md' },
-  { title: 'CRO Experiment Validity, SRM & Mobile Friction Standards', path: 'skills/shopify-cro/references/experiment-validity-friction.md' },
-  { title: 'FTC Endorsement & Review Compliance guide', path: 'skills/shopify-creative-strategy/references/ftc-endorsement-compliance.md' },
-  { title: 'Product Page Social Proof Compliance & Mobile UX Standards', path: 'skills/shopify-product-page/references/proof-compliance-mobile-ux.md' },
-  { title: 'Shopify Analytics, GA4 & Consent Mode v2 Reconciliation guide', path: 'skills/shopify-analytics/references/shopify-analytics-ga4-consent.md' },
-  { title: 'Theme Performance, Accessibility & App Extensions Standards', path: 'skills/shopify-theme-development/references/performance-accessibility-extensions.md' },
-  { title: 'Shopify Product Taxonomy, GTIN, HS Code & EU GPSR Compliance guide', path: 'skills/shopify-product-listing/references/taxonomy-compliance.md' },
-  { title: 'High-Variant Catalogs, productSet & Combined Listings guide', path: 'skills/shopify-catalog-operations/references/high-variant-combined-listings.md' },
-  { title: 'Shopify Search & Discovery and Native Bundles guide', path: 'skills/shopify-merchandising/references/search-discovery-bundles.md' },
-];
+const LLMS_CATEGORY_HEADINGS: Readonly<Record<SkillCategory, string>> = {
+  Catalog: 'Catalog reference guides',
+  'Orders & Support': 'Orders and support reference guides',
+  'Growth & Ads': 'Growth and ads reference guides',
+  'Store & Theme': 'Store and theme reference guides',
+};
 
 const llmsHeading = '# Marketing Skills: Shopify VA Skills';
-const llmsSummary = () => `> ${SKILL_COUNT} free MIT-licensed Shopify skills for ChatGPT, Claude, and coding agents such as Claude Code, Codex, and Cursor. Your AI app drafts store work, and a person approves every store change. Built by Vince Servidad.`;
+const llmsSummary = () => `> ${SKILL_COUNT} free MIT-licensed Shopify AI skills and a read-only Shopify MCP server for ChatGPT, Claude, and coding agents such as Claude Code, Codex, and Cursor. Your AI app drafts store work, and a person approves every store change. Built by Vince Servidad.`;
 
 function installCommands(): string {
   return `\`\`\`
@@ -1112,10 +1738,16 @@ export function renderLlmsTxt(config: PublicPageConfig = {}): string {
   const openMcpUrl = openMcpEndpoint(config), mcpUrl = mcpEndpoint(config);
   // Each skill links to its page on this site first; the raw SKILL.md source stays on the same line for agents.
   const skillLines = SKILL_CATALOG.map(skill => `- [${skill.name}](${skillUrl(skill.slug)}): ${skill.summary} Source: ${sourceFile(`skills/${skill.slug}/SKILL.md`)}`).join('\n');
-  const referenceLines = REFERENCE_FILES.map(file => {
-    const [, slug, name] = /^skills\/([a-z0-9-]+)\/references\/([a-z0-9-]+)\.md$/.exec(file.path)!;
-    return `- [${file.title}](${referenceUrl(slug!, name!)}): Source: ${sourceFile(file.path)}`;
-  }).join('\n');
+  const selfCanonicalRefs = [...REFERENCE_PAGES.values()].filter(
+    page => canonicalReferencePath(page.skill.slug, page.file) === `/shopify-va/skills/${page.skill.slug}/references/${page.file}`,
+  );
+  const referenceSections = SKILL_CATEGORIES.map(category => {
+    const items = selfCanonicalRefs
+      .filter(page => page.skill.category === category)
+      .map(page => `- [${page.title}](${referenceUrl(page.skill.slug, page.file)}): ${referenceDescription(page)} Source: ${sourceFile(`skills/${page.skill.slug}/references/${page.file}.md`)}`)
+      .join('\n');
+    return `## ${LLMS_CATEGORY_HEADINGS[category]}\n\n${items}`;
+  }).join('\n\n');
   return `${llmsHeading}
 
 ${llmsSummary()}
@@ -1128,9 +1760,9 @@ ${installCommands()}
 
 ## Guide pages
 
-- [Shopify skills for AI agents](${SITE_ORIGIN}/shopify-va): Common store problems with starter prompts, the seven-stage order of work, a searchable list of all ${SKILL_COUNT} skills, and an FAQ
-- [How to set up Shopify skills](${SITE_ORIGIN}/shopify-va/setup): Four-step setup guide, all install options, and troubleshooting
-- [Sitemap](${SITE_ORIGIN}/shopify-va/sitemap.xml): Every guide page, with one page per skill and per reference file
+- [Shopify VA Skills & MCP Server](${SITE_ORIGIN}/shopify-va): Common store problems with starter prompts, flagship playbooks, the seven-stage order of work, all ${SKILL_COUNT} skills, and an FAQ
+- [How to set up Shopify AI skills](${SITE_ORIGIN}/shopify-va/setup): Four-step setup guide for the Shopify MCP server and CLI, all install options, and troubleshooting
+- [Sitemap](${SITE_ORIGIN}/shopify-va/sitemap.xml): Every guide page, with one page per skill and per self-canonical reference file
 - [No-sign-in MCP server](${openMcpUrl}): Serves all ${SKILL_COUNT} skills, their reference files, and ${WORKFLOWS.length} VA task workflows, with no account
 - [Optional signed-in MCP server](${mcpUrl}): Read-only Shopify Admin checks over OAuth 2.1 with PKCE, pending Shopify App Store review
 
@@ -1138,13 +1770,14 @@ ${installCommands()}
 
 ${skillLines}
 
+${referenceSections}
+
 ## Optional
 
 - [Full text of all ${SKILL_COUNT} skills and setup](${SITE_ORIGIN}/shopify-va/llms-full.txt): Plain text, for agents that can read a long file
 - [Privacy notice](${SITE_ORIGIN}/shopify-va/privacy): What the read-only MCP server reads and stores, and for how long
 - [GitHub repository](${REPOSITORY}): Source, issues, and the MIT license
 - [Marketing Skills](${FAMILY_HOME}): The parent library of free marketing skills for AI agents
-${referenceLines}
 `;
 }
 

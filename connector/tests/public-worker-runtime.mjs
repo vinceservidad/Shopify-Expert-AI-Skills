@@ -235,19 +235,47 @@ try {
     assert.ok(typeof pb.text === 'string' && pb.text.length > 200, `Missing new playbook ${skillName}/${refPath}`);
   }
 
-  for (const path of ['/shopify-va', '/help', '/privacy']) {
-    const response = await send(path);
-    assert.equal(response.status, 200); assert.match(response.headers.get('content-type'), /text\/html/);
-    const html = await response.text(); assert.ok(html.includes('Marketing Skills')); assert.ok(!html.includes('synthetic-offline'));
+  const robotsRes = await send('/robots.txt');
+  assert.equal(robotsRes.status, 200);
+  assert.equal(robotsRes.headers.get('content-type'), 'text/plain; charset=utf-8');
+  assert.equal(await robotsRes.text(), 'User-agent: *\nDisallow: /\n');
+  assert.match(robotsRes.headers.get('cache-control') ?? '', /^public, max-age=300/);
+  assert.match(robotsRes.headers.get('etag') ?? '', /^W\/"/);
+
+  for (const [path, target] of [
+    ['/shopify-va', 'https://mktskills.com/shopify-va'],
+    ['/shopify-va/', 'https://mktskills.com/shopify-va'],
+    ['/shopify-va/setup/?ref=1', 'https://mktskills.com/shopify-va/setup?ref=1'],
+    ['/shopify-va/og-shopify-va.png', 'https://mktskills.com/shopify-va/og-shopify-va.png'],
+    ['/shopify-va/llms.txt', 'https://mktskills.com/shopify-va/llms.txt'],
+    ['/shopify-va/llms-full.txt', 'https://mktskills.com/shopify-va/llms-full.txt'],
+  ]) {
+    const redirected = await send(path);
+    assert.equal(redirected.status, 301, path);
+    assert.equal(redirected.headers.get('location'), target, path);
   }
-  const ogImg = await send('/shopify-va/og-shopify-va.png');
+
+  for (const path of ['/', '/help', '/setup', '/privacy']) {
+    const response = await send(path);
+    assert.equal(response.status, 200, path); assert.match(response.headers.get('content-type'), /text\/html/);
+    assert.equal(response.headers.get('x-robots-tag'), 'noindex, nofollow', path);
+    assert.match(response.headers.get('cache-control') ?? '', /^public, max-age=300/, path);
+    assert.match(response.headers.get('etag') ?? '', /^W\/"/, path);
+    const html = await response.text();
+    assert.ok(html.includes('Marketing Skills')); assert.ok(!html.includes('synthetic-offline'));
+    assert.ok(html.includes('<meta name="robots" content="noindex, nofollow">'), path);
+  }
+  const ogImg = await send('/og-shopify-va.png');
   assert.equal(ogImg.status, 200);
   assert.equal(ogImg.headers.get('content-type'), 'image/png');
-  const llmsRes = await send('/shopify-va/llms.txt');
+  assert.equal(ogImg.headers.get('x-robots-tag'), 'noindex, nofollow');
+  const llmsRes = await send('/llms.txt');
   assert.equal(llmsRes.status, 200);
-  assert.match(await llmsRes.text(), /merchant-center-next-pmax\.md/);
-  const fullRes = await send('/shopify-va/llms-full.txt');
+  assert.equal(llmsRes.headers.get('x-robots-tag'), 'noindex, nofollow');
+  assert.match(await llmsRes.text(), /merchant-center-next-pmax/);
+  const fullRes = await send('/llms-full.txt');
   assert.equal(fullRes.status, 200);
+  assert.equal(fullRes.headers.get('x-robots-tag'), 'noindex, nofollow');
   assert.match(fullRes.headers.get('content-type') ?? '', /^text\/plain/);
   assert.match(await fullRes.text(), /## Skill: Product Listings/);
   const appPage = await send('/app?shop=' + shopA);

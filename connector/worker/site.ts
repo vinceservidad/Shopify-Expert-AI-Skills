@@ -1,4 +1,4 @@
-import { publicContent, SECURITY_HEADERS } from '../src/public-routes.js';
+import { etagMatches, publicContent, SECURITY_HEADERS, trailingSlashRedirectPath } from '../src/public-routes.js';
 
 interface GuideEnv {
   PUBLIC_SITE_URL: string;
@@ -20,12 +20,29 @@ export default {
     if (url.pathname === '/shopify-va/help' || url.pathname === '/shopify-va/help/') {
       return new Response(null, { status: 301, headers: { ...SECURITY_HEADERS, Location: `${site.origin}/shopify-va/setup${url.search}` } });
     }
-    const content = publicContent(url.pathname, { publicUrl: env.CONNECTOR_PUBLIC_URL, basePath: '/shopify-va',
-      appHandle: env.SHOPIFY_PUBLIC_APP_HANDLE || undefined, pluginDownloadUrl: env.PLUGIN_DOWNLOAD_URL || undefined, openMcpUrl: env.OPEN_MCP_URL || undefined,
-      launchStage: env.PUBLIC_LAUNCH_STAGE === 'public' ? 'public' : 'candidate' });
+    const config = {
+      publicUrl: env.CONNECTOR_PUBLIC_URL,
+      basePath: '/shopify-va',
+      appHandle: env.SHOPIFY_PUBLIC_APP_HANDLE || undefined,
+      pluginDownloadUrl: env.PLUGIN_DOWNLOAD_URL || undefined,
+      openMcpUrl: env.OPEN_MCP_URL || undefined,
+      launchStage: env.PUBLIC_LAUNCH_STAGE === 'public' ? 'public' : 'candidate',
+    } as const;
+    const redirectPath = trailingSlashRedirectPath(url.pathname, config);
+    if (redirectPath) {
+      return new Response(null, { status: 301, headers: { ...SECURITY_HEADERS, Location: `${site.origin}${redirectPath}${url.search}` } });
+    }
+    const content = publicContent(url.pathname, config);
     if (!content) return new Response('Page not found', { status: 404, headers: SECURITY_HEADERS });
-    const responseHeaders: Record<string, string> = { ...SECURITY_HEADERS, 'Content-Type': content.contentType };
-    if (content.cacheControl) responseHeaders['Cache-Control'] = content.cacheControl;
+    const responseHeaders: Record<string, string> = {
+      ...SECURITY_HEADERS,
+      'Content-Type': content.contentType,
+      'Cache-Control': content.cacheControl,
+      ETag: content.etag,
+    };
+    if (etagMatches(request.headers.get('if-none-match'), content.etag)) {
+      return new Response(null, { status: 304, headers: responseHeaders });
+    }
     return new Response(request.method === 'HEAD' ? null : content.body, { headers: responseHeaders });
   },
 } satisfies ExportedHandler<GuideEnv>;

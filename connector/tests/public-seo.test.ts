@@ -16,14 +16,14 @@ import { collectSkillDocs } from '../worker/build-skill-docs.js';
 const config = { publicUrl: 'https://shopify-mcp.mktskills.com', openMcpUrl: 'https://mktskills.com/mcp/shopify-skills', basePath: '/shopify-va', launchStage: 'candidate' as const };
 const html = (path: string) => publicContent(path, config)!.body as string;
 const PAGES = [
-  { path: '/shopify-va', canonical: 'https://mktskills.com/shopify-va', title: 'Shopify Skills for AI Agents | Marketing Skills',
-    description: '19 free MIT-licensed Shopify skills for ChatGPT, Claude, and coding agents. Your AI app drafts the store work, and you approve every change in Shopify Admin.',
+  { path: '/shopify-va', canonical: 'https://mktskills.com/shopify-va', title: 'Shopify VA Skills & MCP Server | Marketing Skills',
+    description: '19 free MIT-licensed Shopify AI skills with a read-only Shopify MCP server for ChatGPT, Claude, and coding agents. Built for daily Shopify VA work.',
     crumbs: ['Marketing Skills', 'Shopify VA'] },
-  { path: '/shopify-va/setup', canonical: 'https://mktskills.com/shopify-va/setup', title: 'Shopify Skills Setup for AI Agents | Marketing Skills',
-    description: 'Add 19 free Shopify skills to ChatGPT, Claude, or a coding agent in four steps, with every install command and fixes for common setup problems.',
+  { path: '/shopify-va/setup', canonical: 'https://mktskills.com/shopify-va/setup', title: 'Shopify MCP Server & VA Skills Setup | Marketing Skills',
+    description: 'Set up 19 free Shopify AI skills and the Shopify MCP server in ChatGPT, Claude, or coding agents in four steps for daily Shopify VA work.',
     crumbs: ['Marketing Skills', 'Shopify VA', 'Setup'] },
   { path: '/shopify-va/privacy', canonical: 'https://mktskills.com/shopify-va/privacy', title: 'Shopify Skills Privacy Notice | Marketing Skills',
-    description: 'What the read-only Shopify skills MCP server reads, what it stores, how long it keeps it, and how store owners remove access.',
+    description: 'What the read-only Shopify MCP server reads, which OAuth tokens it stores, how long records stay, and how store owners remove access.',
     crumbs: ['Marketing Skills', 'Shopify VA', 'Privacy'] },
 ];
 const decode = (value: string) => value.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
@@ -64,7 +64,7 @@ test('every page pins its own title, description, canonical, language, theme col
     titles.add(expected.title); descriptions.add(expected.description);
   }
   assert.equal(titles.size, 3); assert.equal(descriptions.size, 3);
-  assert.ok(PAGES[0]!.title.toLowerCase().startsWith('shopify skills'), 'keyword first');
+  assert.ok(PAGES[0]!.title.toLowerCase().startsWith('shopify va skills'), 'keyword first');
 });
 
 test('the Open Graph image is a 1200x630 PNG served with a 200 payload', () => {
@@ -143,7 +143,7 @@ test('skill count is read from source: 19 skills in skills/, the catalog, the ge
   assert.deepEqual(SKILL_CATALOG.map(skill => skill.slug).sort(), onDisk);
   assert.deepEqual(SKILL_DOCS.map(doc => doc.slug), onDisk);
   for (const { path, description } of PAGES.map(page => ({ path: page.path, description: page.description }))) {
-    for (const [, count] of description.matchAll(/\b(\d+) (?:free )?(?:MIT-licensed )?Shopify skills/g)) assert.equal(Number(count), SKILL_COUNT, path);
+    for (const [, count] of description.matchAll(/\b(\d+) (?:free )?(?:MIT-licensed )?Shopify (?:AI )?skills/g)) assert.equal(Number(count), SKILL_COUNT, path);
   }
 });
 
@@ -159,10 +159,22 @@ test('llms.txt follows llmstxt.org: H1, blockquote, plain body, H2 link lists, O
     assert.equal(response.contentType, 'text/plain; charset=utf-8');
     assert.equal(lines[0], '# Marketing Skills: Shopify VA Skills');
     assert.equal(lines[1], '');
-    assert.match(lines[2]!, /^> 19 free MIT-licensed Shopify skills/);
+    assert.match(lines[2]!, /^> 19 free MIT-licensed Shopify AI skills/);
     assert.equal(headings(text).filter(line => line.startsWith('# ')).length, 1, 'one H1');
     const h2 = headings(text);
-    assert.deepEqual(h2.slice(1), ['## Guide pages', '## All 19 Shopify skills', '## Optional'], 'only H2 sections after the H1, Optional last');
+    assert.deepEqual(
+      h2.slice(1),
+      [
+        '## Guide pages',
+        '## All 19 Shopify skills',
+        '## Catalog reference guides',
+        '## Orders and support reference guides',
+        '## Growth and ads reference guides',
+        '## Store and theme reference guides',
+        '## Optional',
+      ],
+      'only H2 sections after the H1, Optional last',
+    );
     const firstH2 = lines.findIndex(line => line.startsWith('## '));
     assert.ok(lines.slice(3, firstH2).some(line => line.startsWith('Last updated: ')), 'body carries the last-updated date');
     assert.ok(text.includes(`Last updated: ${SKILL_DOCS_UPDATED}`));
@@ -179,7 +191,7 @@ test('llms-full.txt carries the setup text and all 19 skills in full', () => {
   for (const path of ['/llms-full.txt', '/shopify-va/llms-full.txt']) {
     const response = publicContent(path, config)!, text = response.body as string;
     assert.equal(response.contentType, 'text/plain; charset=utf-8');
-    assert.ok(text.startsWith('# Marketing Skills: Shopify VA Skills\n\n> 19 free MIT-licensed Shopify skills'));
+    assert.ok(text.startsWith('# Marketing Skills: Shopify VA Skills\n\n> 19 free MIT-licensed Shopify AI skills'));
     assert.equal(headings(text).filter(line => line.startsWith('# ')).length, 1);
     assert.equal(headings(text).filter(line => line.startsWith('## Skill: ')).length, 19);
     for (const doc of SKILL_DOCS) {

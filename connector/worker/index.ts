@@ -10,7 +10,7 @@ import { ConnectorError, type Fetch } from '../src/shopify.js';
 import { sweepThenRearm } from '../src/record-store.js';
 import { installAppChecks } from '../src/app-checks.js';
 import { renderAppHome, type PublicPageConfig } from '../src/public-pages.js';
-import { publicContent, SECURITY_HEADERS } from '../src/public-routes.js';
+import { etagMatches, resolveMcpPublicRoute, SECURITY_HEADERS } from '../src/public-routes.js';
 
 // Workers has no redirect:error mode. Manual redirects are explicitly rejected
 // before credentials can be forwarded to a different endpoint.
@@ -146,10 +146,22 @@ export default {
       if (suppliedOrigin && suppliedOrigin !== origin) return json({ error: 'origin_not_allowed' }, 403);
       if (url.pathname === '/health' && request.method === 'GET') return json({ status: 'ok', name: 'shopify-va-toolkit', mode: 'read-only', runtime: 'cloudflare-workers', version: CONNECTOR_VERSION, authMode: authMode(env.SHOPIFY_AUTH_MODE), tools: TOOLKIT_TOOL_COUNT, skills: 19 });
       if (request.method === 'GET' || request.method === 'HEAD') {
-        const content = publicContent(url.pathname, pageConfig(env));
-        if (content) {
-          const responseHeaders: Record<string, string> = { ...headers, 'Content-Type': content.contentType };
-          if (content.cacheControl) responseHeaders['Cache-Control'] = content.cacheControl;
+        const resolved = resolveMcpPublicRoute(url, pageConfig(env));
+        if (resolved) {
+          if (resolved.kind === 'redirect') {
+            return new Response(null, { status: resolved.status, headers: { ...headers, Location: resolved.location } });
+          }
+          const { content, extraHeaders } = resolved;
+          const responseHeaders: Record<string, string> = {
+            ...headers,
+            'Content-Type': content.contentType,
+            'Cache-Control': content.cacheControl,
+            ETag: content.etag,
+            ...extraHeaders,
+          };
+          if (etagMatches(request.headers.get('if-none-match'), content.etag)) {
+            return new Response(null, { status: 304, headers: responseHeaders });
+          }
           return new Response(request.method === 'HEAD' ? null : content.body, { headers: responseHeaders });
         }
       }

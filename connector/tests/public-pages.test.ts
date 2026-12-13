@@ -60,7 +60,7 @@ test('product page brand, 4-item header, 3-tab hero setup, bottleneck table, 19-
   assert.ok(navMatch[1].includes('href="/shopify-va/setup">How to set up</a>'));
 
   // Above-the-fold trust highlights (<= 35 words, no hero KPI strip, no em-dashes)
-  assert.ok(html.includes('19 free Shopify skills under the MIT license'));
+  assert.ok(html.includes('19 free Shopify AI skills under the MIT license'));
   assert.ok(html.includes('approve every change in Shopify Admin.'));
   assert.doesNotMatch(stripToVisibleText(html), /—|\s–\s/, 'Product page generated copy must contain zero em-dashes or spaced en-dashes');
   assert.ok(html.includes('class="seg-tabs"'), 'Category filter must use connected segmented tabs');

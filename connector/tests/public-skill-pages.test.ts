@@ -44,16 +44,19 @@ test('the committed reference text matches skills/*/references/*.md', async () =
   assert.deepEqual(SKILL_REFERENCES, await collectSkillReferences(resolve('../skills')), 'run npm run public:docs in connector/');
 });
 
-test('every skill and reference page renders with a 200 through the guide Worker, with and without a trailing slash; unknown names are 404', async () => {
+test('every skill and reference page renders with a 200 through the guide Worker, trailing slashes 301-redirect, and unknown names are 404', async () => {
   const env = { PUBLIC_SITE_URL: 'https://mktskills.com', CONNECTOR_PUBLIC_URL: 'https://shopify-mcp.mktskills.com', PUBLIC_LAUNCH_STAGE: 'candidate', SHOPIFY_PUBLIC_APP_HANDLE: '', PLUGIN_DOWNLOAD_URL: '' };
   const get = (path: string) => site.fetch(new Request(`https://mktskills.com${path}`, { headers: { host: 'mktskills.com' } }), env);
-  for (const path of [...ALL, ...ALL.map(path => `${path}/`)]) {
+  for (const path of ALL) {
     const response = await get(path);
     assert.equal(response.status, 200, path);
     assert.equal(response.headers.get('content-type'), 'text/html; charset=utf-8', path);
     assert.equal(response.headers.get('content-security-policy'), PUBLIC_PAGE_CSP, path);
     const body = await response.text();
     assert.match(body, /<h1(?: class="h1-long(?:er)?")?>[^<]+<\/h1>/, path);
+    const slashed = await get(`${path}/`);
+    assert.equal(slashed.status, 301, `${path}/`);
+    assert.equal(slashed.headers.get('location'), `https://mktskills.com${path}`, `${path}/`);
   }
   for (const path of ['/shopify-va/skills/shopify-unknown', '/shopify-va/skills/Shopify-VA', '/shopify-va/skills/shopify-va/references/absent', '/shopify-va/skills/shopify-va/references/skill-sequence.md',
     '/shopify-va/skills/shopify-va/references/../SKILL', '/shopify-va/skills/shopify-va/SKILL.md', '/shopify-va/skills', '/shopify-va/skills/', '/shopify-va/skills/shopify-seo/references', '/shopify-va/skills/shopify-seo/references/skill-sequence']) {
@@ -106,7 +109,8 @@ test('each skill page: breadcrumb, h1, category, summary, starter prompt with Co
     const crumbs = /<nav class="crumbs" aria-label="Breadcrumb"><ol>([\s\S]*?)<\/ol><\/nav>/.exec(page)![1]!;
     assert.deepEqual([...crumbs.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map(m => visibleText(m[1]!).trim()), ['Marketing Skills', 'Shopify VA', 'Skills', skill.name], path);
     assert.match(crumbs, /<a href="\/shopify-va#skills">Skills<\/a>/);
-    assert.ok(page.includes(`<h1>${skill.name.replace(/&/g, '&amp;')}</h1>`), path);
+    const expectedHeading = /\bshopify\b/i.test(skill.name) ? skill.name : `Shopify ${skill.name}`;
+    assert.ok(page.includes(`<h1>${expectedHeading.replace(/&/g, '&amp;')}</h1>`), path);
     assert.ok(page.includes(`Category: ${skill.category.replace(/&/g, '&amp;')}`), path);
     assert.ok(decode(page).includes(skill.summary), path);
     assert.ok(decode(page).includes(`data-copy="${skill.prompt}" hidden>Copy prompt</button>`), `${path} copy button`);
@@ -141,16 +145,13 @@ test('unique titles under 60 characters where the heading allows, meta descripti
   for (const path of ALL) {
     const page = html(path)!, pageTitle = title(page), description = meta(page, 'name', 'description')!;
     const canonical = `https://mktskills.com${canonicalOf(path)}`;
+    assert.ok(pageTitle.length <= 60, `${path}: "${pageTitle}" is ${pageTitle.length} characters`);
+    assert.equal((pageTitle.match(/\bshopify\b/gi) ?? []).length, 1, `${path}: "${pageTitle}" must include Shopify once`);
     if (SKILL_PATHS.includes(path)) {
-      assert.ok(pageTitle.length < 60, `${path}: "${pageTitle}" is ${pageTitle.length} characters`);
-      assert.match(pageTitle, /^.+: Shopify skill(?: for AI agents)? \| Marketing Skills$/);
-    } else {
-      const heading = decode(/<h1(?: class="h1-long(?:er)?")?>([^<]*)<\/h1>/.exec(page)![1]!);
-      if (heading.length + ' | Marketing Skills'.length < 60) assert.equal(pageTitle, `${heading} | Marketing Skills`, path);
-      else assert.equal(pageTitle, heading, `${path}: a long heading is the title on its own`);
+      assert.match(pageTitle, /^.+ AI Skill \| Marketing Skills$/);
     }
-    assert.ok(description.length >= 50 && description.length < 160, `${path}: description length ${description.length}`);
-    assert.doesNotMatch(description, /—/);
+    assert.ok(description.length >= 125 && description.length <= 155, `${path}: description length ${description.length}`);
+    assert.doesNotMatch(description, /—|…/);
     assert.deepEqual([...page.matchAll(/<link rel="canonical" href="([^"]*)"/g)].map(m => m[1]), [canonical], path);
     assert.equal(meta(page, 'property', 'og:title'), pageTitle);
     assert.equal(meta(page, 'property', 'og:description'), description);
@@ -159,7 +160,8 @@ test('unique titles under 60 characters where the heading allows, meta descripti
     assert.equal(meta(page, 'name', 'twitter:title'), pageTitle);
     assert.match(meta(page, 'name', 'robots')!, /^index, follow/);
     const nodes = graph(page), webPage = nodes.find(node => node['@type'] === 'WebPage')!, crumbs = nodes.find(node => node['@type'] === 'BreadcrumbList')!;
-    assert.equal(webPage.url, `https://mktskills.com${path}`);
+    assert.equal(webPage['@id'], `${canonical}#webpage`);
+    assert.equal(webPage.url, canonical);
     assert.equal(webPage.name, pageTitle);
     assert.equal(webPage.description, description);
     assert.deepEqual(webPage.breadcrumb, { '@id': crumbs['@id'] });
@@ -208,9 +210,10 @@ test('the guide sitemap lists the three guide pages and every skill and referenc
 test('llms.txt links every skill and listed reference file to its page here, and keeps the GitHub source', () => {
   const llms = publicContent('/shopify-va/llms.txt', config)!.body as string;
   for (const skill of SKILL_CATALOG) assert.ok(llms.includes(`- [${skill.name}](https://mktskills.com/shopify-va/skills/${skill.slug}): `), skill.slug);
-  const references = [...llms.matchAll(/^- \[[^\]]+\]\((https:\/\/mktskills\.com\/shopify-va\/skills\/[a-z0-9-]+\/references\/[a-z0-9-]+)\): Source: (https:\/\/github\.com\/\S+\.md)$/gm)];
-  assert.ok(references.length >= 20, `found ${references.length}`);
-  for (const [, url, source] of references) {
+  const references = [...llms.matchAll(/^- \[[^\]]+\]\((https:\/\/mktskills\.com\/shopify-va\/skills\/[a-z0-9-]+\/references\/[a-z0-9-]+)\): (?!Source: )(.+) Source: (https:\/\/github\.com\/\S+\.md)$/gm)];
+  assert.equal(references.length, REFERENCE_PATHS.length - 9, `found ${references.length}`);
+  for (const [, url, summary, source] of references) {
+    assert.ok(summary!.length >= 100, `${url} carries a real human description`);
     assert.ok(publicContent(url!.replace('https://mktskills.com', ''), config), url);
     assert.ok(source!.endsWith(`${url!.split('/skills/')[1]}.md`), `${url} keeps its own source`);
   }
