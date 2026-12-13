@@ -4,6 +4,22 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Guide: humanizer check of the new sample copy (2026-12-13)
+
+- The two result lines under the Messy CSV sample each began with "2 rows.", which repeated the line above them. Both now name the rows directly.
+
+### Guide: versioned asset URLs (2026-12-12)
+
+- `public.css` and the guide scripts are cached for a day at fixed URLs. After the visual update deployed, browsers with the old stylesheet showed the new Copy prompt button as a large green button with an oversized black icon. Each asset link now carries a hash of the file's content (`?v=`), so a changed file gets a new URL.
+- The copy icon carries its own size and stroke, so it stays small and outlined without CSS.
+
+### Guide: visual update (2026-12-12)
+
+- The Messy CSV sample shows the pasted export as a 4-row product table. The blank inventory cell and the missing SKU are labelled "Blank" and "Missing", and the result names the 2 pilot rows and the 2 blocked rows.
+- Each skill row and category filter tab has a line icon for its category. The row "Copy prompt" button is a quieter secondary control, so "Read the skill" is the main action.
+- The hero waves were at 0.22 opacity in a 52 px band at 1440x900. They are now at 0.55 in an 84 px band, and the dots stay inside it.
+- The social share image is flat on the page background instead of a radial gradient. `scripts/render_og_image.mjs` rebuilds it. The PNG went from 264,781 to 79,930 bytes.
+
 ### Retire the original development-store Worker (2026-12-11)
 
 - Deleted the `shopify-va-toolkit` Worker (0.1.0, eight tools, last deployed 2026-09-30) and its Durable Object data. It had no route or custom domain; its `workers.dev` URL now returns 404. The public connector at `shopify-mcp.mktskills.com` and the guide are unchanged.
