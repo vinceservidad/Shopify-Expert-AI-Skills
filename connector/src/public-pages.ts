@@ -184,8 +184,8 @@ const SAMPLE_OUTPUTS: readonly SampleOutput[] = [
         ['mug-12oz', { flag: 'Missing' }, '18.00', '30'],
       ],
       split: [
-        { kind: 'pilot', label: 'Pilot import', text: '2 rows. MUG-BLK and TOTE-NAT get their new prices.' },
-        { kind: 'blocked', label: 'Blocked', text: '2 rows. APR-SAGE has a blank inventory count. The second mug-12oz variant has no SKU.' },
+        { kind: 'pilot', label: 'Pilot import', text: 'MUG-BLK and TOTE-NAT get their new prices.' },
+        { kind: 'blocked', label: 'Blocked', text: 'APR-SAGE has a blank inventory count, and the second mug-12oz variant has no SKU.' },
       ],
     },
     outputPoints: [

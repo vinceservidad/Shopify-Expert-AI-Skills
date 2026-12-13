@@ -428,8 +428,8 @@ test('Messy CSV sample shows the pasted export as a real table with 4 rows, 2 la
   const flagged = cells.flatMap((row, r) => row.flatMap((cell, c) => (cell.includes('class="ex-flagged"') ? [[r, c, cell.replace(/<[^>]+>/g, '')] as const] : [])));
   // One blank inventory count (column 4) and one variant missing a SKU (column 2), each with a text label, not colour alone.
   assert.deepEqual(flagged, [[2, 3, 'Blank'], [3, 1, 'Missing']]);
-  assert.match(panel, /<span class="ex-split-label ex-pilot">Pilot import<\/span><span>2 rows\./);
-  assert.match(panel, /<span class="ex-split-label ex-blocked">Blocked<\/span><span>2 rows\./);
+  assert.match(panel, /<span class="ex-split-label ex-pilot">Pilot import<\/span><span>MUG-BLK and TOTE-NAT [^<]+<\/span>/);
+  assert.match(panel, /<span class="ex-split-label ex-blocked">Blocked<\/span><span>APR-SAGE [^<]+ no SKU\.<\/span>/);
   assert.ok(!panel.includes('class="ex-input"'), 'the plain text well is replaced by the table');
   // The other two panels keep their plain text input.
   assert.equal((html.match(/<p class="ex-input">/g) ?? []).length, 2);
