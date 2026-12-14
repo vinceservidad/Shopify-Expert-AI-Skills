@@ -49,52 +49,131 @@ function findClosingBracket(text: string, open: number): number {
   return -1;
 }
 
+const INLINE_SPECIAL = /[\\`[*&<>"']|https?:\/\//g;
+const ESCAPABLE_CHAR = /[\\`*_{}[\]()#+\-.!|>]/;
+const LINK_TARGET_RE = /\(\s*<?([^\s)<>]*)>?(?:\s+"[^"]*")?\s*\)/y;
+const AUTOLINK_RE = /<((?:https?:\/\/|mailto:)[^\s<>]+)>/y;
+const BARE_URL_RE = /https?:\/\/[^\s<>]+/y;
+const EMPHASIS_RE = /\*([^*]*?[^*\s])\*(?![\w*])/y;
+
 function renderInline(text: string, options: MarkdownOptions): string {
   let out = '';
   for (let i = 0; i < text.length;) {
-    const ch = text[i]!, rest = text.slice(i);
-    if (ch === '\\' && i + 1 < text.length && /[\\`*_{}[\]()#+\-.!|>]/.test(text[i + 1]!)) { out += escapeHtml(text[i + 1]!); i += 2; continue; }
+    INLINE_SPECIAL.lastIndex = i;
+    const match = INLINE_SPECIAL.exec(text);
+    if (!match) {
+      out += i === 0 ? text : text.slice(i);
+      break;
+    }
+    const idx = match.index;
+    if (idx > i) {
+      out += text.slice(i, idx);
+      i = idx;
+    }
+    const ch = text[i]!;
+    if (ch === '&') { out += '&amp;'; i++; continue; }
+    if (ch === '>') { out += '&gt;'; i++; continue; }
+    if (ch === '"') { out += '&quot;'; i++; continue; }
+    if (ch === "'") { out += '&#39;'; i++; continue; }
+    if (ch === '\\') {
+      if (i + 1 < text.length && ESCAPABLE_CHAR.test(text[i + 1]!)) {
+        out += escapeHtml(text[i + 1]!);
+        i += 2;
+        continue;
+      }
+      out += '\\';
+      i++;
+      continue;
+    }
     if (ch === '`') {
-      const run = /^`+/.exec(rest)![0], end = text.indexOf(run, i + run.length);
-      if (end > 0) { out += `<code>${escapeHtml(text.slice(i + run.length, end).replace(/\n/g, ' ').trim())}</code>`; i = end + run.length; continue; }
-      out += escapeHtml(run); i += run.length; continue;
+      let runEnd = i + 1;
+      while (runEnd < text.length && text[runEnd] === '`') runEnd++;
+      const run = text.slice(i, runEnd);
+      const end = text.indexOf(run, runEnd);
+      if (end > 0) {
+        out += `<code>${escapeHtml(text.slice(runEnd, end).replace(/\n/g, ' ').trim())}</code>`;
+        i = end + run.length;
+        continue;
+      }
+      out += run;
+      i = runEnd;
+      continue;
     }
     if (ch === '[') {
       const close = findClosingBracket(text, i);
-      const target = close > 0 ? /^\(\s*<?([^\s)<>]*)>?(?:\s+"[^"]*")?\s*\)/.exec(text.slice(close + 1)) : null;
-      if (close > 0 && target) {
-        const label = renderInline(text.slice(i + 1, close), options);
-        const href = safeHref(options.resolveLink ? options.resolveLink(target[1]!) : target[1]);
-        out += href ? `<a href="${escapeHtml(href)}">${label}</a>` : label;
-        i = close + 1 + target[0].length; continue;
+      if (close > 0) {
+        LINK_TARGET_RE.lastIndex = close + 1;
+        const target = LINK_TARGET_RE.exec(text);
+        if (target) {
+          const targetLen = target[0].length;
+          const targetHref = target[1]!;
+          const label = renderInline(text.slice(i + 1, close), options);
+          const href = safeHref(options.resolveLink ? options.resolveLink(targetHref) : targetHref);
+          out += href ? `<a href="${escapeHtml(href)}">${label}</a>` : label;
+          i = close + 1 + targetLen;
+          continue;
+        }
       }
+      out += '[';
+      i++;
+      continue;
     }
     if (ch === '<') {
-      const auto = /^<((?:https?:\/\/|mailto:)[^\s<>]+)>/.exec(rest);
+      AUTOLINK_RE.lastIndex = i;
+      const auto = AUTOLINK_RE.exec(text);
       if (auto) {
         const href = safeHref(options.resolveLink ? options.resolveLink(auto[1]!) : auto[1]);
         out += href ? `<a href="${escapeHtml(href)}">${escapeHtml(auto[1]!)}</a>` : escapeHtml(auto[1]!);
-        i += auto[0].length; continue;
+        i += auto[0].length;
+        continue;
       }
+      out += '&lt;';
+      i++;
+      continue;
     }
-    if (ch === 'h' && (i === 0 || /[\s(]/.test(text[i - 1]!))) {
-      const bare = /^https?:\/\/[^\s<>]+/.exec(rest);
-      if (bare) {
-        const url = bare[0].replace(/[.,;:!?)\]*]+$/, '');
-        const href = safeHref(url);
-        out += href ? `<a href="${escapeHtml(href)}">${escapeHtml(url)}</a>` : escapeHtml(url);
-        i += url.length; continue;
+    if (ch === 'h') {
+      if (i === 0 || /[\s(]/.test(text[i - 1]!)) {
+        BARE_URL_RE.lastIndex = i;
+        const bare = BARE_URL_RE.exec(text);
+        if (bare) {
+          const url = bare[0].replace(/[.,;:!?)\]*]+$/, '');
+          const href = safeHref(url);
+          out += href ? `<a href="${escapeHtml(href)}">${escapeHtml(url)}</a>` : escapeHtml(url);
+          i += url.length;
+          continue;
+        }
       }
+      const token = match[0];
+      out += token;
+      i += token.length;
+      continue;
     }
-    if (rest.startsWith('**')) {
-      const end = text.indexOf('**', i + 2);
-      if (end > i + 2) { out += `<strong>${renderInline(text.slice(i + 2, end), options)}</strong>`; i = end + 2; continue; }
+    if (ch === '*') {
+      if (text[i + 1] === '*') {
+        const end = text.indexOf('**', i + 2);
+        if (end > i + 2) {
+          out += `<strong>${renderInline(text.slice(i + 2, end), options)}</strong>`;
+          i = end + 2;
+          continue;
+        }
+      }
+      if (i + 1 < text.length && text[i + 1] !== '*' && !/\s/.test(text[i + 1]!) && (i === 0 || !/\w/.test(text[i - 1]!))) {
+        EMPHASIS_RE.lastIndex = i;
+        const end = EMPHASIS_RE.exec(text);
+        if (end) {
+          const matchLen = end[0].length;
+          const inner = end[1]!;
+          out += `<em>${renderInline(inner, options)}</em>`;
+          i += matchLen;
+          continue;
+        }
+      }
+      out += '*';
+      i++;
+      continue;
     }
-    if (ch === '*' && /^\*[^*\s]/.test(rest) && (i === 0 || !/\w/.test(text[i - 1]!))) {
-      const end = /^\*([^*]*?[^*\s])\*(?![\w*])/.exec(rest);
-      if (end) { out += `<em>${renderInline(end[1]!, options)}</em>`; i += end[0].length; continue; }
-    }
-    out += escapeHtml(ch); i++;
+    out += escapeHtml(ch);
+    i++;
   }
   return out;
 }

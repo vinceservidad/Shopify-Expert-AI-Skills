@@ -43,6 +43,6 @@ export default {
     if (etagMatches(request.headers.get('if-none-match'), content.etag)) {
       return new Response(null, { status: 304, headers: responseHeaders });
     }
-    return new Response(request.method === 'HEAD' ? null : content.body, { headers: responseHeaders });
+    return new Response(request.method === 'HEAD' ? null : content.bodyBytes, { headers: responseHeaders });
   },
 } satisfies ExportedHandler<GuideEnv>;

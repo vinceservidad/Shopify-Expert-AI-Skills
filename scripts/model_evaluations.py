@@ -119,25 +119,99 @@ def skill_context(root: Path, skill: str) -> tuple[str, dict]:
     return "\n\n".join(parts), hashes
 
 
+def _read_git_blobs(root: Path, oids: list[str]) -> dict[str, str]:
+    """Batch-read Git blob contents in a single `git cat-file --batch` subprocess."""
+    if not oids:
+        return {}
+    unique_oids = list(dict.fromkeys(oids))
+    batch_input = "".join(f"{oid}\n" for oid in unique_oids).encode("ascii")
+    output = subprocess.check_output(["git", "cat-file", "--batch"], cwd=root, input=batch_input)
+    contents: dict[str, str] = {}
+    pos = 0
+    total = len(output)
+    for expected_oid in unique_oids:
+        nl = output.find(b"\n", pos)
+        if nl == -1:
+            raise ValueError(f"Truncated git cat-file --batch header for {expected_oid}")
+        header = output[pos:nl].decode("ascii")
+        pos = nl + 1
+        parts = header.split(" ")
+        if len(parts) != 3 or parts[1] != "blob":
+            raise ValueError(f"Unexpected git cat-file --batch header: {header}")
+        size = int(parts[2])
+        end = pos + size
+        if end >= total or output[end] != 10:
+            raise ValueError(f"Truncated git cat-file --batch body for {expected_oid}")
+        raw = output[pos:end].decode("utf-8")
+        if "\r" in raw:
+            raw = raw.replace("\r\n", "\n").replace("\r", "\n")
+        contents[expected_oid] = raw
+        pos = end + 1
+    return contents
+
+
+def historical_skill_contexts(root: Path, skills, revision: str) -> dict[str, tuple[str, dict[str, str]]]:
+    """Read declared contexts for one or more skills from an immutable prior Git revision."""
+    ordered_skills = list(dict.fromkeys(skills))
+    if not ordered_skills:
+        return {}
+    prefixes = [f"skills/{skill}/" for skill in ordered_skills]
+    tree_output = subprocess.check_output(
+        ["git", "ls-tree", "-r", "-z", revision, "--", *prefixes],
+        cwd=root,
+        text=True,
+    )
+    entries_by_skill: dict[str, dict[str, tuple[str, str]]] = {skill: {} for skill in ordered_skills}
+    for entry in tree_output.split("\0"):
+        if not entry:
+            continue
+        meta, name = entry.split("\t", 1)
+        mode, _obj_type, oid = meta.split(" ", 2)
+        parts = name.split("/", 2)
+        if len(parts) >= 3 and parts[0] == "skills" and parts[1] in entries_by_skill:
+            entries_by_skill[parts[1]][name] = (mode, oid)
+
+    selected_by_skill: dict[str, list[str]] = {}
+    all_oids: list[str] = []
+    for skill, prefix in zip(ordered_skills, prefixes):
+        skill_entries = entries_by_skill[skill]
+        entrypoint = prefix + "SKILL.md"
+        ref_prefix = prefix + "references/"
+        selected = sorted(
+            name for name in skill_entries
+            if name == entrypoint or (
+                name.startswith(ref_prefix)
+                and "/" not in name[len(ref_prefix):]
+                and name.endswith(".md")
+                and not name.endswith("/worked-example.md")
+            )
+        )
+        if entrypoint not in selected:
+            raise ValueError("Historical skill entrypoint missing")
+        for name in selected:
+            mode, oid = skill_entries[name]
+            if mode == "120000":
+                raise ValueError("Historical symlink is not allowed in evaluation context")
+            all_oids.append(oid)
+        selected_by_skill[skill] = selected
+
+    blobs = _read_git_blobs(root, all_oids)
+    results: dict[str, tuple[str, dict[str, str]]] = {}
+    for skill, prefix in zip(ordered_skills, prefixes):
+        skill_entries = entries_by_skill[skill]
+        parts, hashes = [], {}
+        for name in selected_by_skill[skill]:
+            raw = blobs[skill_entries[name][1]]
+            hashes[name] = digest(raw)
+            text = re.sub(r"^## Worked example\n\nRead \[references/worked-example\.md\].*?\n", "", raw, flags=re.M)
+            parts.append(f"--- {name[len(prefix):]} ---\n{text}")
+        results[skill] = ("\n\n".join(parts), hashes)
+    return results
+
+
 def historical_skill_context(root: Path, skill: str, revision: str):
     """Read the same declared context from an immutable prior Git revision."""
-    prefix = f"skills/{skill}/"
-    entries = subprocess.check_output(["git", "ls-tree", "-r", revision, "--", prefix], cwd=root, text=True).splitlines()
-    modes = {entry.split("\t", 1)[1]: entry.split()[0] for entry in entries}
-    selected = [name for name in modes if name == prefix + "SKILL.md" or
-                (name.startswith(prefix + "references/") and len(Path(name[len(prefix):]).parts) == 2
-                 and name.endswith(".md") and not name.endswith("/worked-example.md"))]
-    if prefix + "SKILL.md" not in selected:
-        raise ValueError("Historical skill entrypoint missing")
-    parts, hashes = [], {}
-    for name in sorted(selected):
-        if modes[name] == "120000":
-            raise ValueError("Historical symlink is not allowed in evaluation context")
-        raw = subprocess.check_output(["git", "show", f"{revision}:{name}"], cwd=root, text=True)
-        hashes[name] = digest(raw)
-        text = re.sub(r"^## Worked example\n\nRead \[references/worked-example\.md\].*?\n", "", raw, flags=re.M)
-        parts.append(f"--- {name[len(prefix):]} ---\n{text}")
-    return "\n\n".join(parts), hashes
+    return historical_skill_contexts(root, (skill,), revision)[skill]
 
 
 def validate_cases(cases, rubrics):
@@ -175,11 +249,13 @@ def freeze(root: Path, output: Path, repeats=3, seed=20260906, model="gpt-5.5", 
     if compare_revision:
         compare_revision = subprocess.check_output(["git", "rev-parse", "--verify", compare_revision + "^{commit}"], cwd=root, text=True).strip()
         arms = ("previous_skill", "revised_skill")
-    for skill in sorted({c["skill"] for c in cases}):
+    skills = sorted({c["skill"] for c in cases})
+    for skill in skills:
         contexts[skill], hashes = skill_context(root, skill)
         sources.update(hashes)
-        if compare_revision:
-            historical[skill], hashes = historical_skill_context(root, skill, compare_revision)
+    if compare_revision:
+        for skill, (context, hashes) in historical_skill_contexts(root, skills, compare_revision).items():
+            historical[skill] = context
             historical_sources.update(hashes)
     prompts, jobs = {}, []
     for case in cases:

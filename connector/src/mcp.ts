@@ -1,4 +1,4 @@
-import { McpServer } from '@modelcontextprotocol/server';
+import { McpServer, SUPPORTED_PROTOCOL_VERSIONS, WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/server';
 import { z } from 'zod';
 import { listSkills, readSkill, type Skill } from './catalog.js';
 import { assertSafeOrderQuery, Connection, ConnectorError, Fetch, queryShopify } from './shopify.js';
@@ -165,4 +165,95 @@ export function createServer(options: Options): McpServer {
     inputSchema: z.object({ days: period }).strict(), annotations,
   }, ({ days }) => safe(async () => ({ days, ...(await readEvidence('customerSummary', customerSummaryVariables(days))) })));
   return server;
+}
+
+const SUPPORTED_VERSIONS = new Set<string>(SUPPORTED_PROTOCOL_VERSIONS);
+const STATIC_CATALOG: SkillCatalog = {
+  async list() { return []; },
+  async read() { return ''; },
+};
+let fullToolsListResult: string | undefined;
+let fullToolsListPending: Promise<string> | undefined;
+let skillsOnlyToolsListResult: string | undefined;
+let skillsOnlyToolsListPending: Promise<string> | undefined;
+
+async function computeToolsListResultJson(variant: 'full' | 'skills-only'): Promise<string> {
+  const server = variant === 'full'
+    ? createServer({ skillsRoot: '', catalog: STATIC_CATALOG })
+    : createSkillsOnlyServer({ skillsRoot: '', catalog: STATIC_CATALOG });
+  const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
+  try {
+    await server.connect(transport);
+    const request = new Request('http://localhost/mcp', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 0, method: 'tools/list' }),
+    });
+    const response = await transport.handleRequest(request);
+    if (!response.ok) throw new Error('Failed to precompute tools/list result.');
+    const payload = await response.json() as { result?: unknown };
+    if (!payload || typeof payload !== 'object' || payload.result === undefined) {
+      throw new Error('Unexpected tools/list payload.');
+    }
+    return JSON.stringify(payload.result);
+  } finally {
+    await server.close();
+  }
+}
+
+async function cachedToolsListResultJson(variant: 'full' | 'skills-only'): Promise<string> {
+  if (variant === 'full') {
+    if (fullToolsListResult !== undefined) return fullToolsListResult;
+    if (!fullToolsListPending) {
+      fullToolsListPending = computeToolsListResultJson('full').then(result => {
+        fullToolsListResult = result;
+        return result;
+      }).catch(error => {
+        fullToolsListPending = undefined;
+        throw error;
+      });
+    }
+    return fullToolsListPending;
+  }
+  if (skillsOnlyToolsListResult !== undefined) return skillsOnlyToolsListResult;
+  if (!skillsOnlyToolsListPending) {
+    skillsOnlyToolsListPending = computeToolsListResultJson('skills-only').then(result => {
+      skillsOnlyToolsListResult = result;
+      return result;
+    }).catch(error => {
+      skillsOnlyToolsListPending = undefined;
+      throw error;
+    });
+  }
+  return skillsOnlyToolsListPending;
+}
+
+/** Fast path for stateless JSON-RPC `tools/list` POST requests; returns serialized JSON or undefined to fall back to transport. */
+export async function staticToolsListResponse(
+  variant: 'full' | 'skills-only',
+  body: unknown,
+  headers: { accept?: string | null; contentType?: string | null; protocolVersion?: string | null },
+): Promise<string | undefined> {
+  const accept = headers.accept ?? '';
+  if (!accept.includes('application/json') || !accept.includes('text/event-stream')) return undefined;
+  const contentType = headers.contentType?.split(';')[0]?.trim().toLowerCase();
+  if (contentType !== 'application/json') return undefined;
+  if (headers.protocolVersion !== undefined && headers.protocolVersion !== null && !SUPPORTED_VERSIONS.has(headers.protocolVersion)) {
+    return undefined;
+  }
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return undefined;
+  const record = body as Record<string, unknown>;
+  if (record.jsonrpc !== '2.0' || record.method !== 'tools/list') return undefined;
+  const id = record.id;
+  if (typeof id !== 'string' && !(typeof id === 'number' && Number.isFinite(id))) return undefined;
+  for (const key of Object.keys(record)) {
+    if (key !== 'jsonrpc' && key !== 'method' && key !== 'id' && key !== 'params') return undefined;
+  }
+  if (record.params !== undefined) {
+    if (!record.params || typeof record.params !== 'object' || Array.isArray(record.params) || Object.keys(record.params).length > 0) {
+      return undefined;
+    }
+  }
+  const resultJson = await cachedToolsListResultJson(variant);
+  return `{"jsonrpc":"2.0","id":${JSON.stringify(id)},"result":${resultJson}}`;
 }

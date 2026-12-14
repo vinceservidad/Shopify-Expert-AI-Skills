@@ -4,8 +4,8 @@ import { NodeStreamableHTTPServerTransport } from '@modelcontextprotocol/node';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ShopifyOAuth, type AuthOptions } from './auth.js';
-import { discoverSkillsRoot } from './catalog.js';
-import { CONNECTOR_VERSION, createServer, createSkillsOnlyServer, TOOLKIT_TOOL_COUNT } from './mcp.js';
+import { createCachedCatalog, discoverSkillsRoot } from './catalog.js';
+import { CONNECTOR_VERSION, createServer, createSkillsOnlyServer, staticToolsListResponse, TOOLKIT_TOOL_COUNT } from './mcp.js';
 import { SecretStore } from './store.js';
 import type { Fetch } from './shopify.js';
 import { installAppChecks } from './app-checks.js';
@@ -57,6 +57,7 @@ export function createApp(options: AuthOptions & PublicPageConfig & { skillsRoot
     }
     response.type(content.contentType).send(typeof content.body === 'string' ? content.body : Buffer.from(content.body));
   });
+  const catalog = createCachedCatalog(options.skillsRoot);
   app.all('/mcp/shopify-skills', async (request: Request, response) => {
     response.set({
       'Access-Control-Allow-Origin': '*',
@@ -70,7 +71,13 @@ export function createApp(options: AuthOptions & PublicPageConfig & { skillsRoot
     if (!accept.includes('application/json') || !accept.includes('text/event-stream')) {
       request.headers.accept = 'application/json, text/event-stream';
     }
-    const server = createSkillsOnlyServer({ skillsRoot: options.skillsRoot });
+    const fast = await staticToolsListResponse('skills-only', request.body, {
+      accept: request.headers.accept,
+      contentType: request.get('content-type'),
+      protocolVersion: request.get('mcp-protocol-version'),
+    });
+    if (fast !== undefined) { response.status(200).type('application/json').send(fast); return; }
+    const server = createSkillsOnlyServer({ skillsRoot: options.skillsRoot, catalog });
     const transport = new NodeStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
     response.on('close', () => { void server.close(); });
     await server.connect(transport);
@@ -84,8 +91,14 @@ export function createApp(options: AuthOptions & PublicPageConfig & { skillsRoot
       response.status(401).json({ error: 'invalid_token' }); return;
     }
     if (request.method !== 'POST') { response.set('Allow', 'POST').status(405).end(); return; }
+    const fast = await staticToolsListResponse('full', request.body, {
+      accept: request.get('accept'),
+      contentType: request.get('content-type'),
+      protocolVersion: request.get('mcp-protocol-version'),
+    });
+    if (fast !== undefined) { response.status(200).type('application/json').send(fast); return; }
     // Each request gets a server tied to its own authenticated grant. No shared store token.
-    const server = createServer({ skillsRoot: options.skillsRoot, connection, fetcher: options.upstreamFetcher });
+    const server = createServer({ skillsRoot: options.skillsRoot, catalog, connection, fetcher: options.upstreamFetcher });
     const transport = new NodeStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
     response.on('close', () => { void server.close(); });
     await server.connect(transport);

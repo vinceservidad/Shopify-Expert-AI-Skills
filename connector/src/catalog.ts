@@ -49,3 +49,31 @@ export async function readSkill(root: string, name: string, resource = 'SKILL.md
     return await readFile(target, 'utf8');
   } catch { throw new ConnectorError('SKILL_NOT_FOUND', 'This skill or reference is unavailable in the installed package.'); }
 }
+
+export function createCachedCatalog(root: string): { list(): Promise<Skill[]>; read(name: string, resource?: string): Promise<string> } {
+  let listed: Promise<Skill[]> | undefined;
+  const documents = new Map<string, Promise<string>>();
+  return {
+    list() {
+      if (!listed) {
+        listed = listSkills(root).catch(error => {
+          listed = undefined;
+          throw error;
+        });
+      }
+      return listed;
+    },
+    read(name: string, resource = 'SKILL.md') {
+      const key = `${name}\0${resource}`;
+      let pending = documents.get(key);
+      if (!pending) {
+        pending = readSkill(root, name, resource).catch(error => {
+          documents.delete(key);
+          throw error;
+        });
+        documents.set(key, pending);
+      }
+      return pending;
+    },
+  };
+}

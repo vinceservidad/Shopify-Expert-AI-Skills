@@ -5,7 +5,7 @@ import express from 'express';
 import { hostHeaderValidation, originValidation } from '@modelcontextprotocol/express';
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/server';
 import { ShopifyOAuth } from '../src/auth.js';
-import { CONNECTOR_VERSION, createServer, createSkillsOnlyServer, TOOLKIT_TOOL_COUNT, type SkillCatalog } from '../src/mcp.js';
+import { CONNECTOR_VERSION, createServer, createSkillsOnlyServer, staticToolsListResponse, TOOLKIT_TOOL_COUNT, type SkillCatalog } from '../src/mcp.js';
 import { ConnectorError, type Fetch } from '../src/shopify.js';
 import { sweepThenRearm } from '../src/record-store.js';
 import { installAppChecks } from '../src/app-checks.js';
@@ -108,12 +108,52 @@ const OPEN_MCP_CORS: Record<string, string> = {
 };
 const json = (data: unknown, status = 200, extra: Record<string, string> = {}) => Response.json(data, { status, headers: { ...headers, ...extra } });
 
+const MCP_MAX_BODY_BYTES = 32768;
+
 function normalizeStreamableAccept(request: Request): Request {
   const accept = request.headers.get('accept') ?? '';
   if (accept.includes('application/json') && accept.includes('text/event-stream')) return request;
   const nextHeaders = new Headers(request.headers);
   nextHeaders.set('accept', 'application/json, text/event-stream');
   return new Request(request, { headers: nextHeaders });
+}
+
+function concatBytes(chunks: Uint8Array[], total: number): Uint8Array {
+  const out = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) { out.set(chunk, offset); offset += chunk.byteLength; }
+  return out;
+}
+
+async function tryParseMcpBody(request: Request, maxBytes: number): Promise<{ ok: true; body: unknown; request: Request } | { ok: false; request: Request }> {
+  const contentType = request.headers.get('content-type')?.split(';')[0]?.trim().toLowerCase();
+  if (contentType !== 'application/json') return { ok: false, request };
+  const lengthHeader = request.headers.get('content-length');
+  if (lengthHeader !== null) {
+    const declared = Number(lengthHeader);
+    if (!Number.isFinite(declared) || declared > maxBytes) return { ok: false, request };
+  }
+  if (!request.body) return { ok: false, request };
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    chunks.push(value);
+    if (total > maxBytes) {
+      await reader.cancel();
+      return { ok: false, request: new Request(request.url, { method: request.method, headers: request.headers, body: new Uint8Array(maxBytes + 1) }) };
+    }
+  }
+  const bytes = chunks.length === 1 ? chunks[0]! : concatBytes(chunks, total);
+  const text = new TextDecoder().decode(bytes);
+  try {
+    return { ok: true, body: JSON.parse(text), request };
+  } catch {
+    return { ok: false, request: new Request(request.url, { method: request.method, headers: request.headers, body: text }) };
+  }
 }
 
 export default {
@@ -131,11 +171,23 @@ export default {
       if (url.pathname === '/mcp/shopify-skills') {
         if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...headers, ...OPEN_MCP_CORS } });
         if (request.method !== 'POST') return json({ error: 'method_not_allowed' }, 405, { Allow: 'POST, OPTIONS', ...OPEN_MCP_CORS });
+        const normalized = normalizeStreamableAccept(request);
+        const parsed = await tryParseMcpBody(normalized, MCP_MAX_BODY_BYTES);
+        if (parsed.ok) {
+          const fast = await staticToolsListResponse('skills-only', parsed.body, {
+            accept: normalized.headers.get('accept'),
+            contentType: normalized.headers.get('content-type'),
+            protocolVersion: normalized.headers.get('mcp-protocol-version'),
+          });
+          if (fast !== undefined) {
+            return new Response(fast, { status: 200, headers: { 'Content-Type': 'application/json', ...headers, ...OPEN_MCP_CORS } });
+          }
+        }
         const server = createSkillsOnlyServer({ skillsRoot: '', catalog });
-        const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true, maxRequestBodySize: 32768 });
+        const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true, maxRequestBodySize: MCP_MAX_BODY_BYTES });
         try {
           await server.connect(transport);
-          const response = await transport.handleRequest(normalizeStreamableAccept(request));
+          const response = await transport.handleRequest(parsed.request, parsed.ok ? { parsedBody: parsed.body } : undefined);
           const output = new Response(response.body, response);
           for (const [name, value] of Object.entries(headers)) output.headers.set(name, value);
           for (const [name, value] of Object.entries(OPEN_MCP_CORS)) output.headers.set(name, value);
@@ -173,11 +225,22 @@ export default {
         const connection = await issuer.resolveConnection(bearer);
         if (!connection) return json({ error: 'invalid_token' }, 401, { 'WWW-Authenticate': `Bearer resource_metadata="${origin}/.well-known/oauth-protected-resource/mcp", scope="shopify:read"` });
         if (request.method !== 'POST') return json({ error: 'method_not_allowed' }, 405, { Allow: 'POST' });
+        const parsed = await tryParseMcpBody(request, MCP_MAX_BODY_BYTES);
+        if (parsed.ok) {
+          const fast = await staticToolsListResponse('full', parsed.body, {
+            accept: request.headers.get('accept'),
+            contentType: request.headers.get('content-type'),
+            protocolVersion: request.headers.get('mcp-protocol-version'),
+          });
+          if (fast !== undefined) {
+            return new Response(fast, { status: 200, headers: { 'Content-Type': 'application/json', ...headers } });
+          }
+        }
         const server = createServer({ skillsRoot: '', catalog, connection, fetcher: upstreamFetch });
-        const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true, maxRequestBodySize: 32768 });
+        const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true, maxRequestBodySize: MCP_MAX_BODY_BYTES });
         try {
           await server.connect(transport);
-          const response = await transport.handleRequest(request);
+          const response = await transport.handleRequest(parsed.request, parsed.ok ? { parsedBody: parsed.body } : undefined);
           const output = new Response(response.body, response);
           for (const [name, value] of Object.entries(headers)) output.headers.set(name, value);
           return output;

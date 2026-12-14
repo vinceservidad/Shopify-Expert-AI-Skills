@@ -213,8 +213,13 @@ export class ShopifyOAuth {
         // Best-effort pruning; do not fail token issuance if another client hit the shop limit.
       }
     }
-    this.options.store.put(`access:${hash(access)}`, { ...record, kind: 'access' } satisfies Credential, 3600, shop);
-    this.options.store.put(`refresh:${hash(refresh)}`, { ...record, kind: 'refresh' } satisfies Credential, TTL, shop);
+    const batch = (this.options.store as RecordStore & { batch?: <T>(fn: () => T) => T }).batch;
+    const write = () => {
+      this.options.store.put(`access:${hash(access)}`, { ...record, kind: 'access' } satisfies Credential, 3600, shop);
+      this.options.store.put(`refresh:${hash(refresh)}`, { ...record, kind: 'refresh' } satisfies Credential, TTL, shop);
+    };
+    if (typeof batch === 'function') batch.call(this.options.store, write);
+    else write();
     return { access_token: access, refresh_token: refresh, token_type: 'Bearer', expires_in: 3600, scope: MCP_SCOPE };
   }
   async connection(bearer: string): Promise<Connection | undefined> {

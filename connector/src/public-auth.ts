@@ -27,9 +27,15 @@ export type AppHomeConfig = { clientId: string; publicUrl: string; appHandle?: s
 export type PublicAuthOptions = { publicUrl: string; clientId: string; clientSecret: string; store: RecordStore; fetcher: Fetch;
   publicAppHandle?: string; publicInstallUrl?: string; renderAppHome?: (config: AppHomeConfig) => string };
 
+type CachedAppAuthorization = { authorization: AppAuthorization; expiresAt: number };
+type BatchableStore = RecordStore & { batch?: <T>(callback: () => T) => T };
+
 /** Managed installation uses Shopify identity; MCP pairing stays bound to its original browser. */
 export class PublicShopifyAuth {
+  private static readonly ONLINE_CACHE_MAX = 500;
+  private static readonly ONLINE_CACHE_MAX_TTL_MS = 90_000;
   private offlineFlights = new Map<string, Promise<Installation | undefined>>();
+  private onlineCache = new Map<string, CachedAppAuthorization>();
   constructor(private options: PublicAuthOptions,
     private decodeSessionToken: (value: string) => Promise<unknown>,
     private finish: (pending: McpPending, grantId: string, response: Response) => void) {
@@ -45,8 +51,10 @@ export class PublicShopifyAuth {
     const code = Buffer.from(randomBytes(16)).toString('hex').toUpperCase();
     const pairingKey = `pairing:${hash(code)}`;
     const record: Pairing = { pendingId: id, clientName, returnOrigin: new URL(pending.redirectUri).origin, expiresAt: Date.now() + PAIR_TTL * 1000 };
-    this.options.store.put(pairingKey, record, PAIR_TTL);
-    this.options.store.put(`pairing-request:${id}`, { pairingKey }, PAIR_TTL);
+    this.batch(() => {
+      this.options.store.put(pairingKey, record, PAIR_TTL);
+      this.options.store.put(`pairing-request:${id}`, { pairingKey }, PAIR_TTL);
+    });
     const nonce = token();
     const install = this.options.publicInstallUrl ?? (this.options.publicAppHandle ? `https://apps.shopify.com/${this.options.publicAppHandle}` : undefined);
     // Chromium applies form-action to the final redirect destination as well as the POST.
@@ -106,22 +114,30 @@ export class PublicShopifyAuth {
       const pair = this.options.store.get<Pairing>(key), pending = pair && this.options.store.get<McpPending>(`pending:${pair.pendingId}`);
       if (!pair || !pending || pair.processing || pair.approvedGrantId) { failure(response, 'pairing_unavailable'); return; }
       const claim = token();
-      this.options.store.remove(`pairing-review:${hash(parsed.data.review_token)}`);
-      this.options.store.put(key, { ...pair, processing: claim, shop }, Math.max(0, (pair.expiresAt - Date.now()) / 1000), shop);
-      this.options.store.put(`pending:${pair.pendingId}`, pending, Math.max(0, (pair.expiresAt - Date.now()) / 1000), shop);
-      this.options.store.put(`pairing-request:${pair.pendingId}`, { pairingKey: key }, Math.max(0, (pair.expiresAt - Date.now()) / 1000), shop);
+      this.batch(() => {
+        const remaining = Math.max(0, (pair.expiresAt - Date.now()) / 1000);
+        this.options.store.remove(`pairing-review:${hash(parsed.data.review_token)}`);
+        this.options.store.put(key, { ...pair, processing: claim, shop }, remaining, shop);
+        this.options.store.put(`pending:${pair.pendingId}`, pending, remaining, shop);
+        this.options.store.put(`pairing-request:${pair.pendingId}`, { pairingKey: key }, remaining, shop);
+      });
       // Release this approval's claim so the owner can review the same code again. Returns whether the claim was still ours.
       const release = (): boolean => {
         if (this.options.store.get<Pairing>(key)?.processing !== claim || this.lifecycle(shop).generation !== authorization.generation) return false;
         const remaining = Math.max(0, (pair.expiresAt - Date.now()) / 1000);
-        this.options.store.put(key, pair, remaining);
-        this.options.store.put(`pending:${pair.pendingId}`, pending, remaining);
-        this.options.store.put(`pairing-request:${pair.pendingId}`, { pairingKey: key }, remaining);
+        this.batch(() => {
+          this.options.store.put(key, pair, remaining);
+          this.options.store.put(`pending:${pair.pendingId}`, pending, remaining);
+          this.options.store.put(`pairing-request:${pair.pendingId}`, { pairingKey: key }, remaining);
+        });
         return true;
       };
       let installation: Installation | undefined;
       try { installation = await this.offline(shop, authorization.generation, authorization.sessionToken); }
       catch (error) {
+        if (error instanceof PublicAuthError && error.code === 'invalid_session') {
+          this.onlineCache.delete(this.onlineCacheKey(authorization.sessionToken, shop, authorization.generation));
+        }
         // App Bridge replays this exact request once with a fresh ID token. Keep its still-valid owner review.
         if (release() && error instanceof PublicAuthError && error.code === 'invalid_session' && review.expiresAt > Date.now()) {
           this.options.store.put(`pairing-review:${hash(parsed.data.review_token)}`, review, (review.expiresAt - Date.now()) / 1000, shop);
@@ -132,9 +148,12 @@ export class PublicShopifyAuth {
       if (!installation || !current || current.processing !== claim || !this.options.store.get<McpPending>(`pending:${pair.pendingId}`)
           || this.lifecycle(shop).generation !== authorization.generation) { release(); failure(response, 'pairing_unavailable'); return; }
       const grantId = token();
-      this.options.store.put(`grant:${grantId}`, { shop, installationId: installation.id, clientName: pair.clientName, returnOrigin: pair.returnOrigin,
-        createdAt: Date.now(), authorizationExpiresAt: Date.now() + TTL * 1000 } satisfies PublicGrant, TTL, shop);
-      this.options.store.put(key, { ...pair, shop, approvedGrantId: grantId }, Math.max(0, (pair.expiresAt - Date.now()) / 1000), shop);
+      this.batch(() => {
+        const now = Date.now();
+        this.options.store.put(`grant:${grantId}`, { shop, installationId: installation.id, clientName: pair.clientName, returnOrigin: pair.returnOrigin,
+          createdAt: now, authorizationExpiresAt: now + TTL * 1000 } satisfies PublicGrant, TTL, shop);
+        this.options.store.put(key, { ...pair, shop, approvedGrantId: grantId }, Math.max(0, (pair.expiresAt - now) / 1000), shop);
+      });
       response.json({ approved: true, shop, client_name: pair.clientName });
     }));
     app.post('/app/disconnect', this.appHandler(async (authorization, request, response) => {
@@ -163,7 +182,9 @@ export class PublicShopifyAuth {
       const pair = link && this.options.store.get<Pairing>(link.pairingKey);
       const grant = pair?.approvedGrantId && this.options.store.get<PublicGrant>(`grant:${pair.approvedGrantId}`);
       if (!pair || !grant || !pair.approvedGrantId || !this.options.store.get<Installation>(`installation:${grant.shop}`)) { failure(response, 'pairing_unavailable'); return; }
-      this.options.store.remove(`pending:${id}`); this.options.store.remove(`pairing-request:${id}`); this.options.store.remove(link!.pairingKey);
+      this.batch(() => {
+        this.options.store.remove(`pending:${id}`); this.options.store.remove(`pairing-request:${id}`); this.options.store.remove(link!.pairingKey);
+      });
       this.finish(pending, pair.approvedGrantId, response);
     });
   }
@@ -200,8 +221,13 @@ export class PublicShopifyAuth {
             response.status(200).json({ received: true }); return;
           }
           // Persist the barrier before deleting credentials; suspended exchanges must never recreate access.
-          this.options.store.put(this.lifecycleKey(shop.data), { generation: token(), revokedBefore: Date.now() / 1000 } satisfies Lifecycle, TTL * 4);
-          this.options.store.removeByShop(shop.data);
+          this.batch(() => {
+            this.options.store.put(this.lifecycleKey(shop.data), { generation: token(), revokedBefore: Date.now() / 1000 } satisfies Lifecycle, TTL * 4);
+            this.options.store.removeByShop(shop.data);
+            this.options.store.put(receipt, { received: true }, TTL);
+          });
+          this.evictOnlineCacheForShop(shop.data);
+          response.status(200).json({ received: true }); return;
         }
         // These fixed tools never retain customer/order payloads. No customer ID or webhook body is persisted.
         this.options.store.put(receipt, { received: true }, TTL);
@@ -214,10 +240,11 @@ export class PublicShopifyAuth {
     const bearer = /^Bearer ([A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)$/.exec(request.get('authorization') ?? '')?.[1];
     if (!bearer || bearer.length > 8192) throw new PublicAuthError('invalid_session', 401);
     let claims: SessionClaims;
+    const nowMs = Date.now();
     try {
       claims = z.object({ iss: z.string(), dest: z.string(), aud: z.literal(this.options.clientId), exp: z.number().int(),
         nbf: z.number().int(), iat: z.number().int(), sub: z.string().min(1).max(100) }).parse(await this.decodeSessionToken(bearer));
-      const now = Date.now() / 1000, dest = new URL(claims.dest), issuer = new URL(claims.iss);
+      const now = nowMs / 1000, dest = new URL(claims.dest), issuer = new URL(claims.iss);
       if (claims.exp <= now || claims.nbf > now || claims.iat > now || claims.exp - claims.iat > 90 || claims.exp <= claims.iat
           || claims.nbf > claims.exp || dest.protocol !== 'https:' || dest.port || dest.origin !== claims.dest || dest.username || dest.password
           || !shopDomain.safeParse(dest.hostname).success || issuer.href !== `${dest.origin}/admin`) throw new Error();
@@ -225,6 +252,14 @@ export class PublicShopifyAuth {
     const shop = new URL(claims.dest).hostname;
     const lifecycle = this.lifecycle(shop);
     if (lifecycle.revokedBefore && claims.iat <= lifecycle.revokedBefore) throw new PublicAuthError('invalid_session', 401);
+    const cacheKey = this.onlineCacheKey(bearer, shop, lifecycle.generation);
+    const cached = this.onlineCache.get(cacheKey);
+    if (cached) {
+      if (cached.expiresAt > nowMs) {
+        return { ...cached.authorization, connection: { ...cached.authorization.connection, scopes: [...cached.authorization.connection.scopes] } };
+      }
+      this.onlineCache.delete(cacheKey);
+    }
     const data = await this.exchange(shop, { grant_type: 'urn:ietf:params:oauth:grant-type:token-exchange', subject_token: bearer,
       subject_token_type: 'urn:ietf:params:oauth:token-type:id_token', requested_token_type: 'urn:shopify:params:oauth:token-type:online-access-token' });
     const online = z.object({ access_token: z.string().min(1), scope: z.string(), expires_in: z.number().positive(),
@@ -233,19 +268,56 @@ export class PublicShopifyAuth {
     const scopes = online.data.associated_user_scope.split(',').map(value => value.trim()).filter(value => SHOPIFY_REQUESTED_SCOPES.includes(value));
     if (!scopes.length || !SHOPIFY_SCOPES.every(scope => online.data.scope.split(',').map(value => value.trim()).includes(scope))) throw new PublicAuthError('missing_approved_scope', 403);
     if (this.lifecycle(shop).generation !== lifecycle.generation) throw new PublicAuthError('invalid_session', 401);
-    return { connection: { shop, accessToken: online.data.access_token, scopes }, isOwner: online.data.associated_user.account_owner,
-      subjectHash: hash(claims.sub), generation: lifecycle.generation, sessionToken: bearer };
+    const authorization: AppAuthorization = { connection: { shop, accessToken: online.data.access_token, scopes },
+      isOwner: online.data.associated_user.account_owner, subjectHash: hash(claims.sub), generation: lifecycle.generation, sessionToken: bearer };
+    const storeNow = Date.now();
+    const expiresAt = Math.min(claims.exp * 1000, storeNow + PublicShopifyAuth.ONLINE_CACHE_MAX_TTL_MS, storeNow + online.data.expires_in * 1000);
+    if (expiresAt > storeNow) this.setOnlineCache(cacheKey, { authorization, expiresAt }, storeNow);
+    return { ...authorization, connection: { ...authorization.connection, scopes: [...authorization.connection.scopes] } };
   }
 
   async connection(grantId: string, grant: PublicGrant): Promise<Connection | undefined> {
-    if (grant.authorizationExpiresAt <= Date.now()) return undefined;
+    const now = Date.now();
+    if (grant.authorizationExpiresAt <= now) return undefined;
     const lifecycle = this.lifecycle(grant.shop);
     const installation = this.options.store.get<Installation>(`installation:${grant.shop}`);
     if (!installation || installation.id !== grant.installationId || installation.generation !== lifecycle.generation) return undefined;
+    if (installation.authorizationExpiresAt <= now) return undefined;
+    // Fast path: installation is synchronously valid and no refresh is in flight.
+    // Zero event-loop yield occurred since reading grant/lifecycle/installation, so no re-read is needed.
+    if (installation.expiresAt > now + 30000 && !this.offlineFlights.has(`${grant.shop}:${lifecycle.generation}`)) {
+      return { shop: installation.shop, accessToken: installation.accessToken, scopes: installation.scopes };
+    }
     const current = await this.offline(grant.shop, lifecycle.generation);
     const stillGranted = this.options.store.get<PublicGrant>(`grant:${grantId}`);
     if (!current || !stillGranted || stillGranted.installationId !== current.id) return undefined;
     return { shop: current.shop, accessToken: current.accessToken, scopes: current.scopes };
+  }
+
+  private batch<T>(callback: () => T): T {
+    const store = this.options.store as BatchableStore;
+    return typeof store.batch === 'function' ? store.batch(callback) : callback();
+  }
+  private onlineCacheKey(sessionToken: string, shop: string, generation: string): string {
+    return `${hash(sessionToken)}:${shop}:${generation}`;
+  }
+  private setOnlineCache(key: string, entry: CachedAppAuthorization, now: number): void {
+    if (this.onlineCache.size >= PublicShopifyAuth.ONLINE_CACHE_MAX) {
+      for (const [existingKey, existing] of this.onlineCache) {
+        if (existing.expiresAt <= now) this.onlineCache.delete(existingKey);
+      }
+      while (this.onlineCache.size >= PublicShopifyAuth.ONLINE_CACHE_MAX) {
+        const oldest = this.onlineCache.keys().next().value;
+        if (oldest === undefined) break;
+        this.onlineCache.delete(oldest);
+      }
+    }
+    this.onlineCache.set(key, entry);
+  }
+  private evictOnlineCacheForShop(shop: string): void {
+    for (const [key, entry] of this.onlineCache) {
+      if (entry.authorization.connection.shop === shop) this.onlineCache.delete(key);
+    }
   }
 
   private grants(shop: string) { return this.options.store.listByShop<PublicGrant>(shop, 'grant:').filter(({ value }) => typeof value.installationId === 'string'); }
