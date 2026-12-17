@@ -6,7 +6,7 @@ Coding agents improving the toolkit should start with [AGENTS.md](AGENTS.md) or 
 
 ## Choose one skill
 
-Use the [19-skill catalog](README.md#skill-catalog) to choose the owner of your deliverable. Start with `shopify-va` for a mixed task list or unclear ownership. Add another specialist only for a distinct decision: for example, `shopify-analytics` owns a profit diagnosis while `shopify-google-ads` contributes campaign evidence.
+Use the [19-skill catalog](README.md#skill-catalog) to choose the owner of your deliverable. Start with `shopify-va` for a mixed task list or unclear ownership. Add another specialist only for a distinct decision. For example, `shopify-analytics` owns a profit diagnosis while `shopify-google-ads` contributes campaign evidence.
 
 ## Installation
 
@@ -35,7 +35,7 @@ Start with the [Project setup](docs/ai-agent-setup.md#chatgpt-projects-or-ordina
 Use [custom GPT setup](docs/ai-agent-setup.md#chatgpt-custom-gpts) when you want a
 reusable assistant and your account supports creating one. Keep behavioral rules
 in instructions and source material in project files or Knowledge. This is
-guided use; it does not install native skills or connect Shopify.
+guided use. It does not install native skills or connect Shopify.
 
 ### Option 3: Install a skill in Codex
 
@@ -60,9 +60,9 @@ Restart Codex if an installed skill does not appear. Installation does not confi
 
 ## Start with the Shopify Store Operating Lifecycle
 
-Continue from the current verified state. The [canonical lifecycle](skills/shopify-va/references/store-operating-lifecycle.md) is a state model, not a mandatory nine-step checklist. Use only stages that can change the next decision. A theme bug may need diagnosis, implementation, and verification; an approved support reply may need only policy checks and drafting.
+Continue from the current verified state. The [canonical lifecycle](skills/shopify-va/references/store-operating-lifecycle.md) is a state model, not a mandatory nine-step checklist. Use only stages that can change the next decision. A theme bug may need diagnosis, implementation, and verification. An approved support reply may need only policy checks and drafting.
 
-Use the [Initiative Record](skills/shopify-va/references/initiative-record.md) for work spanning skills, sessions, or handoffs. Specialists own their domain decisions; merchant/client approval and commercial authority do not transfer merely because someone has a skill or tool connection.
+Use the [Initiative Record](skills/shopify-va/references/initiative-record.md) for work spanning skills, sessions, or handoffs. Specialists own their domain decisions. Merchant/client approval and commercial authority do not transfer just because someone has a skill or tool connection.
 
 ## Choose an everyday VA job
 
@@ -93,15 +93,15 @@ Connecting a store lets the AI use current store information instead of relying 
 | This toolkit's hosted connector | Reading store details, products, variants, stock, and order summaries. It cannot edit the store. |
 | A separate approved Shopify editing connection | Supported changes allowed by that connection, your account permissions, and your approval. |
 
-The connector is read-only. The original hosted development-store connector (0.1.0, eight tools) was verified on VA Toolkit Connector Test, a development store with sample data, on September 30, 2026, and retired on December 11, 2026. Later local 0.2.0 testing read an unpaid sample order and both item pages. None of this verifies a public app or every merchant store.
+The connector is read-only. The original hosted development-store connector (0.1.0, eight tools) was verified on September 30, 2026, on VA Toolkit Connector Test, a development store with sample data. It was retired on December 11, 2026. Later local 0.2.0 testing read an unpaid sample order and both item pages. None of this verifies a public app or every merchant store.
 
-The 0.2.8 plugin/connector source has 20 read-only tools, adding workflow discovery, task preparation, product and order details, a daily store check, collections, metafields, reports, discounts, themes and customer totals. The public-app Worker runs 0.2.8, but its store sign-in is waiting for Shopify App Store review. The connector keeps the existing read permissions (`read_products`, `read_inventory`, `read_orders`) and cannot edit the store. The new order-details read excludes customer identities, addresses and payment details.
+The 0.2.8 plugin/connector source has 20 read-only tools. They add workflow discovery, task preparation, product and order details, a daily store check, collections, metafields, reports, discounts, themes and customer totals. The public-app Worker runs 0.2.8, but its store sign-in is waiting for Shopify App Store review. The connector keeps the existing read permissions (`read_products`, `read_inventory`, `read_orders`) and cannot edit the store. The new order-details read excludes customer identities, addresses and payment details.
 
 Supported editing depends on the separate integration. See Shopify's instructions for [ChatGPT](https://help.shopify.com/en/manual/ai-powered-tools/connecting-ai-tools/shopify-plugin-for-chatgpt) or [Claude](https://help.shopify.com/en/manual/ai-powered-tools/connecting-ai-tools/shopify-connector-for-claude). Installing the guides alone does not give either app access to your store.
 
 The read-only connector and a separate editing connection can serve different parts of a task. The combined workflow in native ChatGPT or Claude has not been tested end to end here.
 
-For technical setup, the connection method is called **MCP**. Until public sign-in opens, run the local connector: give the [connector setup guide](docs/plugin-and-connector.md) to the person helping with your setup. The public store connection will use `https://shopify-mcp.mktskills.com/mcp`. Opening that URL in a browser without signing in returns an authorization error; it is not an installation button.
+For technical setup, the connection method is called **MCP**. Until public sign-in opens, run the local connector: give the [connector setup guide](docs/plugin-and-connector.md) to the person helping with your setup. The public store connection will use `https://shopify-mcp.mktskills.com/mcp`. Opening that URL in a browser without signing in returns an authorization error. It is not an installation button.
 
 ### Public store connection being prepared
 
@@ -125,7 +125,7 @@ Complete the relevant parts of the [business context template](docs/business-con
 
 Attach the sources that matter: approved product specifications and claims for listings; current exports and identifiers for catalog work; order state and policies for order/support work; dated reports and attribution settings for analytics/ads; reproduction steps, code, dependencies, and rollback for theme/Flow work. A screenshot proves what was visible, but may omit important filters, dates, or definitions.
 
-Remove passwords, API keys, payment data, and unnecessary customer information. Missing evidence should limit the result or block dependent work; it must not become an invented fact.
+Remove passwords, API keys, payment data, and unnecessary customer information. Missing evidence should limit the result or block dependent work. It must not become an invented fact.
 
 If the controls are missing, check the current [Claude skill instructions](https://support.claude.com/en/articles/12512180-use-skills-in-claude). Skills require Code execution and file creation to be enabled; an organization may restrict custom uploads. Packaging and upload instructions were checked against [Claude's custom skill guide](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) on September 30, 2026. This is a manual custom skill upload, not a public one-click plugin installation.
 
@@ -136,7 +136,7 @@ If the controls are missing, check the current [Claude skill instructions](https
 | Save as inactive | Save only an explicitly approved inactive draft that cannot affect customers, spend, tracking, or operations. |
 | Approved implementation | Execute only the named changes in the named target, preserve unrelated work, record rollback, and verify authoritative state. |
 
-Approval for one change does not authorize adjacent actions. Saving an inactive draft is separate from drafting in chat; publishing, enabling, and sending require their own scope. An available write-capable tool and appropriate account permissions are also required. The repository's custom MCP supplies read-only Shopify evidence.
+Approval for one change does not authorize adjacent actions. Saving an inactive draft is separate from drafting in chat. Publishing, enabling, and sending require their own scope. An available write-capable tool and appropriate account permissions are also required. The repository's custom MCP supplies read-only Shopify evidence.
 
 See [Evidence and authorization](docs/evidence-and-authorization.md) for source standards, change states, and approval requirements.
 
@@ -169,7 +169,7 @@ After an approved external action, reopen the authoritative target and confirm t
 
 Installation does not connect Shopify or marketing platforms, grant permissions, change a store, send messages, verify uninspected live state, or guarantee correct advice. The custom connector exposes no write, refund, publish, or campaign-change tools. Other integrations must be connected and verified separately.
 
-[Worked examples](docs/worked-examples.md) use synthetic teaching evidence. [Recorded evaluations](evals/RESULTS.md) cover specific cases and preserve their failures and limitations; they do not establish reliable operation across every skill or merchant outcomes.
+[Worked examples](docs/worked-examples.md) use synthetic teaching evidence. [Recorded evaluations](evals/RESULTS.md) cover specific cases and preserve their failures and limitations. They do not prove that every skill works reliably, and they do not prove merchant outcomes.
 
 ## Troubleshooting
 
@@ -185,4 +185,4 @@ Installation does not connect Shopify or marketing platforms, grant permissions,
 
 ## Ready-to-use prompts
 
-The [prompt library](docs/prompt-library.md) has one request for each skill. The [worked examples](docs/worked-examples.md) show complete evidence-led tasks; keep teaching answers withheld when independently evaluating a model.
+The [prompt library](docs/prompt-library.md) has one request for each skill. The [worked examples](docs/worked-examples.md) show complete evidence-led tasks; withhold the teaching answers when you evaluate a model independently.

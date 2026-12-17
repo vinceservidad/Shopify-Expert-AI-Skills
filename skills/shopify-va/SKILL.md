@@ -26,7 +26,7 @@ It is a state model, not a mandatory checklist. Start at the earliest unresolved
 - Never expose passwords, recovery codes, payment data, private customer information, API keys, or owner-only settings.
 - Do not invent product facts, prices, inventory, customer records, order status, policies, metrics, completed actions, implementation state, or business outcomes.
 - Distinguish drafted, saved, configured, previewed, uploaded, published, enabled, sent, active, processing, live, and verified states where relevant.
-- Keep verification separate from measurement: a correctly implemented change is not automatically commercially successful.
+- Keep verification separate from measurement. A change can be implemented correctly and still fail commercially.
 - Escalate strategic, financial, legal, safety, developer, advertising, tracking, destructive, policy-exception, or ambiguous work to the accountable owner or specialist.
 - A merchant, client, or accountable owner retains authority over material business tradeoffs. A VA, freelancer, developer, or agency may not expand approval beyond the granted scope.
 
@@ -37,8 +37,8 @@ ask only for the product/category, market, or deliverable needed to route it.
 Public-source or supplied-file research does not require a Shopify connection,
 store credentials, or a store audit first. Route product-opportunity research to
 `shopify-product-research`; request private store access only if that assigned
-work actually depends on private store evidence. Use the host's available
-research tools or label missing evidence rather than implying the plugin adds
+work depends on private store evidence. Use the host's available
+research tools or label missing evidence instead of implying the plugin adds
 web access or already completed research.
 
 Collect only what can change the decision:
@@ -61,11 +61,11 @@ Collect only what can change the decision:
 4. Check sources, freshness, conflicts, tools, permissions, and approval. Mark only dependent work blocked and continue independent safe tasks; record the missing decision, escalation owner, and follow-up time.
 5. Prepare each authorized action with current-state evidence, exact target, QA, recovery, and terminal state. Draft-only work remains unsaved; inactive-save work requires separate save authority and must not affect customers.
 6. Execute within granted scope when tools and permissions exist. Recheck mutable state before acting; reconcile uncertain or partial outcomes before retrying or passing them to another operator.
-7. Reopen authoritative saved or live state and verify representative conditions against acceptance criteria. Track verified done, draft/pending, processing, blocked, and failed separately; attach evidence rather than inferring completion from an attempted action.
+7. Reopen authoritative saved or live state and verify representative conditions against acceptance criteria. Track verified done, draft/pending, processing, blocked, and failed separately. Attach evidence; do not infer completion from an attempted action.
 8. Measure only when the goal requires it and the observation window is adequate. Use the domain owner for the next keep, iterate, rollback, stop, or diagnostic decision.
-9. Handoff one task report with completed deliverables, dependencies, evidence, exceptions, actual state, and next accountable owners. For recurring client updates, use exact figures with date ranges, write "cause not confirmed" when no evidence shows why a figure moved, and end with decisions the owner must make. For recurring work, check the last verified run and duplicate protection before catch-up execution.
+9. Hand off one task report with completed deliverables, dependencies, evidence, exceptions, actual state, and next accountable owners. For recurring client updates, use exact figures with date ranges. Write "cause not confirmed" when no evidence shows why a figure moved, and end with decisions the owner must make. For recurring work, check the last verified run and duplicate protection before catch-up execution.
 
-Read [references/store-operating-lifecycle.md](references/store-operating-lifecycle.md) for the full lifecycle, role boundaries, stage contracts, and examples. Use [references/skill-sequence.md](references/skill-sequence.md) for the seven-stage build, launch, and marketing dependency order across all 19 skills. Use [references/initiative-record.md](references/initiative-record.md) when work spans several stages, specialists, sessions, or handoffs. Read [references/task-routing.md](references/task-routing.md) to choose the owner skill. Use [references/operating-checklists.md](references/operating-checklists.md) for task records, recurring work, QA, handoff, the owner approval matrix, and end-of-day or weekly client updates, and [references/deliverable-templates.md](references/deliverable-templates.md) for copy-ready CSV QA, BFCM, chargeback, and shift handover templates. Before handoff, run [references/copy-quality-check.md](references/copy-quality-check.md) as a separate pass on every draft that a customer or client will read. Run [references/daily-store-check.md](references/daily-store-check.md) for the morning check: aging orders, payment follow-ups, stock, media and drafts, ranked into the day's to-do list.
+Read [references/store-operating-lifecycle.md](references/store-operating-lifecycle.md) for the full lifecycle, role boundaries, stage contracts, and examples. Use [references/skill-sequence.md](references/skill-sequence.md) for the seven-stage build, launch, and marketing dependency order across all 19 skills. Use [references/initiative-record.md](references/initiative-record.md) when work spans several stages, specialists, sessions, or handoffs. Read [references/task-routing.md](references/task-routing.md) to choose the owner skill. Use [references/operating-checklists.md](references/operating-checklists.md) for task records, recurring work, QA, handoff, the owner approval matrix, and end-of-day or weekly client updates. Use [references/deliverable-templates.md](references/deliverable-templates.md) for copy-ready CSV QA, BFCM, chargeback, and shift handover templates. Before handoff, run [references/copy-quality-check.md](references/copy-quality-check.md) as a separate pass on every draft that a customer or client will read. Run [references/daily-store-check.md](references/daily-store-check.md) for the morning check: aging orders, payment follow-ups, stock, media and drafts, ranked into the day's to-do list.
 
 ## Practical VA workflows
 

@@ -16,7 +16,7 @@ Use this playbook when querying Shopify's modern Analytics reports with ShopifyQ
 
 ## 1. Shopify Analytics and ShopifyQL model
 
-Shopify's modern analytics report builder runs on ShopifyQL. Inspecting the query behind a report helps verify the exact dataset, filter logic, and metric formula before comparing numbers across systems.
+Shopify's modern analytics report builder runs on ShopifyQL. Inspect the query behind a report to verify the exact dataset, filter logic, and metric formula before you compare numbers across systems.
 
 Core ShopifyQL clauses:
 
@@ -37,7 +37,7 @@ COMPARE TO previous_period
 
 Guardrails when reading ShopifyQL reports:
 
-1. Confirm available schemas and field names inside the store's live query editor because field availability can differ by plan and rollout.
+1. Confirm available schemas and field names inside the store's live query editor. Field availability can differ by plan and rollout.
 2. Never compare `total_sales` (which includes shipping and taxes) against GA4 `purchase` revenue without checking whether GA4 excludes tax and shipping.
 3. Verify whether the query filters to `Online Store` only or includes POS, draft orders, and subscription renewals.
 
@@ -49,12 +49,12 @@ What to verify in an audit:
 
 1. Connection ownership: check `Sales channels > Google & YouTube` and `Settings > Customer events` to confirm the GA4 app pixel is connected. A merchant does not need Google Merchant Center connected just to run GA4.
 2. Standard event mapping: confirm core storefront events (`page_view`, `view_item`, `add_to_cart`) and checkout events (`begin_checkout`, `purchase`) fire once per action.
-3. Post-purchase upsell timing: Shopify's `checkout_completed` Web Pixel event fires on the first post-purchase upsell page when post-purchase offers are active, rather than firing again on the Thank You page. If a customer accepts a post-purchase upsell, confirm whether the GA4 integration captures the upsell adjustment or leaves a gap against Shopify final order value.
-4. No duplicate tags: check `theme.liquid`, Theme Editor app embeds, Google Tag Manager containers, and `Settings > Customer events` to ensure the same `G-` measurement ID does not fire twice.
+3. Post-purchase upsell timing: when post-purchase offers are active, Shopify's `checkout_completed` Web Pixel event fires on the first post-purchase upsell page. It does not fire again on the Thank You page. If a customer accepts a post-purchase upsell, confirm whether the GA4 integration captures the upsell adjustment or leaves a gap against Shopify final order value.
+4. No duplicate tags: check `theme.liquid`, Theme Editor app embeds, Google Tag Manager containers, and `Settings > Customer events` to confirm the same `G-` measurement ID does not fire twice.
 
 ## 3. Google Consent Mode v2 and Customer Privacy API
 
-Shopify Web Pixels run inside a sandbox and read shopper consent states through the Shopify Customer Privacy API. When a store serves regulated regions such as the EEA or UK, consent settings directly change what GA4 can observe.
+Shopify Web Pixels run inside a sandbox and read shopper consent states through the Shopify Customer Privacy API. When a store serves regulated regions such as the EEA or UK, consent settings change what GA4 can observe.
 
 The four Consent Mode v2 signals:
 
@@ -68,7 +68,7 @@ The four Consent Mode v2 signals:
 Basic versus Advanced Consent Mode:
 
 - Basic mode: Google tags do not load until the visitor grants consent. If the visitor declines or ignores the banner, GA4 receives no data for that session.
-- Advanced mode: Google tags load with default states (typically `denied` in opt-in regions) and send cookieless pings until consent is granted. Those pings allow GA4 behavioral modeling when the property meets Google's volume and configuration thresholds.
+- Advanced mode: Google tags load with default states (typically `denied` in opt-in regions) and send cookieless pings until the visitor grants consent. Those pings allow GA4 behavioral modeling when the property meets Google's volume and configuration thresholds.
 
 Verify consent behavior on a live storefront by testing accept, decline, and no-interaction states in a fresh private browser window for the target region. Never assume a cookie banner updates Google Consent Mode v2 signals until you observe the consent parameters in network requests or Tag Assistant.
 
@@ -87,7 +87,7 @@ Shopify is the financial order ledger, while GA4 is a client-side behavioral ana
 
 ## 5. Escalation triggers
 
-Flag a tracking defect rather than normal variance when any of these occur:
+Flag a tracking defect instead of normal variance when any of these occur:
 
 - GA4 `purchase` count exceeds Shopify Online Store orders (signals duplicate tag firing or Thank You page reloads).
 - GA4 drops to zero purchases or loses a large share of non-opt-in orders overnight right after a theme, checkout, or banner change.

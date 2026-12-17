@@ -22,7 +22,7 @@ Verify against first-party sources before making a decision-changing claim about
 - Shopify APIs, Flow tasks, theme limits, or developer tooling
 - custom GPT or Claude Skill creation, upload, sharing, or account eligibility
 
-For high-change claims, prefer a source reviewed within the last 30 days. Record the review date. If verification is unavailable, label the claim `unknown` and explain the decision impact.
+For high-change claims, prefer a source reviewed within the last 30 days. Record the review date. If you cannot verify the claim, label it `unknown` and explain the decision impact.
 
 ## Source registry
 

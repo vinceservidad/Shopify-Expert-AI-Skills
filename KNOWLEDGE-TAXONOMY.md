@@ -36,7 +36,7 @@ A durable decision constraint, such as protecting customer truth or requiring ap
 A shortcut that can guide a decision under named conditions. Include scope, confidence, freshness, override conditions, and failure modes.
 
 **Best practice**
-A sourced recommendation that is appropriate for a stated context. Include source, date, scope, exceptions, and the outcome it protects.
+A sourced recommendation that fits a stated context. Include source, date, scope, exceptions, and the outcome it protects.
 
 **Technique or tactic**
 A bounded execution method. It is not a strategy and does not prove an outcome.

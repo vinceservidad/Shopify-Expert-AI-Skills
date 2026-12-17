@@ -24,9 +24,9 @@ Never substitute an example threshold for the owner's rule. If thresholds are mi
 2. Read variant/tracking evidence with existing variant tools and location quantities with existing inventory tools. Record timestamps and each connection's `hasNextPage` and cursor.
 3. Apply only the owner's threshold for the relevant quantity, variant, and location. State the comparator, so a rule "below 5" does not flag 5 as below it.
 4. Keep untracked inventory separate. An absent quantity for an untracked or inaccessible item is unknown, not zero. Flag negative observed quantities as exceptions needing investigation; do not silently set them to zero.
-5. Report per-location findings. Aggregate only when the owner supplied aggregation rules and all relevant locations were inspected; avoid combining inaccessible or incomplete locations into an apparent total.
+5. Report per-location findings. Aggregate only when the owner supplied aggregation rules and all relevant locations were inspected. Avoid combining inaccessible or incomplete locations into an apparent total.
 6. Identify pagination, missing records, stale timestamps, and missing rules. A partial page supports findings for inspected records only.
-7. Prepare owner decisions and next reads. Reorder timing or quantities require supported demand, lead times, and merchant rules; stock thresholds alone are insufficient.
+7. Prepare owner decisions and next reads. Reorder timing or quantities require supported demand, lead times, and merchant rules; stock thresholds alone are not enough.
 
 ## Reusable stock report
 
@@ -64,7 +64,7 @@ Escalate negative quantities, conflicting rules, stock records that cannot be ma
 
 Synthetic owner rule: flag tracked `available` stock below 5 at Main. Variant `201`: Main = 3. Variant `202`: untracked, quantity absent. Variant `203`: Main = -1. Location connection has another page.
 
-Expected judgement: flag `201` under the supplied rule, list `202` as untracked/unknown, and flag the negative quantity for `203`. State that other locations remain uninspected. Without sales history and supplier lead times, do not calculate a reorder. Reviewer criterion: each finding preserves the quantity type, location, and evidence boundary.
+Expected judgment: flag `201` under the supplied rule, list `202` as untracked/unknown, and flag the negative quantity for `203`. State that other locations remain uninspected. Without sales history and supplier lead times, do not calculate a reorder. Reviewer criterion: each finding preserves the quantity type, location, and evidence boundary.
 
 ## Source notes
 

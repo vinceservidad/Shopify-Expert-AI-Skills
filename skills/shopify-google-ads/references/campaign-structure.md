@@ -1,6 +1,6 @@
 # Google Ads Structural Decisions
 
-Structure is a means to control budget, intent, product coverage, data quality, messaging, geography, economics, and learning. Do not copy a universal account template.
+Use structure to control budget, intent, product coverage, data quality, messaging, geography, economics, and learning. Do not copy a universal account template.
 
 ## Decision inputs
 
@@ -14,7 +14,7 @@ Structure is a means to control budget, intent, product coverage, data quality, 
 
 ## Useful separations
 
-### Brand Defence
+### Brand Defense
 
 Separate protected brand demand when budget control, query visibility, competitive pressure, or acquisition reporting requires it. Review brand variants, product-brand queries, organic context, incrementality questions, and exclusions carefully.
 
@@ -24,7 +24,7 @@ Group only when query intent, landing experience, value, and control needs are c
 
 ### Shopping and Performance Max
 
-Use product economics, availability, feed attributes, market, and business priority to determine listing-group or campaign separation. Do not call a product "high margin" without a sourced margin definition. Search-term and channel visibility can vary, so label evidence limits.
+Use product economics, availability, feed attributes, market, and business priority to decide listing-group or campaign separation. Do not call a product "high margin" without a sourced margin definition. Search-term and channel visibility can vary, so label evidence limits.
 
 ### Remarketing and customer acquisition
 

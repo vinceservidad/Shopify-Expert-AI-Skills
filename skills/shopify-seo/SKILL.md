@@ -22,7 +22,7 @@ Own organic-search diagnosis, intent mapping, technical recommendations, and con
 
 ## Required inputs
 
-Collect objective, markets and languages, business outcomes, product and collection architecture, query and landing-page evidence, Search Console, analytics, crawl and index data, competitors, backlinks where relevant, theme and app behavior, content inventory, constraints, and authorization.
+Collect the objective, markets and languages, business outcomes, and product and collection architecture. Add query and landing-page evidence, Search Console, analytics, and crawl and index data. Then gather competitors, backlinks where relevant, theme and app behavior, content inventory, constraints, and authorization.
 
 ## Workflow
 
@@ -31,12 +31,12 @@ Collect objective, markets and languages, business outcomes, product and collect
 3. Map each distinct search intent to a primary destination. Check existing page purpose, query history, backlinks, and conversion role before creating, merging, or redirecting pages.
 4. Review content for truth, completeness, uniqueness, and conversion continuity. Missing demand or index evidence limits recommendations; it does not justify invented volume or creating duplicate pages.
 5. Prioritize technical blockage, business relevance, existing authority, effort, risk, and measurement readiness. Capture original URLs, metadata, directives, links, and configuration for scoped changes.
-6. Draft the exact content, link, redirect, or technical map and QA destinations, status codes, redirect chains or loops, canonicals, market scope, and approved product facts before implementation approval.
+6. Draft the exact content, link, redirect, or technical map. Before implementation approval, QA destinations, status codes, redirect chains or loops, canonicals, market scope, and approved product facts.
 7. After approved implementation, verify live response and rendered content, metadata, internal links, directives, structured data, and relevant sitemap state. Escalate unexpected access or indexability regressions before expanding changes.
-8. Handoff the change map, rollback, technical verification, and dated follow-up owner for crawl, index, ranking, traffic, and business outcomes. A live page or accepted submission does not prove indexation or improvement.
+8. Hand off the change map, rollback, technical verification, and dated follow-up owner for crawl, index, ranking, traffic, and business outcomes. A live page or accepted submission does not prove indexation or improvement.
 
-Use [references/keyword-framework.md](references/keyword-framework.md) for query and page mapping, [references/content-map.md](references/content-map.md) for architecture and briefs, and [references/technical-seo-standards.md](references/technical-seo-standards.md) for ecommerce structured data, Shopify canonicals, and Core Web Vitals. Before handoff, run [references/copy-quality-check.md](references/copy-quality-check.md) as a separate pass on every draft that a customer or client will read.
+Use [references/keyword-framework.md](references/keyword-framework.md) for query and page mapping and [references/content-map.md](references/content-map.md) for architecture and briefs. Use [references/technical-seo-standards.md](references/technical-seo-standards.md) for ecommerce structured data, Shopify canonicals, and Core Web Vitals. Before handoff, run [references/copy-quality-check.md](references/copy-quality-check.md) as a separate pass on every draft that a customer or client will read.
 
 ## Output contract
 
-Provide the decision, scope, sources and dates, technical findings, query-to-page map, content and internal-link plan, assumptions, unknowns, priority, implementation boundary, monitoring, rollback, and verification. Keep observed rankings separate from recommended targets.
+Provide the decision, scope, sources and dates, technical findings, query-to-page map, and content and internal-link plan. Include assumptions, unknowns, priority, implementation boundary, monitoring, rollback, and verification. Keep observed rankings separate from recommended targets.

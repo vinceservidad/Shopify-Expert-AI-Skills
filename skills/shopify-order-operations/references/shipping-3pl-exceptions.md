@@ -4,7 +4,7 @@ Official starting points:
 - <https://help.shopify.com/en/manual/shipping/setting-up-and-managing-your-shipping/shipping-profiles> (Shipping profiles)
 - <https://help.shopify.com/en/manual/fulfillment/fulfilling-orders> (Fulfilling orders)
 
-Use this playbook when auditing checkout shipping errors, free-shipping thresholds, dimensional weight surcharges, or stuck 3PL / dropshipping / supplier fulfillment orders. Confirm live store shipping profiles and fulfillment-service settings before proposing changes.
+Use this playbook when you audit checkout shipping errors, free-shipping thresholds, dimensional weight surcharges, or stuck 3PL / dropshipping / supplier fulfillment orders. Confirm live store shipping profiles and fulfillment-service settings before proposing changes.
 
 ## 1. Shipping profile & checkout rate audit
 
@@ -13,8 +13,8 @@ When shoppers report *"Shipping not available for the selected address"* or unex
 1. **Product → Shipping Profile**: Check whether the product sits in the General profile or a Custom shipping profile. Every product must belong to a profile with rates for the customer's shipping zone.
 2. **Profile → Fulfillment Location**: Confirm the stocked location has online fulfillment enabled (`Fulfill online orders from this location`) and is attached to the same shipping profile.
 3. **Combined-profile rate summing**: If a cart contains one item from Profile A and one item from Profile B, Shopify adds the two shipping rates together at checkout unless overlapping rate names/rules are designed intentionally. Check multi-profile carts explicitly.
-4. **Weight & package dimensions**: Missing product variant weights (`0.0 lb/kg`) or oversized default box dimensions break carrier-calculated rates (USPS, UPS, FedEx, DHL) and cause surprise carrier dimensional-weight adjustments on invoices.
-5. **Free-shipping threshold math**: Verify whether the store's free-shipping threshold sits above current median order value + contribution margin floor, and confirm whether it triggers on pre-discount or post-discount cart subtotal.
+4. **Weight & package dimensions**: Missing product variant weights (`0.0 lb/kg`) or oversized default box dimensions break carrier-calculated rates (USPS, UPS, FedEx, DHL). They also cause surprise dimensional-weight adjustments on carrier invoices.
+5. **Free-shipping threshold math**: Check whether the store's free-shipping threshold sits above the current median order value + contribution margin floor. Also confirm whether it triggers on the pre-discount or post-discount cart subtotal.
 
 ## 2. 3PL, dropshipping & supplier fulfillment exceptions
 
@@ -35,4 +35,4 @@ When shoppers report *"Shipping not available for the selected address"* or unex
    - a multi-profile cart (if custom profiles exist),
    - an international market address (if selling cross-border),
    - a heavy/oversized SKU to verify carrier-calculated weight and box logic.
-4. Confirm any 3PL cancellation in writing/portal status before reassigning an order to another warehouse so two parcels are never shipped.
+4. Confirm any 3PL cancellation in writing or in the portal status before you reassign an order to another warehouse, so two parcels never ship.

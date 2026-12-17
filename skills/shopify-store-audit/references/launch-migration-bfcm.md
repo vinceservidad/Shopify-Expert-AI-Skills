@@ -9,18 +9,18 @@ Use this playbook for three high-stakes VA assignments: new store pre-launch QA,
 ## 1. Pre-launch QA checklist (new store or redesign)
 
 - **Domain, SSL & password**: Primary domain connected and set as canonical (`https://`), SSL active (no mixed-content warnings), storefront password removal scheduled only after QA passes.
-- **Payments & live test order**: Payment provider active, accelerated checkouts (Shop Pay, Apple Pay, PayPal) verified, payment capture mode confirmed (automatic vs. manual), and at least one controlled test order placed and refunded/canceled (or tested with Bogus Gateway before launch) checking confirmation email, tax, and shipping.
+- **Payments & live test order**: Payment provider active, accelerated checkouts (Shop Pay, Apple Pay, PayPal) verified, payment capture mode confirmed (automatic vs. manual). At least one controlled test order placed and refunded/canceled (or tested with Bogus Gateway before launch), with confirmation email, tax, and shipping checked.
 - **Shipping & taxes**: Domestic and international shipping zones tested across real addresses; tax registration settings confirmed by merchant/accountant (never give tax or legal advice; verify the merchant's documented settings).
 - **Legal & trust pages**: Refund/return policy, shipping policy, privacy policy, terms of service, and real contact details linked in footer and checkout policies (`Settings → Policies`).
-- **Email authentication**: Sender email uses the store's own domain (not `@gmail.com`) with valid SPF, DKIM, and DMARC DNS records verified in Shopify Admin (`Settings → Notifications`) and ESP (e.g., Klaviyo) so order confirmations do not hit spam.
+- **Email authentication**: Sender email uses the store's own domain (not `@gmail.com`). Valid SPF, DKIM, and DMARC DNS records are verified in Shopify Admin (`Settings → Notifications`) and the ESP (e.g., Klaviyo) so order confirmations do not hit spam.
 - **Tracking & SEO**: `robots.txt` / sitemap accessible after password removal, GA4 + Google & YouTube channel + Meta channel connected via Web Pixels (no duplicate firing), favicon and social share preview image verified.
-- **Mobile buyer flow**: Test homepage → collection filter → product variant select → add to cart → cart drawer → checkout on real mobile width (`390px`), verifying zero broken buttons, overlapping chat widgets, or unreadable overlays.
+- **Mobile buyer flow**: Test homepage → collection filter → product variant select → add to cart → cart drawer → checkout on real mobile width (`390px`). Verify there are no broken buttons, overlapping chat widgets, or unreadable overlays.
 
 ## 2. Platform migration QA checklist (WooCommerce / Wix / Magento → Shopify)
 
-1. **301 URL redirect map**: Map every high-traffic legacy product, collection, category, and blog URL (from Google Search Console + Analytics top landing pages) to its exact new Shopify URL (`/products/...`, `/collections/...`, `/pages/...`, `/blogs/...`) before DNS cutover. Verify zero redirect loops and zero mass-redirects to homepage.
+1. **301 URL redirect map**: Map every high-traffic legacy product, collection, category, and blog URL (from Google Search Console + Analytics top landing pages) to its exact new Shopify URL (`/products/...`, `/collections/...`, `/pages/...`, `/blogs/...`) before DNS cutover. Verify zero redirect loops and zero mass-redirects to the homepage.
 2. **Catalog & variant parity**: Spot-check titles, SKUs, barcodes/GTINs, prices, compare-at prices, weights, inventory quantities, images, alt text, SEO meta titles/descriptions, and active vs. draft status.
-3. **Customer & order history**: Confirm migrated customer accounts know how to activate/sign in (Customer Accounts vs. legacy accounts; passwords do not migrate), and verify historical order counts/totals if used for VIP segments.
+3. **Customer & order history**: Confirm migrated customers know how to activate/sign in (Customer Accounts vs. legacy accounts; passwords do not migrate). Verify historical order counts/totals if used for VIP segments.
 4. **Subscriptions & gift cards**: Verify active subscriber payment tokens and remaining gift-card balances migrated cleanly with the subscription app provider before turning off the legacy store.
 5. **Post-cutover 48-hour watch**: Monitor 404 logs, Google Search Console crawl errors, live checkout conversion, payment gateway settlements, and ad landing URLs (Google Shopping / Meta catalog feeds update to new URLs).
 

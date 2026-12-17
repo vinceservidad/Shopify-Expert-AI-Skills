@@ -26,8 +26,8 @@ Use these verified FTC and W3C standards when auditing or drafting social proof,
 
 Audit the live or staged product template on a small mobile viewport (such as 375px wide) before approving layout or copy changes.
 
-- **Above-the-fold clarity:** Confirm the visitor immediately sees the main product image, title, price (plus recurring frequency for subscriptions), and a clear path to variant selection and the primary add-to-cart action without popups blocking the screen.
+- **Above-the-fold clarity:** Confirm the visitor immediately sees the main product image, title, and price (plus recurring frequency for subscriptions). They should also see a clear path to variant selection and the primary add-to-cart action, with no popups blocking the screen.
 - **Sticky bar and widget collisions:** Scroll the full page to verify that sticky add-to-cart bars, chat bubbles, cookie banners, and review badges do not cover variant controls, pricing, or checkout buttons.
-- **Variant and inventory clarity:** Confirm active variant selections use clear visual indicators rather than color alone, sold-out options show availability before clicking add to cart, and selecting a variant updates price, image, and stock status immediately.
-- **Tap targets and keyboard access:** Check that variant swatches, quantity steppers, gallery thumbnails, and accordion toggles meet WCAG 2.2 Level AA minimum target size (`24 x 24 CSS pixels` or equivalent spacing) and remain usable via keyboard and screen readers.
+- **Variant and inventory clarity:** Confirm active variant selections use clear visual indicators rather than color alone. Check that sold-out options show availability before the shopper clicks add to cart, and that selecting a variant updates price, image, and stock status immediately.
+- **Tap targets and keyboard access:** Check that variant swatches, quantity steppers, gallery thumbnails, and accordion toggles meet WCAG 2.2 Level AA minimum target size (`24 x 24 CSS pixels` or equivalent spacing). Check that they also remain usable via keyboard and screen readers.
 - **Visible purchase terms:** Use accordions for secondary specs or care guides, but keep pricing, recurring billing terms, safety warnings, and core shipping or return terms directly visible without hidden clicks.

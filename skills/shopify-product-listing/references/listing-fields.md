@@ -34,7 +34,7 @@ media:
 availability:
 ```
 
-Do not recycle a SKU or barcode without authoritative confirmation. Do not merge or reorder options casually because variant identity, links, apps, inventory, feeds, and orders can depend on them.
+Do not recycle a SKU or barcode without authoritative confirmation. Do not merge or reorder options casually. Variant identity, links, apps, inventory, feeds, and orders can depend on them.
 
 ## Search and channels
 

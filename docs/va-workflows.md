@@ -20,7 +20,7 @@ These workflows are in `main`. To get the source files, [download the main sourc
 ## Use a workflow in an ordinary chat
 
 1. Open the owner guide's `SKILL.md` and the linked workflow reference above. Attach both files to ChatGPT or Claude, along with any other references the owner guide requires. If `.md` uploads are rejected, attach `.txt` copies or paste the text.
-2. Provide only the client files and facts needed for the job. Keep your client brief in the chat or project files, with its approval/version date. Do not include passwords, keys, payment details or unnecessary personal customer information.
+2. Provide only the client files and facts the job needs. Keep your client brief in the chat or project files, with its approval/version date. Do not include passwords, keys, payment details or unnecessary personal customer information.
 3. Copy the matching request from the [prompt library](prompt-library.md#practical-va-jobs). Name the store, products, locations or workday being checked.
 4. Review the result against the approved sources. Resolve missing facts with the owner. Record whether work is drafted, saved, published, verified, blocked or still unverified.
 
@@ -78,9 +78,9 @@ Use `list_shopify_va_workflows` for each job's allowed optional names. Invalid w
 
 ## Review and hand off approved changes
 
-Our connector is read-only. A workflow may prepare proposed changes for a separate editing connection that supports them, but the workflow cannot grant editing permission. Confirm the exact target and the owner's approval before using that connection.
+The connector is read-only. A workflow may prepare proposed changes for a separate editing connection that supports them, but the workflow cannot grant editing permission. Confirm the exact target and the owner's approval before using that connection.
 
-After an approved edit, check the saved record in the correct store and any affected storefront result. Include successful evidence in the handover. If an edit fails or cannot be verified, record that state and the next action. A customer reply remains a draft until separate evidence confirms it was sent; an approved refund is not an issued refund.
+After an approved edit, check the saved record in the correct store and any affected storefront result. Include successful evidence in the handover. If an edit fails or cannot be verified, record that state and the next action. A customer reply remains a draft until separate evidence confirms it was sent. An approved refund is not an issued refund.
 
 These jobs run when requested. They create no schedules, background monitoring or automatic stock thresholds. Escalation rules come from the client.
 

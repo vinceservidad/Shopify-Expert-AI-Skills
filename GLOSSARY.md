@@ -1,6 +1,6 @@
 # Glossary
 
-This file is the canonical terminology contract for every skill.
+This file is the canonical source of terms for every skill.
 
 ## Commercial outcomes
 
@@ -25,7 +25,7 @@ Attributed conversion value divided by ad spend within a named platform, attribu
 ## Measurement
 
 **Primary conversion action**
-The Google Ads action-optimization setting that indicates which conversion actions are used for bidding and reporting in the Conversions column.
+The Google Ads action-optimization setting that marks which conversion actions Google Ads uses for bidding and reporting in the Conversions column.
 
 **Conversion definition**
 The exact event, value rule, counting method, deduplication behavior, attribution setting, and inclusion status used by a measurement system.
@@ -37,7 +37,7 @@ A difference caused by platforms assigning credit under different identity, wind
 Missing, duplicated, malformed, delayed, or incorrectly valued event collection.
 
 **Business-performance change**
-A real change in orders, customers, realized revenue, profit, retention, or another business outcome. It must not be inferred from one platform metric alone when stronger evidence exists.
+A real change in orders, customers, realized revenue, profit, retention, or another business outcome. Do not infer it from one platform metric alone when stronger evidence exists.
 
 ## Evidence states
 
@@ -65,7 +65,7 @@ Prepared but not persisted in the target system.
 Persisted in a system but not necessarily active or public.
 
 **Published**
-Released through a platform control. This still may require processing or propagation.
+Released through a platform control. It may still require processing or propagation.
 
 **Live**
 Served or active in the target environment.

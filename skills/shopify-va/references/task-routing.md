@@ -59,12 +59,12 @@ Start at the earliest unresolved stage that can materially change the requested 
 
 ## Role boundary
 
-The lifecycle is designed for merchants, freelancers, agencies, VAs, developers, marketers, and store operators, but role changes authority:
+The lifecycle works for merchants, freelancers, agencies, VAs, developers, marketers, and store operators, but authority depends on the role:
 
 - A **merchant/client/accountable owner** approves material business tradeoffs and live scope.
 - A **freelancer/agency/specialist** may diagnose, plan, implement, and verify only inside the agreed engagement and permissions.
 - A **Shopify VA** can execute a defined procedure and flag exceptions. Expert or owner judgment is still required for unsupported assumptions, commercial tradeoffs, policy exceptions, legal judgment, irreversible actions, or changes beyond the VA's approved role.
-- A **developer** owns technical implementation only within the approved technical scope; technical access does not imply commercial or publishing authority.
+- A **developer** owns technical implementation only within the approved technical scope. Technical access does not imply commercial or publishing authority.
 
 Do not disguise expert judgment as a routine checklist item, and do not promote a broad engagement into universal store permission.
 

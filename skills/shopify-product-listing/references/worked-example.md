@@ -28,7 +28,7 @@ Use the [approved source fixture](../assets/worked-example/input.json) and [expe
 
 **Proposed status:** Draft. **Proposed sales channels:** None. **Actual state:** Not saved.
 
-A sparse source sheet should produce restrained copy, not invented outcomes. The draft excludes claims about durability, washing safety, origin, certifications, and heat retention because the source does not establish them. Prices map to the correct variants rather than being presented as one universal product price.
+A sparse source sheet should produce restrained copy, not invented outcomes. The draft excludes claims about durability, washing safety, origin, certifications, and heat retention because the source does not establish them. Each price maps to the correct variant instead of appearing as one universal product price.
 
 ## Gaps and handoff
 

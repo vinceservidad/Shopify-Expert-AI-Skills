@@ -272,7 +272,7 @@ export const FAQ_ITEMS: readonly { question: string; answer: string }[] = [
   {
     question: 'Are these Shopify skills free?',
     answer:
-      'Yes. All 19 skills are open source under the MIT license, and you can read every file on GitHub before installing. No account or credit card is needed.',
+      'Yes. All 19 skills are open source under the MIT license, and you can read every file on GitHub before installing. You don\'t need an account or credit card.',
   },
   {
     question: 'Which AI apps work with Shopify VA Skills?',
@@ -282,7 +282,7 @@ export const FAQ_ITEMS: readonly { question: string; answer: string }[] = [
   {
     question: 'Do I need to connect my live Shopify store?',
     answer:
-      'No. Paste product specs, CSV exports, support tickets, or ad reports into the chat, and the skills work directly from that. The read-only live store connection is optional.',
+      'No. Paste product specs, CSV exports, support tickets, or ad reports into the chat, and the skills work from that. The read-only live store connection is optional.',
   },
   {
     question: 'Can these skills change my store, prices, or orders?',
@@ -694,7 +694,7 @@ export function renderProductPage(config: PublicPageConfig = {}): string {
       <div class="shell">
         <div class="section-head">
           <h2 id="skills-heading">All ${SKILL_COUNT} Shopify skills</h2>
-          <p>Copy a starter prompt right from the list, or open any skill to read its full instructions.</p>
+          <p>Copy a starter prompt from the list, or open any skill to read its full instructions.</p>
         </div>
         ${skillCatalogSection(config)}
       </div>
@@ -774,7 +774,7 @@ export function renderHelpPage(config: PublicPageConfig = {}): string {
       <div class="doc-head">
         ${breadcrumbNav(config, 'setup')}
         <h1>How to set up Shopify AI skills and the MCP server</h1>
-        <p>Connect all ${SKILL_COUNT} Shopify AI skills through the Shopify MCP server or CLI for Shopify VA work, with no account or store access needed.</p>
+        <p>Connect all ${SKILL_COUNT} Shopify AI skills through the Shopify MCP server or CLI for Shopify VA work. You don't need an account or store access.</p>
         <nav class="doc-jump" aria-label="On this page"><a href="#quick-start">Four steps</a><a href="#install-help">All ways to connect</a><a href="#store-connection">Live store data</a><a href="#fix-issues">Fix common issues</a><a href="#contact">Contact</a></nav>
       </div>
       <section id="quick-start">
@@ -823,7 +823,7 @@ export function renderHelpPage(config: PublicPageConfig = {}): string {
           <dt>OpenAI Codex plugin</dt>
           <dd><p>Run these two commands in order.</p>${cmdRow(CODEX_MARKETPLACE_CMD, 'Codex marketplace command')}${cmdRow(CODEX_PLUGIN_CMD, 'Codex plugin command')}<p>${plugin ? `You can also download <a href="${escape(plugin)}">the skills-only plugin file</a>.` : `You can also browse <a href="${RELEASE_TAG_URL}">Release ${RELEASE_VERSION}</a>.`}</p></dd>
           <dt>Claude web or desktop (Skills ZIP)</dt>
-          <dd><p>Download <a href="${STARTER_SKILL_ZIP_URL}"><code>shopify-va.zip</code></a> or <a href="${PRODUCT_LISTING_ZIP_URL}"><code>shopify-product-listing.zip</code></a> from <a href="${RELEASE_TAG_URL}">Release ${RELEASE_VERSION}</a>. Upload the ZIP without unzipping it under Customize → Skills, then turn it on. The Anthropic Plugin Directory listing is under review.</p></dd>
+          <dd><p>Download <a href="${STARTER_SKILL_ZIP_URL}"><code>shopify-va.zip</code></a> or <a href="${PRODUCT_LISTING_ZIP_URL}"><code>shopify-product-listing.zip</code></a> from <a href="${RELEASE_TAG_URL}">Release ${RELEASE_VERSION}</a>. Under Customize → Skills, upload the ZIP without unzipping it, then turn it on. The Anthropic Plugin Directory listing is under review.</p></dd>
           <dt>ChatGPT Projects (manual setup)</dt>
           <dd><p>Download and unzip a skill ZIP from <a href="${RELEASE_TAG_URL}">${RELEASE_VERSION}</a>, paste the text of <code>SKILL.md</code> into Project instructions, and upload the files from <code>references/</code> as project files.</p></dd>
         </dl>
@@ -992,7 +992,7 @@ const SKILL_DESCRIPTIONS: Readonly<Record<string, string>> = {
   'shopify-analytics':
     'Break down Shopify net sales, refunds, AOV, and ad spend, and reconcile Shopify Analytics with GA4 and ad platforms for clear weekly reports.',
   'shopify-theme-development':
-    'Plan and build scoped Shopify Liquid theme edits, JSON templates, Checkout UI extensions, and Web Pixels safely on a duplicate theme first.',
+    'Plan and build scoped Shopify Liquid theme edits, JSON templates, Checkout UI extensions, and Web Pixels on a duplicate theme first.',
 };
 
 type ReferenceMeta = { title: string; description: string };
@@ -1082,7 +1082,7 @@ const REFERENCE_META: Readonly<Record<string, ReferenceMeta>> = {
   'shopify-creative-strategy/testing-framework': {
     title: 'Shopify Ad Creative Testing Framework',
     description:
-      'Plan and log Shopify ad creative tests across concept, hook, format, creator, and landing page so you isolate what actually moved results.',
+      'Plan and log Shopify ad creative tests across concept, hook, format, creator, and landing page so you can tell which change moved results.',
   },
 
   // Conversion Rate (CRO)
@@ -1123,7 +1123,7 @@ const REFERENCE_META: Readonly<Record<string, ReferenceMeta>> = {
   'shopify-flow-automation/automation-patterns': {
     title: 'Shopify Flow Automation Design Patterns',
     description:
-      'Structure Shopify Flow triggers, conditions, idempotency checks, error handling, and staged rollouts so automations run cleanly without duplicates.',
+      'Structure Shopify Flow triggers, conditions, idempotency checks, error handling, and staged rollouts so automations run without duplicates.',
   },
   'shopify-flow-automation/examples': {
     title: 'Shopify Flow Specification Examples | Marketing Skills',
@@ -1263,7 +1263,7 @@ const REFERENCE_META: Readonly<Record<string, ReferenceMeta>> = {
   'shopify-product-listing/taxonomy-compliance': {
     title: 'Shopify Product Taxonomy, GTIN & GPSR Guide',
     description:
-      'Set Shopify Standard Product Taxonomy, Category Metafields, GTIN and MPN identifiers, HS codes, and EU GPSR safety fields cleanly.',
+      'Set Shopify Standard Product Taxonomy, Category Metafields, GTIN and MPN identifiers, HS codes, and EU GPSR safety fields for each product.',
   },
   'shopify-product-listing/worked-example': {
     title: 'Shopify Truthful Product Draft Worked Example',
@@ -1346,7 +1346,7 @@ const REFERENCE_META: Readonly<Record<string, ReferenceMeta>> = {
   'shopify-store-audit/worked-example': {
     title: 'Shopify Limited Store Audit Worked Example',
     description:
-      'Worked example showing how to check denominator math and prioritize fixes accurately when a Shopify store audit only has partial data.',
+      'Worked example showing how to check denominator math and prioritize fixes accurately when a Shopify store audit has only partial data.',
   },
 
   // Customer Support
@@ -1363,7 +1363,7 @@ const REFERENCE_META: Readonly<Record<string, ReferenceMeta>> = {
   'shopify-support/privacy-requests': {
     title: 'Shopify Customer Data & Privacy Request Guide',
     description:
-      'Process Shopify customer data access and erasure requests safely with identity checks, Admin privacy tools, and clear legal stop gates.',
+      'Process Shopify customer data access and erasure requests with identity checks, Admin privacy tools, and clear legal stop gates.',
   },
   'shopify-support/response-guidelines': {
     title: 'Shopify Support Response & Subscription Guidelines',
@@ -1810,7 +1810,7 @@ Last updated: ${SKILL_DOCS_UPDATED}. This file holds the full text of all ${SKIL
 
 ## Setup
 
-Free under the MIT license; no account or store access is needed to start.
+Free under the MIT license. You don't need an account or store access to start.
 
 ### 1. Connect your AI app
 
@@ -1844,5 +1844,5 @@ ${skills}
 
 export function renderAppHome(config: AppHomeConfig): string {
   const workflows = WORKFLOWS.map(workflow => `<details class="workflow"><summary>${escape(workflow.title)}</summary><p>${escape(workflow.purpose)}</p><p><strong>Have ready:</strong> ${escape(workflow.required_inputs.map(input => input.replaceAll('_', ' ')).join(', '))}.</p><ol>${workflow.steps.map(step => `<li>${escape(step)}</li>`).join('')}</ol><p><strong>Expected result:</strong> ${escape(workflow.output_sections.join(', '))}.</p><ul>${workflow.qa.map(item => `<li>${escape(item)}</li>`).join('')}</ul><p><a href="${sourceFile(`skills/${workflow.owner_skill}/${workflow.reference}`)}" target="_blank" rel="noopener noreferrer">Open the full guide and template</a></p></details>`).join('');
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="shopify-api-key" content="${escape(config.clientId)}"><title>Marketing Skills VA Toolkit</title><script src="https://cdn.shopify.com/shopifycloud/app-bridge.js"></script><script src="https://cdn.shopify.com/shopifycloud/polaris-1.1.js"></script><link rel="stylesheet" href="${assetUrl('/assets/public.css')}"><script src="${assetUrl('/assets/app-home.js')}" defer></script></head><body class="app-home"><a class="skip-link" href="#app-main">Skip to content</a><main id="app-main"><s-page heading="Marketing Skills VA Toolkit"><s-section heading="Your store connection"><p id="session-status" role="status" aria-live="polite">Checking your Shopify session…</p><p>Free, read-only tools and task guides. This connection cannot edit your store, send customer replies, or issue refunds.</p><div class="actions"><s-button id="retry-session">Check session again</s-button></div></s-section><div id="authenticated-content" hidden><s-section heading="Extra read permissions"><p>Sales reports, discounts, theme files and customer totals use four optional read permissions: <code>read_reports</code>, <code>read_discounts</code>, <code>read_themes</code> and <code>read_customers</code>. They stay off until the store owner grants them here. With them, the app still cannot change anything, and customer access returns totals only, never names or emails.</p><p id="optional-scopes-status" role="status"></p><s-button id="request-optional-scopes" disabled>Grant extra read permissions</s-button></s-section><s-section heading="Choose a VA job"><p>Use these instructions with your client's approved facts in ChatGPT or Claude. Client documents stay in that chat or project. The app does not run an AI task or certify expertise.</p>${workflows}</s-section><s-section heading="Check store information"><p>Read one page at a time. Check the store, read time, and page coverage before using the result. These checks cannot change any store record.</p><form id="product-search" class="search-form"><label for="product-query">Product search <span class="muted">(optional)</span></label><input id="product-query" name="query" maxlength="500" autocomplete="off"><div class="actions"><s-button id="read-shop" type="button">Check store identity</s-button><s-button id="read-products" type="button">View products</s-button><s-button id="read-orders" type="button">View recent orders</s-button></div></form><p id="evidence-status" role="status" aria-live="polite">Choose a check to read current data.</p><div id="evidence-result" class="evidence-result"></div><s-button id="next-page" hidden>Read next page</s-button></s-section><s-section heading="Approve an AI connection"><p id="owner-guidance">The store owner must review and approve each connection.</p><form id="pairing-form"><label for="pairing-code">Connection request code</label><input id="pairing-code" name="pairing_code" maxlength="128" autocomplete="off" spellcheck="false" aria-describedby="pairing-help"><p id="pairing-help" class="muted">Copy this code from the original ChatGPT or Claude sign-in tab. Only approve a request you recognize.</p><s-button id="inspect-pairing" type="button" disabled>Review request</s-button></form><p id="pairing-status" role="status" aria-live="polite"></p><div id="pairing-review" hidden><dl id="pairing-facts"></dl><p>Approving gives read-only access to the store shown above. It does not allow store edits.</p><s-button id="approve-pairing" variant="primary" disabled>Approve this connection</s-button><s-button id="cancel-pairing">Cancel review</s-button></div></s-section><s-section heading="Approved AI connections"><p>Disconnecting stops future access for that app. Existing chats in your AI app stay untouched.</p><s-button id="refresh-connections">Refresh connections</s-button><p id="connections-status" role="status" aria-live="polite"></p><div id="connections-list"></div></s-section></div><s-section heading="Help"><p>First time using the guides? <a href="/help" target="_blank" rel="noopener noreferrer">Open the first-task walkthrough</a>. <a href="/privacy" target="_blank" rel="noopener noreferrer">Read the privacy notice</a>.</p><p>Missing facts, policies, and stock thresholds need an owner decision. Nothing runs in the background or on a schedule.</p></s-section></s-page></main></body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="shopify-api-key" content="${escape(config.clientId)}"><title>Marketing Skills VA Toolkit</title><script src="https://cdn.shopify.com/shopifycloud/app-bridge.js"></script><script src="https://cdn.shopify.com/shopifycloud/polaris-1.1.js"></script><link rel="stylesheet" href="${assetUrl('/assets/public.css')}"><script src="${assetUrl('/assets/app-home.js')}" defer></script></head><body class="app-home"><a class="skip-link" href="#app-main">Skip to content</a><main id="app-main"><s-page heading="Marketing Skills VA Toolkit"><s-section heading="Your store connection"><p id="session-status" role="status" aria-live="polite">Checking your Shopify session…</p><p>Free, read-only tools and task guides. This connection cannot edit your store, send customer replies, or issue refunds.</p><div class="actions"><s-button id="retry-session">Check session again</s-button></div></s-section><div id="authenticated-content" hidden><s-section heading="Extra read permissions"><p>Sales reports, discounts, theme files and customer totals use four optional read permissions: <code>read_reports</code>, <code>read_discounts</code>, <code>read_themes</code> and <code>read_customers</code>. They stay off until the store owner grants them here. With them, the app still cannot change anything, and customer access returns totals only, never names or emails.</p><p id="optional-scopes-status" role="status"></p><s-button id="request-optional-scopes" disabled>Grant extra read permissions</s-button></s-section><s-section heading="Choose a VA job"><p>Use these instructions with your client's approved facts in ChatGPT or Claude. Client documents stay in that chat or project. The app does not run an AI task or certify expertise.</p>${workflows}</s-section><s-section heading="Check store information"><p>Read one page at a time. Check the store, read time, and page coverage before using the result. These checks cannot change any store record.</p><form id="product-search" class="search-form"><label for="product-query">Product search <span class="muted">(optional)</span></label><input id="product-query" name="query" maxlength="500" autocomplete="off"><div class="actions"><s-button id="read-shop" type="button">Check store identity</s-button><s-button id="read-products" type="button">View products</s-button><s-button id="read-orders" type="button">View recent orders</s-button></div></form><p id="evidence-status" role="status" aria-live="polite">Choose a check to read current data.</p><div id="evidence-result" class="evidence-result"></div><s-button id="next-page" hidden>Read next page</s-button></s-section><s-section heading="Approve an AI connection"><p id="owner-guidance">The store owner must review and approve each connection.</p><form id="pairing-form"><label for="pairing-code">Connection request code</label><input id="pairing-code" name="pairing_code" maxlength="128" autocomplete="off" spellcheck="false" aria-describedby="pairing-help"><p id="pairing-help" class="muted">Copy this code from the original ChatGPT or Claude sign-in tab. Approve only a request you recognize.</p><s-button id="inspect-pairing" type="button" disabled>Review request</s-button></form><p id="pairing-status" role="status" aria-live="polite"></p><div id="pairing-review" hidden><dl id="pairing-facts"></dl><p>Approving gives read-only access to the store shown above. It does not allow store edits.</p><s-button id="approve-pairing" variant="primary" disabled>Approve this connection</s-button><s-button id="cancel-pairing">Cancel review</s-button></div></s-section><s-section heading="Approved AI connections"><p>Disconnecting stops future access for that app. Existing chats in your AI app stay untouched.</p><s-button id="refresh-connections">Refresh connections</s-button><p id="connections-status" role="status" aria-live="polite"></p><div id="connections-list"></div></s-section></div><s-section heading="Help"><p>First time using the guides? <a href="/help" target="_blank" rel="noopener noreferrer">Open the first-task walkthrough</a>. <a href="/privacy" target="_blank" rel="noopener noreferrer">Read the privacy notice</a>.</p><p>Missing facts, policies, and stock thresholds need an owner decision. Nothing runs in the background or on a schedule.</p></s-section></s-page></main></body></html>`;
 }

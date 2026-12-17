@@ -28,7 +28,7 @@ Use current official documentation for exact limits and schema behavior.
 - Escape or render content according to its source and intended markup.
 - Avoid repeated expensive loops and duplicated queries in hot templates.
 - Load scripts and media only where needed.
-- Keep JavaScript enhancements resilient when JavaScript fails or loads late where practical.
+- Where practical, keep JavaScript enhancements working when JavaScript fails or loads late.
 - Preserve app blocks, dynamic sources, editor behavior, and localization.
 - Do not edit merchant-authored custom CSS or configuration without explicit scope.
 
@@ -62,7 +62,7 @@ Define source of truth, initialization, teardown, editor events, variant changes
 Shopify's [high-variant guide](https://shopify.dev/docs/storefronts/themes/product-merchandising/variants/support-high-variant-products), checked December 10, 2026, documents a 250-variant cap on Liquid `product.variants`.
 
 - Audit loops and serialized product data for assumptions that all variants are present.
-- Use `product.options_with_values`, `product_option_value`, and deferred section rendering for option selection where compatible with the existing theme.
+- Use `product.options_with_values`, `product_option_value`, and deferred section rendering for option selection where the existing theme allows it.
 - An `option_values` combination without a variant can yield null selected-variant objects. Clear stale form IDs and disable purchasing in that state.
 - For combined listings, update the sibling product's content as well as its options.
 

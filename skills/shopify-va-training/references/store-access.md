@@ -75,6 +75,6 @@ When the engagement ends:
 Collaborator access not counting toward the staff limit and the 90-day
 inactivity expiry come from Shopify's developer documentation on
 collaborations, reviewed Nov 17 2026. Plan staff limits, role names, and admin
-menu paths change; confirm them in the Shopify Help Center for the store in
+menu paths change. Confirm them in the Shopify Help Center for the store in
 front of you. See the repository's `PLATFORM-CURRENCY.md` entry for the review
 record.

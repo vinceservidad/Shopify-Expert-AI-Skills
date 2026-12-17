@@ -50,4 +50,4 @@ Track template, canonical, index directive, status code, internal-link depth, si
 
 ## Release verification
 
-After approved publication, verify the canonical live page, rendered metadata and content, status and redirect behavior, internal links, structured data validity, sitemap inclusion when appropriate, and Search Console discovery or index state over time. Publication does not guarantee crawling, indexation, ranking, traffic, or revenue.
+After approved publication, verify the canonical live page, rendered metadata and content, status and redirect behavior, and internal links. Also check structured data validity, sitemap inclusion when appropriate, and Search Console discovery or index state over time. Publication does not guarantee crawling, indexation, ranking, traffic, or revenue.

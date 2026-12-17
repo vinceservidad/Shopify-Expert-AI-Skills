@@ -31,12 +31,12 @@ If direct account evidence is unavailable, provide a bounded audit plan or condi
 
 1. Confirm the exact account, campaign scope, requested decision, timezone, currency, reporting period, conversion location, attribution, and permissions.
 2. Reconcile comparable Meta events and attributed values with Shopify or the business ledger. Check collection quality, delayed reporting, and attribution variance separately.
-3. Map campaign, ad set, ad, creative, audience, placement, product, market, and customer-type evidence. Name unavailable breakdowns rather than implying a complete audit.
-4. Localize the constraint across delivery, creative, traffic quality, landing, offer, checkout, availability, retention, or measurement. Review history before blaming the latest change.
+3. Map campaign, ad set, ad, creative, audience, placement, product, market, and customer-type evidence. Name unavailable breakdowns instead of implying a complete audit.
+4. Locate the constraint in delivery, creative, traffic quality, landing, offer, checkout, availability, retention, or measurement. Review history before blaming the latest change.
 5. Apply readiness, named economics, identified constraint, marginal evidence, capacity, guardrail, and authorization gates before scaling. Failed gates lead to a bounded repair or test, not a default budget increase.
 6. Propose the smallest reversible change with exact controls, protected coverage, hypothesis, review date, stop, and rollback. Capture the current settings and check overlapping changes before approved execution.
-7. Use an available write-capable tool only within authorization. Reopen saved settings and inspect publication, processing, delivery, destination, and event states relevant to the change; a saved budget alone is not verified delivery.
-8. Handoff the audit or verified change log, evidence gaps, business-outcome monitoring, rollback trigger, and next owner. Evaluate outcomes after the agreed window without calling platform ROAS realized profit.
+7. Use an available write-capable tool only within authorization. Reopen saved settings and inspect publication, processing, delivery, destination, and event states relevant to the change. A saved budget alone is not verified delivery.
+8. Hand off the audit or verified change log, evidence gaps, business-outcome monitoring, rollback trigger, and next owner. Evaluate outcomes after the agreed window without calling platform ROAS realized profit.
 
 Use [references/campaign-framework.md](references/campaign-framework.md) for audit and diagnosis, [references/optimization-rules.md](references/optimization-rules.md) for decision and scaling gates, and [references/advantage-plus-capi.md](references/advantage-plus-capi.md) for Advantage+ Shopping, Shopify CAPI deduplication, EMQ, and creative diversification. For Meta Experiments, Conversion Lift, bid strategies, catalog feed diagnostics, placement customization, Advantage+ creative audits, Partnership Ads, and Advertising Standards triage, see [references/official-meta-methods.md](references/official-meta-methods.md). Before handoff, run [references/copy-quality-check.md](references/copy-quality-check.md) as a separate pass on every draft that a customer or client will read.
 

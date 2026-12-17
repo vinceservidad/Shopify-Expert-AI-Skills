@@ -35,8 +35,8 @@ Check sources, unknowns, guardrails, and the scoped approval under
 [evidence and authorization](evidence-and-authorization.md).
 
 - A suggested title, short description, and three bullet points.
-- Missing details or questions. Unknown facts should remain unknown.
-- A short checking list before the copy is used.
+- Missing details or questions. Unknown facts stay unknown.
+- A short checklist to run before anyone uses the copy.
 
 Reopen the authoritative target after an approved action. Use the
 [operating checklist](../skills/shopify-va/references/operating-checklists.md)

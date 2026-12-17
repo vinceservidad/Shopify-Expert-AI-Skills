@@ -25,13 +25,13 @@ Use variant ID as the fixture's reviewed unique key. Validate uniqueness in both
 
 Omitting a field from the normalized request means preserve it. `set` names a supplied value. `clear` deliberately removes an optional value and must name the field. A blank or null under `set` is rejected instead of guessed. Never transfer these internal rules to a Shopify CSV without checking that import format's actual semantics.
 
-Product ID, variant ID, handle, SKU, options, and inventory remain identical to the before state. Verify the whole row, not only the intended price. Inventory is not a side effect of a price cleanup.
+Product ID, variant ID, handle, SKU, options, and inventory remain identical to the before state. Verify the whole row, not only the intended price. A price cleanup must not change inventory.
 
 ## Rollback and reconciliation
 
 The expected rollback would restore variant 101's price to £24 and variant 104's compare-at price to £15 if those candidates were later approved and applied. Retain the source export and store/variant identifiers. A rollback plan is not evidence that an operation occurred.
 
-Following an approved pilot, re-query or re-export the same target and match by the reviewed key. Confirm the four-record count, unchanged identifiers/options/inventory, intended values, correct market prices, and relevant feeds. Stop on an unexpected deletion, new variant, publication change, or mismatched value. Do not proceed merely because an import reports success.
+After an approved pilot, re-query or re-export the same target and match by the reviewed key. Confirm the four-record count, unchanged identifiers/options/inventory, intended values, correct market prices, and relevant feeds. Stop on an unexpected deletion, new variant, publication change, or mismatched value. Do not proceed just because an import reports success.
 
 The fixture checker tests duplicate and unknown IDs, blank values, out-of-scope fields, conflicting operations, preserved fields, and reversal of the simulated changes. It does not test a live import.
 

@@ -17,7 +17,7 @@ Optional inputs, required when they affect the guide:
 - `policies`: current shipping, returns, refunds, warranty, support, and other policies needed by the assigned tasks.
 - `escalation_roles`: who owns exceptions, urgency rules, and the approved contact route.
 
-Input names identify available materials; they do not prove the materials are complete, current, or authoritative. Do not request passwords, tokens, customer addresses, or owner credentials. If a policy or role is missing, mark it unresolved and identify the owner decision needed.
+Input names identify available materials. They do not prove the materials are complete, current, or authoritative. Do not request passwords, tokens, customer addresses, or owner credentials. If a policy or role is missing, mark it unresolved and identify the owner decision needed.
 
 ## Procedure
 
@@ -58,7 +58,7 @@ Use a compact task table when several jobs share the same guide:
 - Can a new VA identify the correct store, source, task, and reviewer without guessing?
 - Are market-specific policies and unresolved fields visible?
 - Does each action have an exact scope and required evidence of completion?
-- Are contact routes supplied by the owner, rather than invented or automatically messaged?
+- Did the owner supply each contact route, with none invented or messaged automatically?
 - Does the guide preserve least privilege and avoid storing sensitive credentials?
 
 If a separate editing connection is approved later, the handoff must name its exact target, fields/action, existing authorization, expected saved state, and verification step. Report its result only after observing that state. A failed or unavailable edit remains unresolved.
@@ -67,7 +67,7 @@ If a separate editing connection is approved later, the handoff must name its ex
 
 Synthetic brief: "North Sample Goods, Philippines; VA may draft replies and review ten named products. Tone: warm and concise. Shipping policy absent; catalog owner is the listing reviewer."
 
-Expected judgement: prepare both task instructions, label the shipping policy missing, and keep sending/publishing outside the draft authority. Do not invent a delivery promise or broaden the ten-product scope. Reviewer criterion: all three boundaries appear in the guide and the missing policy has an accountable owner.
+Expected judgment: prepare both task instructions, label the shipping policy missing, and keep sending/publishing outside the draft authority. Do not invent a delivery promise or broaden the ten-product scope. Reviewer criterion: all three boundaries appear in the guide and the missing policy has an accountable owner.
 
 ## Source notes
 

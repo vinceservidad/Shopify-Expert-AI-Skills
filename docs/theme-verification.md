@@ -12,9 +12,9 @@ The teaching theme now runs through Shopify's open-source Ruby Liquid engine bef
 | 19 renderer regressions | Available/sold-out/default states, product form shape, actual source mutations, and rejection of unsupported/missing inputs | Complete theme architecture, all locales, markets, product categories or Shopify compatibility |
 | 17 Chromium checks on Liquid output | The original 12 behaviors, server-rendered sold-out deep links, a fresh rendered section replacement, unique form IDs, escaped supplied titles and a real browser POST captured locally | Shopify editor operation, Shopify cart acceptance or checkout |
 
-The 12 original and 17 Liquid-output browser checks are 29 executions, including 12 deliberately repeated acceptance behaviors across two rendering paths. They are not 29 distinct use cases or independent model trials. Section replacement uses browser DOM replacement and simulated editor lifecycle events; no Shopify theme editor is connected.
+The 12 original and 17 Liquid-output browser checks are 29 executions, including 12 deliberately repeated acceptance behaviors across two rendering paths. They are not 29 distinct use cases or independent model trials. Section replacement uses browser DOM replacement and simulated editor lifecycle events. No Shopify theme editor is connected.
 
-Local verification on September 6, 2026 used Ruby 3.3.12, Liquid 5.13.0, Playwright 1.57.0 and Chromium 143.0.7499.4. All 19 renderer regressions and all 29 browser executions passed. Shopify CLI 4.1.0 Theme Check inspected 5 files and reported no offenses. These observations apply to the synthetic example and the documented local adapters; the `theme` stage of [`scripts/ci.sh`](../scripts/ci.sh) provides repeatable checks for subsequent commits.
+Local verification on September 6, 2026, used Ruby 3.3.12, Liquid 5.13.0, Playwright 1.57.0 and Chromium 143.0.7499.4. All 19 renderer regressions and all 29 browser executions passed. Shopify CLI 4.1.0 Theme Check inspected 5 files and reported no offenses. These observations apply to the synthetic example and the documented local adapters; the `theme` stage of [`scripts/ci.sh`](../scripts/ci.sh) provides repeatable checks for subsequent commits.
 
 ## Reproduce
 
@@ -37,18 +37,18 @@ bundle exec ruby scripts/render_theme_fixture.rb --variant 102
 bundle exec ruby scripts/render_theme_fixture.rb --variant 103 --section-only
 ```
 
-Missing Ruby, gems or Chromium, rejected local browser navigation, and renderer exceptions fail the checks. They are not converted to successful skips. The browser server binds to `127.0.0.1` on an ephemeral port. POST capture only records a synthetic form submission in test-process memory; no Shopify endpoint, credential or merchant data is used.
+Missing Ruby, gems or Chromium, rejected local browser navigation, and renderer exceptions fail the checks. They are not converted to successful skips. The browser server binds to `127.0.0.1` on an ephemeral port. POST capture records only a synthetic form submission in test-process memory. It uses no Shopify endpoint, credential or merchant data.
 
 ## Where authenticity stops
 
-Shopify's official Liquid **core** is used for parsing and rendering, pinned to 5.13.0. The following pieces are repository-authored adapters, not Shopify code:
+The renderer uses Shopify's official Liquid **core**, pinned to 5.13.0, for parsing and rendering. The following pieces are repository-authored adapters, not Shopify code:
 
-- `form`: only the documented product form signature used in this teaching section is supported. Its local output includes the product form action, method, encoding and hidden fields. Browser tests verify what is posted locally. They do not verify what Shopify would accept.
+- `form`: supports only the documented product form signature used in this teaching section. Its local output includes the product form action, method, encoding and hidden fields. Browser tests verify what is posted locally. They do not verify what Shopify would accept.
 - `schema`: parses the section schema as JSON and omits it from rendered output. Theme Check remains the separate Shopify-owned static check.
 - `money`: formats explicit integer GBP minor units for this supplied fixture only. It does not implement presentment currency, exchange rates, rounding, tax or merchant money-format settings.
 - `t`: resolves only supplied English translation keys and rejects missing or non-string values. It does not implement Shopify translation fallbacks or localization services.
 - `asset_url`: maps an existing fixture asset to localhost. It does not emulate the Shopify CDN.
-- Product/request objects, section wrappers, canonical URL and `content_for_header`: supplied local test data. Valid explicit variant IDs and first-available/first fallback are modeled; unknown explicit IDs are rejected because this harness does not establish Shopify's behavior for them.
+- Product/request objects, section wrappers, canonical URL and `content_for_header`: supplied local test data. The adapters model valid explicit variant IDs and first-available/first fallback. They reject unknown explicit IDs because this harness does not establish Shopify's behavior for them.
 
 The renderer uses strict Liquid syntax, missing-variable and missing-filter errors. Unsupported adapter signatures fail closed. This is deliberately narrower than a general Shopify emulator. It still excludes selling plans, bundles, app blocks, variant media, high-variant products and multi-option selection.
 

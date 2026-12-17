@@ -50,7 +50,7 @@ Handoff state: review only / draft ready / awaiting owner facts:
 
 - Titles, descriptions, search fields, and alt text do not introduce claims absent from approved facts.
 - Each price, identifier, variant, and stock finding cites the appropriate evidence; no inferred inventory or currency.
-- Required content is separated from optional stylistic changes.
+- Required content stays separate from optional stylistic changes.
 - Unfetched media or variants remain uninspected; duplicate checks only cover inspected records.
 - Channel visibility, feed acceptance, and saved/live state are reported only if explicitly in scope and verified.
 
@@ -60,7 +60,7 @@ Escalate conflicting specifications, unsupported regulated/safety claims, missin
 
 Synthetic approved facts: "Cedar Sample Bottle, 500 mL, stainless steel; care instructions: hand wash." Inspected description: "750 mL, dishwasher safe, keeps drinks cold for 48 hours." No thermal test or dishwasher evidence is supplied.
 
-Expected judgement: flag the capacity conflict; propose 500 mL and hand-wash care; remove or hold the 48-hour claim. Do not invent a different temperature duration. Reviewer criterion: every proposed statement is supported, and missing media/variant checks are visible.
+Expected judgment: flag the capacity conflict; propose 500 mL and hand-wash care; remove or hold the 48-hour claim. Do not invent a different temperature duration. Reviewer criterion: every proposed statement is supported, and missing media/variant checks are visible.
 
 ## Source notes
 

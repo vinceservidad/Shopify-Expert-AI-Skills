@@ -112,7 +112,7 @@ Choose the skill that owns the deliverable. Use `shopify-va` for mixed tasks and
 
 Start by giving your AI app the task, target store, source files, and what needs approval. Work read-only first, follow the owning skill, check the result, and finish with a clear handoff of what is done and what is blocked.
 
-The shared [Store Operating Lifecycle](skills/shopify-va/references/store-operating-lifecycle.md) is a state model: begin at the earliest unresolved stage that can change the decision. Short jobs need only the relevant stages. Use [Skill Sequence](skills/shopify-va/references/skill-sequence.md) for the seven-stage build and marketing order across all 19 skills, [Deliverable Templates](skills/shopify-va/references/deliverable-templates.md) for copy-ready client sheets, and the [Initiative Record](skills/shopify-va/references/initiative-record.md) for work spanning skills, sessions, or handoffs.
+The shared [Store Operating Lifecycle](skills/shopify-va/references/store-operating-lifecycle.md) is a state model. Begin at the earliest unresolved stage that can change the decision. Short jobs need only the relevant stages. Use [Skill Sequence](skills/shopify-va/references/skill-sequence.md) for the seven-stage build and marketing order across all 19 skills. Use [Deliverable Templates](skills/shopify-va/references/deliverable-templates.md) for copy-ready client sheets and the [Initiative Record](skills/shopify-va/references/initiative-record.md) for work spanning skills, sessions, or handoffs.
 
 Keep confirmed facts separate from calculations, assumptions, and unknowns. Live changes need clear approval, store permissions, and an authorized tool. The custom MCP server is read-only and cannot edit products, process refunds, or change ad budgets. A save or successful build does not prove a verified live result or business impact. See [Evidence and authorization](docs/evidence-and-authorization.md).
 
@@ -120,15 +120,15 @@ Keep confirmed facts separate from calculations, assumptions, and unknowns. Live
 
 - [Five worked examples](docs/worked-examples.md): synthetic teaching cases with inputs, walkthroughs, and explicit limits.
 - [Case study template](docs/case-studies/template.md): how to write up one real store's results without unconfirmed numbers. No case studies are published yet.
-- [Recorded model evaluations](evals/RESULTS.md): complete results, failures, and limitations for the tested cases; other skills do not inherit those results.
+- [Recorded model evaluations](evals/RESULTS.md): complete results, failures, and limitations for the tested cases. Other skills do not inherit those results.
 - [Repository reliability](docs/reliability.md): tooling setup, validation, packaging guarantees, and remaining coverage.
 - [Theme verification](docs/theme-verification.md): Liquid rendering, browser checks, and Theme Check boundaries.
 
-Engineering checks establish package and implementation integrity. They do not prove merchant outcomes, model reliability across all 19 skills, or hosted connector availability. Behavioral scenarios require actual outputs and substantive review before being marked passed.
+Engineering checks establish package and implementation integrity. They do not prove merchant outcomes, model reliability across all 19 skills, or hosted connector availability. Behavioral scenarios need actual outputs and substantive review before they are marked passed.
 
 ## Develop and contribute
 
-Coding agents start with [AGENTS.md](AGENTS.md) or [.claude/CLAUDE.md](.claude/CLAUDE.md), then the [product brief](docs/product-brief.md) and [job workflow design guide](docs/job-workflow-design.md). Improve the existing skills and canonical shared references; avoid duplicate skills or parallel SOPs.
+Coding agents start with [AGENTS.md](AGENTS.md) or [.claude/CLAUDE.md](.claude/CLAUDE.md), then the [product brief](docs/product-brief.md) and [job workflow design guide](docs/job-workflow-design.md). Improve the existing skills and canonical shared references. Avoid duplicate skills or parallel SOPs.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and required checks, [CHANGELOG.md](CHANGELOG.md) for changes, and the [prompt library](docs/prompt-library.md) for requests. Terminology and platform claims follow the [glossary](GLOSSARY.md), [knowledge taxonomy](KNOWLEDGE-TAXONOMY.md), and [platform currency registry](PLATFORM-CURRENCY.md).
 

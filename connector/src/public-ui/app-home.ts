@@ -199,7 +199,7 @@ export const APP_HOME_SCRIPT = String.raw`(() => {
         add(list, 'dt', label); add(list, 'dd', value);
       }
       element('pairing-review').hidden = false; disabled(element('approve-pairing'), false);
-      status('pairing-status', 'Review the store and destination. Only approve the request you started or explicitly authorized.');
+      status('pairing-status', 'Review the store and destination. Approve only the request you started or explicitly authorized.');
       element('approve-pairing').focus();
     } catch (error) { if (generation === reviewGeneration && session === sessionGeneration) status('pairing-status', errorText(error), true); }
     finally { if (generation === reviewGeneration && session === sessionGeneration) disabled(element('inspect-pairing'), !isOwner); }
@@ -328,7 +328,7 @@ export const APP_HOME_SCRIPT = String.raw`(() => {
   element('pairing-code').addEventListener('input', clearReview);
   element('inspect-pairing').addEventListener('click', inspectPairing);
   element('approve-pairing').addEventListener('click', approvePairing);
-  element('cancel-pairing').addEventListener('click', () => {clearReview(); status('pairing-status', 'Review cancelled. No connection was approved.'); element('pairing-code').focus();});
+  element('cancel-pairing').addEventListener('click', () => {clearReview(); status('pairing-status', 'Review canceled. No connection was approved.'); element('pairing-code').focus();});
   element('refresh-connections').addEventListener('click', loadConnections);
   loadSession();
 })();`;

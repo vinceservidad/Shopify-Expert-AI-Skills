@@ -21,7 +21,7 @@ Use this when products sell in more than one country or language: translated tit
 
 ## Stop gates
 
-- No publishing of translated copy without the client's approval for that language.
+- Do not publish translated copy without the client's approval for that language.
 - Stop if a product is restricted in a market and still appears there.
 
 ## QA and handoff

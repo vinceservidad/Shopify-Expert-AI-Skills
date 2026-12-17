@@ -9,7 +9,7 @@ Orders = eligible sessions × conversion rate
 Revenue = orders × average order value
 ```
 
-Use only when session, order, conversion, and revenue definitions are compatible. For subscription, marketplace, B2B, omnichannel, or delayed-revenue models, choose a more appropriate identity.
+Use it only when session, order, conversion, and revenue definitions are compatible. For subscription, marketplace, B2B, omnichannel, or delayed-revenue models, choose an identity that fits the model.
 
 ## Diagnostic tree
 

@@ -59,12 +59,12 @@ No one deployed from a laptop. A commit that failed the checks was never mirrore
 Artifacts is in open beta and requires the Workers Paid plan. Cloudflare begins billing on October 14, 2026:
 10,000 operations and 1 GB of storage per month are included, then $0.15 per 1,000 operations and $0.50 per
 GB-month ([pricing](https://developers.cloudflare.com/artifacts/platform/pricing/)). One small mirrored repo
-is expected to stay within the included amounts; check the Artifacts metrics after the first month.
+should stay within the included amounts. Check the Artifacts metrics after the first month.
 
 ## One-time setup
 
-No local commands are needed. Do these in order; Workers Builds can only connect to the repository after
-the workflow has created it.
+You need no local commands. Do these steps in order, because Workers Builds can connect to the repository only
+after the workflow has created it.
 
 1. **Give GitHub a narrow token.** Create a Cloudflare API token with only **Artifacts: Edit** (and Read) on
    this account, and save it as the repository secret `CLOUDFLARE_ARTIFACTS_TOKEN` (Settings → Secrets and
@@ -103,8 +103,8 @@ After a merge, check the workflow run summary for the mirrored commit, then the 
 curl -s https://mktskills.com/shopify-va | grep -c 'family-tabs'
 ```
 
-A successful mirror or build is not proof the page is correct; open `/shopify-va`, `/shopify-va/setup` (and check `/shopify-va/help` redirects to it) and
-`/shopify-va/privacy` and check them.
+A successful mirror or build does not prove the page is correct. Open `/shopify-va`, `/shopify-va/setup` (and check that `/shopify-va/help` redirects to it) and
+`/shopify-va/privacy`, and check them.
 
 ## Rollback
 

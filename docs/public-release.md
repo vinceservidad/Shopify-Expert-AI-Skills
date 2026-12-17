@@ -2,7 +2,7 @@
 
 **Status: deployed candidate. Public availability is not confirmed.** The preview guide and public-mode Worker are live on their separate Cloudflare preview addresses. Shopify installation, owner approval and the public release gates below remain incomplete. This page does not certify that every AI response or VA task is correct.
 
-The toolkit is free and open source. ChatGPT and Claude have their own account costs and feature eligibility. All 19 skills, eight practical workflows, 20 read-only tools, three required read scopes and Shopify API version `2026-07` are preserved. Existing `shopify-va-toolkit` plugin/server identifiers and the repository URL stay the same.
+The toolkit is free and open source. ChatGPT and Claude have their own account costs and feature eligibility. The release keeps all 19 skills, eight practical workflows, 20 read-only tools, three required read scopes and Shopify API version `2026-07`. Existing `shopify-va-toolkit` plugin/server identifiers and the repository URL stay the same.
 
 ## What is built and what is live?
 
@@ -53,10 +53,10 @@ After syncing `feat/cloudflare-hosted-mcp` with `main` (`872f950`), the branch p
 Both permanent-domain Workers were redeployed to Cloudflare account `622e7a897cbb7babda383df6c1474e02` with `PUBLIC_LAUNCH_STAGE=candidate`:
 - Guide Worker `mkt-skills-shopify-guide`: version `99d1611b-3ac1-40cb-924f-07bdccfbcc28`, deployment `6e824d25-8faf-4d5e-ae30-ceb41ed88591` at 100% traffic (`2026-11-21T13:34:58Z`). `https://mktskills.com/shopify-va`, `/shopify-va/help`, and `/shopify-va/privacy` returned HTTP 200.
 - Public MCP Worker `mkt-skills-shopify-preview`: version `8c382457-65a0-4b88-ab38-967abf0f0990`, deployment `7a033168-cff0-4cfd-8209-3f7c7daa6149` at 100% traffic (`2026-11-21T15:41:21Z`), bundling 19 canonical skills and 76 Markdown documents. `https://shopify-mcp.mktskills.com/health` returned 200 (`public`, `0.2.0`, 12 tools, 19 skills), OAuth authorization-server metadata returned 200, `/app` returned 200 with `shopify-api-key` (`7e38c21aa48c6eaccafb98e4f90f2f43`), and anonymous `/mcp` returned 401.
-- Cloudflare Email Routing rule `514a72c4bf03416fbbd8a939b82477d2` (`enabled: true`) was created on `mktskills.com` to forward `support@mktskills.com` to the owner's verified Gmail address. Live DNS verification on November 22, 2026 confirmed 3 Cloudflare MX records (`route1`/`route2`/`route3.mx.cloudflare.net`), DKIM (`cf2024-1._domainkey`), SPF, and DMARC (`p=none`); one live test email receipt still needs verification.
+- Cloudflare Email Routing rule `514a72c4bf03416fbbd8a939b82477d2` (`enabled: true`) was created on `mktskills.com` to forward `support@mktskills.com` to the owner's verified Gmail address. Live DNS verification on November 22, 2026, confirmed 3 Cloudflare MX records (`route1`/`route2`/`route3.mx.cloudflare.net`), DKIM (`cf2024-1._domainkey`), SPF, and DMARC (`p=none`); one live test email receipt still needs verification.
 - Validated and released Shopify app configuration `connector/shopify.app.public.toml` via `shopify app config validate --config public --path connector` and `shopify app deploy --config public --allow-updates`, making **`mkt-skills-va-toolkit-3`** (`1260777537537`, `2026-11-21T16:08:21Z`) active on app `429932052481` with `https://shopify-mcp.mktskills.com/app` and `https://shopify-mcp.mktskills.com/webhooks/shopify`.
 - Ran `shopify app security check --config public --path connector --no-input` (`shopify-app-security 4.9.3`, 38 files): initial run flagged 1 low finding (`MISSING_DEPENDENCY_SECURITY_AUTOMATION`); after adding `.github/dependabot.yml` on `main` and syncing PR #8 on November 22, 2026, deterministic findings dropped to **0** (0 high, 0 medium, 0 low; 9 framework-coverage gaps for `@shopify/shopify-app-react-router`, and 35 agent checks). A read-only source audit across `connector/src` and `connector/worker` verified raw-byte webhook HMAC verification, exact `frame-ancestors` CSP, Shopify ID token/shop binding, OAuth PKCE/CSRF protections, credential isolation, XSS/strict CSP safety, and fixed read-only GraphQL queries, noting 1 low defense-in-depth improvement in `PublicShopifyAuth.removeGrant` (`listByShop` ordering before `grant:` deletion). Automated scans do not establish Shopify App Store approval.
-- Live permanent-domain verification on November 22, 2026 confirmed `https://mktskills.com/shopify-va`, `/shopify-va/help`, and `/shopify-va/privacy` return HTTP 200 with strict CSP and `X-Content-Type-Options: nosniff`, passing Playwright Chromium checks at `1440x900` (light and dark) and `390x844` (mobile) with zero console/page/CSP errors, zero horizontal overflow, and active hero canvas (`is-live`). On `https://shopify-mcp.mktskills.com`, `/health` (200), OAuth metadata (200), `/app` (200 with App Bridge, `shopify-api-key`, and `frame-ancestors https://admin.shopify.com`), anonymous `/mcp` (401), invalid-HMAC `POST /webhooks/shopify` (401), and `Origin: null` `POST /authorize` (403) all behaved as designed.
+- Live permanent-domain verification on November 22, 2026, confirmed `https://mktskills.com/shopify-va`, `/shopify-va/help`, and `/shopify-va/privacy` return HTTP 200 with strict CSP and `X-Content-Type-Options: nosniff`, passing Playwright Chromium checks at `1440x900` (light and dark) and `390x844` (mobile) with zero console/page/CSP errors, zero horizontal overflow, and active hero canvas (`is-live`). On `https://shopify-mcp.mktskills.com`, `/health` (200), OAuth metadata (200), `/app` (200 with App Bridge, `shopify-api-key`, and `frame-ancestors https://admin.shopify.com`), anonymous `/mcp` (401), invalid-HMAC `POST /webhooks/shopify` (401), and `Origin: null` `POST /authorize` (403) all behaved as designed.
 
 ### Live guide and v0.2.2 setup update, November 22, 2026
 
@@ -76,17 +76,17 @@ Remaining open gates before removing `candidate` mode or merging PR #8: confirm 
 1. The owner installs through the verified Shopify App Store listing. Shopify selects the store and manages installation. Before public approval, use only the exact official development-store install link for controlled tests.
 2. The iframe App Home loads App Bridge and Polaris web components. Each backend request obtains a fresh Shopify ID token. Store identity comes from the verified token, not a typed store domain or an unsigned URL parameter.
 3. ChatGPT, Claude or another MCP client starts a PKCE authorization request. The connection page shows a short-lived request code and the Shopify install/open destination.
-4. The owner enters that code in App Home, reviews the verified store, requesting client, return origin and read permissions, then explicitly approves. Staff can inspect allowed store evidence but cannot approve or disconnect offline AI grants.
-5. The original sign-in browser finishes the request using its own pending-browser binding. A separate one-use MCP code and resource-bound tokens are issued. Shopify credentials never reach the client.
+4. The owner enters that code in App Home and reviews the verified store, requesting client, return origin and read permissions. Then the owner explicitly approves. Staff can inspect allowed store evidence but cannot approve or disconnect offline AI grants.
+5. The original sign-in browser finishes the request using its own pending-browser binding. The connector then issues a separate one-use MCP code and resource-bound tokens. Shopify credentials never reach the client.
 6. The owner can disconnect one AI grant inside the app. Signed uninstall or shop-redaction events invalidate all grants for that store. Reinstall requires fresh verified authentication and does not restore old approvals.
 
-MCP access tokens last one hour; grants and rotating MCP refresh credentials last at most seven days. Encrypted Shopify installation credentials are retained at most seven days from the latest owner pairing approval (or earlier upstream expiry). Routine token refresh does not extend retention. Client registrations last 28 days; request codes ten minutes; review and authorization codes two minutes. Hourly cleanup removes expired records. Lifecycle markers use hashed keys for 28 days and webhook receipts seven days, without store domains, identities or credentials.
+MCP access tokens last one hour; grants and rotating MCP refresh credentials last at most seven days. The connector keeps encrypted Shopify installation credentials for at most seven days from the latest owner pairing approval (or earlier upstream expiry). Routine token refresh does not extend retention. Client registrations last 28 days; request codes ten minutes; review and authorization codes two minutes. Hourly cleanup removes expired records. Lifecycle markers use hashed keys for 28 days and webhook receipts seven days, without store domains, identities or credentials.
 
-The app provides the eight workflow guides and bounded product, variant, stock and order evidence views. It prepares instructions and supplies data; it does not run an AI task, edit the store, send a customer reply, issue a refund or create a schedule. Client briefs and documents stay in the client's chat or project files.
+The app provides the eight workflow guides and bounded product, variant, stock and order evidence views. It prepares instructions and supplies data. It does not run an AI task, edit the store, send a customer reply, issue a refund or create a schedule. Client briefs and documents stay in the client's chat or project files.
 
 ## Configure the separate candidate
 
-Keep the existing development Worker, its credentials and its authorization records separate. Its dedicated test app selected **Custom distribution permanently**; do not attempt to convert it into the public app.
+Keep the existing development Worker, its credentials and its authorization records separate. Its dedicated test app selected **Custom distribution permanently**; do not try to convert it into the public app.
 
 The candidate uses `connector/wrangler.public.jsonc` with a separate Worker and storage bindings. The permanent origin is `https://shopify-mcp.mktskills.com`. Preview issuer/storage grants are not transferred. Public configuration uses:
 
@@ -98,14 +98,14 @@ The candidate uses `connector/wrangler.public.jsonc` with a separate Worker and 
 | `CONNECTOR_STORAGE_KEY` | A separate random base64 32-byte encryption key stored as a Worker secret. |
 | `SHOPIFY_PUBLIC_APP_HANDLE` | The verified App Store handle. An unset handle must not invent an installation URL. |
 | `SHOPIFY_PUBLIC_INSTALL_URL` | Exact official Shopify development-install link while the app is a candidate. This is not a public listing or a replacement for review. |
-| `PUBLIC_LAUNCH_STAGE=candidate` | Default. Public pages clearly state that review and live checks remain pending. Set `public` only after the release gates pass. |
+| `PUBLIC_LAUNCH_STAGE=candidate` | Default. Public pages state that review and live checks remain pending. Set `public` only after the release gates pass. |
 | `PLUGIN_DOWNLOAD_URL` | Optional actual `github.com/vinceservidad/Shopify-Expert-AI-Skills/releases/download/<tag>/<file>.plugin` asset. Leave unset until published and verified. |
 
 Use Shopify-managed installation with `read_products`, `read_inventory`, `read_orders`, and `2026-07`. Register the application URL as the candidate's `/app`. Configure signed compliance topics `customers/data_request`, `customers/redact`, `shop/redact`, plus `app/uninstalled`, using the implemented webhook endpoint. Release the actual Shopify app configuration before browser testing.
 
 The linked candidate configuration is `connector/shopify.app.public.toml`. Validate it with `shopify app config validate --config public --path connector`; deploy it from that directory with `shopify app deploy --config public --allow-updates`. This command publishes Shopify configuration, not the Worker. Review materials are in [the submission draft](shopify-review-submission.md).
 
-The guide uses `connector/wrangler.guide.jsonc`, with a separate guide Worker. Its configuration includes `CONNECTOR_PUBLIC_URL`, `PUBLIC_SITE_URL`, launch stage, verified app handle and optional release asset URL. The preview serves the guide under `/shopify-va`. The permanent Cloudflare route is **only `mktskills.com/shopify-va*`**; retain the existing root site and unrelated routes.
+The guide uses `connector/wrangler.guide.jsonc`, with a separate guide Worker. Its configuration includes `CONNECTOR_PUBLIC_URL`, `PUBLIC_SITE_URL`, launch stage, verified app handle and optional release asset URL. The preview serves the guide under `/shopify-va`. The permanent Cloudflare route is **only `mktskills.com/shopify-va*`**; keep the existing root site and unrelated routes.
 
 From `connector/`, build the candidate artifacts without releasing them:
 
@@ -119,7 +119,7 @@ npm run guide:build
 
 Deployment commands are `npm run worker:public:deploy` and `npm run guide:deploy`. Run them only within an authorized release. A dry run does not create a live hostname, obtain Shopify approval or pass a native-client test.
 
-For the permanent connector, set `PUBLIC_URL=https://shopify-mcp.mktskills.com`, disable `workers_dev`, and configure that exact custom domain after ownership and the intended Cloudflare account are verified. Changing the origin changes OAuth resources and authorization storage routing: update app settings and reconnect clients. Do not forward authorization tokens to the old origin or silently reuse old grants.
+For the permanent connector, set `PUBLIC_URL=https://shopify-mcp.mktskills.com` and disable `workers_dev`. Configure that exact custom domain after you verify ownership and the intended Cloudflare account. Changing the origin changes OAuth resources and authorization storage routing, so update app settings and reconnect clients. Do not forward authorization tokens to the old origin or silently reuse old grants.
 
 ## Checks required before calling it public
 
@@ -138,7 +138,7 @@ For the permanent connector, set `PUBLIC_URL=https://shopify-mcp.mktskills.com`,
 
 Behavioral benchmark scenarios 58–66 remain `needs-review` and ungraded. The separate manual review adds observations of actual responses without changing those benchmark grades. Existing engineering tests, synthetic examples and small qualitative runs do not certify expertise, perfect accuracy, time savings or business results. A separate editing connector remains outside this toolkit's read-only release.
 
-Keep the launch stage at `candidate` if any required public gate is outstanding. A review candidate can be built and tested without representing it as an approved, available public app.
+Keep the launch stage at `candidate` if any required public gate is outstanding. You can build and test a review candidate without presenting it as an approved, available public app.
 
 ## Source guidance
 

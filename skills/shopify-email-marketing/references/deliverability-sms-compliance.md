@@ -2,7 +2,7 @@
 
 Last checked: 2026-12-10 for Gmail and Yahoo sender rules (sources linked below). SMS legal rules were not confirmed from primary text that day; confirm them with the regulator or counsel before use.
 
-Use these verified standards when auditing or designing Shopify email and SMS programs. Confirm store-specific legal requirements with qualified counsel before enabling marketing channels in new regions.
+Use these verified standards to audit or design Shopify email and SMS programs. Confirm store-specific legal requirements with qualified counsel before enabling marketing channels in new regions.
 
 ## Official references
 
@@ -26,18 +26,18 @@ Mailbox providers enforce baseline technical rules for all senders and stricter 
 
 ## US SMS compliance (TCPA, FCC, and CTIA)
 
-In the United States, promotional SMS is governed by federal TCPA rules (47 CFR 64.1200), FCC orders, and carrier-enforced CTIA guidelines.
+In the United States, federal TCPA rules (47 CFR 64.1200), FCC orders, and carrier-enforced CTIA guidelines govern promotional SMS.
 
-- **Prior express written consent:** Collect explicit opt-in consent before sending automated marketing texts, using an un-prechecked form or verified text-to-join flow. Disclose brand identity, message type, message frequency, and that message and data rates may apply. State that consent is not a condition of purchase and link the privacy policy and terms. Never text purchased, rented, or scraped lists.
+- **Prior express written consent:** Collect explicit opt-in consent before sending automated marketing texts. Use a form with no prechecked consent box or a verified text-to-join flow. Disclose brand identity, message type, message frequency, and that message and data rates may apply. State that consent is not a condition of purchase and link the privacy policy and terms. Never text purchased, rented, or scraped lists.
 - **STOP and HELP handling:** Tell subscribers how to opt out (for example "Reply STOP to opt out"). Immediately suppress profiles replying `STOP` (and standard equivalents such as `UNSUBSCRIBE`, `CANCEL`, or `QUIT`), send one final confirmation message, and stop all marketing texts. Support `HELP` with store contact details, and honor opt-out requests received through support email or phone.
-- **Quiet hours:** Federal TCPA rules restrict commercial solicitations outside 8:00 AM to 9:00 PM in the recipient's local time zone. Because several US states apply stricter windows, default promotional SMS sends to a conservative recipient-local window such as 9:00 AM to 8:00 PM and verify state-specific rules.
-- **Carrier registration and content limits:** Register A2P 10DLC or toll-free numbers with the SMS provider before launching campaigns. Follow CTIA content policies restricting disallowed categories (such as controlled substances, firearms, alcohol, or hate speech) unless carrier-approved controls apply.
+- **Quiet hours:** Federal TCPA rules restrict commercial solicitations outside 8:00 AM to 9:00 PM in the recipient's local time zone. Several US states apply stricter windows. Default promotional SMS sends to a conservative recipient-local window, such as 9:00 AM to 8:00 PM, and verify state-specific rules.
+- **Carrier registration and content limits:** Register A2P 10DLC or toll-free numbers with the SMS provider before launching campaigns. Follow CTIA content policies that restrict disallowed categories (such as controlled substances, firearms, alcohol, or hate speech) unless carrier-approved controls apply.
 - **International markets:** Verify local opt-in, sender ID, and timing laws (such as CASL in Canada or GDPR and PECR in the EU and UK) before texting outside the US.
 
 ## Domain warming and list sunsetting
 
 Technical compliance alone does not guarantee inbox placement when sending history is cold or engagement decays.
 
-- **Dedicated domain warming:** When launching a new sending domain or IP, start with high-intent triggered flows (welcome, checkout recovery, and post-purchase) plus recently engaged buyers. Increase daily campaign volume gradually over several weeks while monitoring bounces, spam complaints, and inbox placement. Pause volume increases if spam complaints approach `0.10%` or hard bounces spike.
+- **Dedicated domain warming:** When launching a new sending domain or IP, start with high-intent triggered flows (welcome, checkout recovery, and post-purchase) plus recently engaged buyers. Increase daily campaign volume gradually over several weeks, and monitor bounces, spam complaints, and inbox placement. Pause volume increases if spam complaints approach `0.10%` or hard bounces spike.
 - **Automatic suppression:** Suppress hard bounces, spam complainers, and unsubscribed profiles immediately across both flows and campaigns.
-- **Sunsetting unengaged profiles:** Define a sunset window based on verified clicks, site visits, and orders rather than open rates alone, because Apple Mail Privacy Protection pre-fetches pixels and inflates opens. Send a short re-permission sequence to inactive subscribers and suppress non-responders from regular promotional sends.
+- **Sunsetting unengaged profiles:** Base the sunset window on verified clicks, site visits, and orders, not open rates alone. Apple Mail Privacy Protection pre-fetches pixels and inflates opens. Send a short re-permission sequence to inactive subscribers and suppress non-responders from regular promotional sends.

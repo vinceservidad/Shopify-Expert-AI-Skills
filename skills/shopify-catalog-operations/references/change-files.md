@@ -1,6 +1,6 @@
 # Change Files Instead of Live Edits
 
-When a VA has read access but no write permission, or the owner wants to review before anything changes, prepare an import file and a before-and-after diff. The owner, or a VA with written approval, imports it. Preparing the file is usually the slow part, so this saves real time without touching the store.
+When a VA has read access but no write permission, or the owner wants to review before anything changes, prepare an import file and a before-and-after diff. The owner, or a VA with written approval, imports it. Preparing the file is usually the slow part, so this saves time without touching the store.
 
 ## Prerequisites
 

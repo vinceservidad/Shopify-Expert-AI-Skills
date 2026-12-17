@@ -10,7 +10,7 @@ Read the [input evidence](../assets/worked-example/input.json) and the [expected
 
 ## Establish the contract before calculating
 
-The input is a complete, normalized three-product fixture, not an unmodified Shopify export. Each row represents one product in one 14-day period. Discounts and returns are positive deductions from gross merchandise sales. Sales exclude tax and shipping revenue. Product costs already account for the fixture's resaleable returns; do not deduct those returns twice.
+The input is a complete, normalized three-product fixture, not an unmodified Shopify export. Each row represents one product in one 14-day period. Discounts and returns are positive deductions from gross merchandise sales. Sales exclude tax and shipping revenue. Product costs already account for the fixture's resalable returns; do not deduct those returns twice.
 
 Contribution after media subtracts product cost, payment fees, fulfillment, shipping subsidy, and advertising from net sales. It excludes overhead and income tax. This is a named contribution level, not net business profit.
 
@@ -48,7 +48,7 @@ Report the Google Ads, Meta Ads, and email figures under their own attribution s
 
 ## Decision and verification
 
-Investigate where the additional media cost went, with matched product, campaign, margin, inventory, and conversion evidence. Keep spending unchanged until a separately scoped decision is supported and approved. Do not diagnose broken tracking merely because attributed values differ.
+Investigate where the additional media cost went, with matched product, campaign, margin, inventory, and conversion evidence. Keep spending unchanged until a separately scoped decision is supported and approved. Do not diagnose broken tracking only because attributed values differ.
 
 The repository's reference runner checks these numbers against separately stored expected results. It also rejects missing costs, duplicate products, mismatched populations, and unequal or overlapping periods. A zero denominator produces an unknown percentage, not a fabricated zero.
 

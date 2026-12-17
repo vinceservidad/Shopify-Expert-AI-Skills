@@ -1,6 +1,6 @@
 # Shopify review submission draft
 
-Prepared September 30, 2026. **Deployed candidate; not submitted or approved.** Replace pending evidence with actual observations before submission. The preview guide and Worker are live; this document does not establish Shopify approval, an installed public store grant or a public installation URL.
+Prepared September 30, 2026. **Deployed candidate; not submitted or approved.** Replace pending evidence with actual observations before submission. The preview guide and Worker are live. This document does not establish Shopify approval, an installed public store grant or a public installation URL.
 
 ## App information
 
@@ -33,9 +33,9 @@ The app is independent of Shopify. It does not certify VA expertise, guarantee a
 
 Request protected customer data **level 1** for Order resources. Reason: the merchant needs verified order status and product-line evidence for support drafts and work handovers. The fixed queries exclude customer names, addresses, emails, phones, payment details and carrier tracking. Do not request level 2 identity fields or `read_all_orders` for this release.
 
-This is the proposed access justification. Protected-data configuration has not been saved or approved for the new public app; the earlier Custom test app's working order reads do not establish public-app access.
+This is the proposed access justification. Protected-data configuration has not been saved or approved for the new public app. The earlier Custom test app's working order reads do not establish public-app access.
 
-Query results are processed for the requested read and returned to the chosen client; they are not stored as customer/order documents. Client briefs, messages and policies remain in the client's chat/project files. Encrypted authentication records follow the retention and deletion behavior described in the actual privacy notice. Shopify authentication identity fields are discarded except the transient owner check and the short-lived hashed subject binding needed to approve the exact request.
+The app processes query results for the requested read and returns them to the chosen client. It does not store them as customer/order documents. Client briefs, messages and policies remain in the client's chat/project files. Encrypted authentication records follow the retention and deletion behavior described in the actual privacy notice. The app discards Shopify authentication identity fields, except the transient owner check and the short-lived hashed subject binding needed to approve the exact request.
 
 ## Reviewer walkthrough
 
@@ -46,7 +46,7 @@ Query results are processed for the requested read and returned to the chosen cl
 5. Confirm twelve read-only tools and nineteen skills, load the eight jobs, and perform bounded reads including the populated unpaid sample order. No editing tools should be exposed.
 6. Disconnect one connection and confirm it loses access. Uninstall and confirm all grants for that store are invalidated. Reinstall requires fresh approval; other stores remain unaffected.
 
-The embedded evidence checks and guides are usable without an AI subscription. An actual AI client is required to test the optional connection. Supply any reviewer access or screencasts only after they exist and have been verified; never put credentials into this public file.
+Reviewers can use the embedded evidence checks and guides without an AI subscription. Testing the optional connection requires an actual AI client. Supply reviewer access or screencasts only after they exist and you have verified them. Never put credentials into this public file.
 
 ## Evidence available and its limits
 
@@ -68,7 +68,7 @@ The embedded evidence checks and guides are usable without an AI subscription. A
 - Install the new public app on the authorized development store and complete its protected Order-data configuration before claiming order reads.
 - Complete live embedded UI, blocked-third-party-cookie, browser redirect and both native-client checks.
 - Confirm real signed Shopify webhook deliveries; simulator and CLI-generated examples are separate evidence.
-- Retain the actual manual-review findings, including Claude's remaining unsupported commitments and the S07 completion-scope issue. Do not convert narrow guide changes or passing engineering tests into an all-behavior passing claim; benchmark scenarios 58–66 remain ungraded.
+- Keep the actual manual-review findings, including Claude's remaining unsupported commitments and the S07 completion-scope issue. Do not convert narrow guide changes or passing engineering tests into an all-behavior passing claim; benchmark scenarios 58–66 remain ungraded.
 - Add actual desktop/mobile screenshots and a truthful test screencast without credentials or private customer data.
 - Complete Shopify's current self-review and protected-data use details. Submit only complete, factual materials; record Shopify's actual decision.
 - Keep public installation and `PUBLIC_LAUNCH_STAGE=public` disabled while any gate is outstanding.

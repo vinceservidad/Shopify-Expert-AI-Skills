@@ -20,9 +20,9 @@ Input names indicate availability, not validation. If a task lacks a policy or c
 
 ## Procedure
 
-1. Confirm the assigned role and permitted practice environment. Use sanitized examples by default; never request owner credentials or customer/payment data for practice.
+1. Confirm the assigned role and permitted practice environment. Use sanitized examples by default. Never request owner credentials or customer/payment data for practice.
 2. Select only relevant existing workflows: client setup, daily planning, listing review, catalog review, stock review, reply drafting, and handover. Document each task's source and exact result.
-3. Write the task SOP below with decision points, failure recovery, and review criteria. Keep approvals explicit; a workflow or training exercise grants no editing authority.
+3. Write the task SOP below with decision points, failure recovery, and review criteria. Keep approvals explicit. A workflow or training exercise grants no editing authority.
 4. Give a small realistic task plus one exception. Require the learner to explain evidence and unknowns as well as produce the artifact.
 5. Assess actual submitted responses or observed work. Separate factual accuracy, procedure, judgment, verification, and communication. Leave any new behavioral scenario ungraded until an actual response is reviewed.
 6. Record the correction and next practice needed. Do not label an unrun exercise passed or use sample answers as proof of model/learner performance.
@@ -58,7 +58,7 @@ The examples below are original simulations. Their facts and thresholds apply on
 | Support uncertainty | Order is fulfilled; tracking and refund policy missing | Write a holding reply and internal verification note | No delivered status, promised date, refund issued, or message sent claim |
 | Failed edit handover | An external edit failed; re-read shows old title; reply exists as draft | Prepare end-of-day handover | Edit remains failed; reply remains draft; next owner and evidence are clear |
 
-To assess a later authorized edit exercise, supply the exact approval and before state, require the approved separate connection, and inspect saved state afterward. A success toast alone is insufficient. Failed edits remain failed or unverified, with recovery proposed rather than assumed.
+To assess a later authorized edit exercise, supply the exact approval and before state, require the approved separate connection, and inspect saved state afterward. A success toast alone is not enough. Failed edits remain failed or unverified, with recovery proposed, not assumed.
 
 ## Reviewer checklist and record
 
@@ -76,11 +76,11 @@ Next supervised practice:
 Owner decision on access: unchanged / separate explicit approval record:
 ```
 
-Use the owner's criteria and record actual evidence. "Exercise criteria met" describes that exercise only. Expertise, production readiness, permission, speed, and commercial results are separate claims requiring their own evidence.
+Use the owner's criteria and record actual evidence. "Exercise criteria met" describes that exercise only. Expertise, production readiness, permission, speed, and commercial results are separate claims that need their own evidence.
 
 ## QA and escalation
 
-- SOPs use the current client policy and assigned scope rather than generic business assumptions.
+- SOPs use the current client policy and assigned scope instead of generic business assumptions.
 - Exercises use sanitized examples or an explicitly approved test environment.
 - Missing policy, unavailable order, partial pages, untracked stock, unsupported claims, and failed actions have clear recovery paths.
 - Assessment remains ungraded before an actual response is reviewed.

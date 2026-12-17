@@ -41,4 +41,4 @@ authorization: launch requires ecommerce owner approval
 
 ## Inconclusive result
 
-An inconclusive result is not a failed project. State whether the test was valid, the range of plausible effects, the guardrail results, and whether the information value supports more exposure, a stronger intervention, segmentation, or stopping.
+An inconclusive result is not a failed project. State whether the test was valid, the range of plausible effects, and the guardrail results. Then say whether the information value supports more exposure, a stronger intervention, segmentation, or stopping.

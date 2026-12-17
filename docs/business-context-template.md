@@ -87,7 +87,7 @@ brand_voice:
 competitors_or_alternatives:
 ```
 
-Only treat customer language as sourced when the exact source is supplied, such as interviews, surveys, reviews, or support tickets. Label paraphrases and analyst interpretations.
+Treat customer language as sourced only when the exact source is supplied, such as interviews, surveys, reviews, or support tickets. Label paraphrases and analyst interpretations.
 
 ## Products and offer
 

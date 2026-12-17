@@ -24,7 +24,7 @@ See [store-operating-lifecycle.md](store-operating-lifecycle.md).
 - Last updated:
 - Next decision point:
 
-Do not mark a stage complete merely because a document exists. State must reflect the evidence and actual store/system condition.
+Do not mark a stage complete just because a document exists. State must reflect the evidence and actual store/system condition.
 
 ## 1. Context
 
@@ -196,7 +196,7 @@ Newest first. Preserve history instead of rewriting earlier reasoning after resu
 - Skip stages already satisfied by safe evidence and a bounded request.
 - Use one specialist owner for each substantive decision.
 - `shopify-va` may coordinate multi-skill routine work but does not absorb expert ownership.
-- A freelancer, VA, agency, or developer cannot promote client/merchant approval beyond what was actually granted.
+- A freelancer, VA, agency, or developer cannot extend client/merchant approval beyond what the client or merchant granted.
 - Implementation requires actual tools/permissions plus exact authorization.
 - Verification must inspect authoritative saved/live state after the change.
 - Measurement is separate from verification.
