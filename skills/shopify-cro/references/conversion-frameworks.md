@@ -69,7 +69,7 @@ Do not stop early only because a dashboard temporarily shows a preferred result.
 
 ## Prioritization
 
-Prioritize by evidence strength, expected information value, commercial relevance, affected scope, effort, risk, and reversibility. Avoid numerical scores when the inputs are arbitrary. If a score is used, show the components and do not present it as an expected lift.
+Prioritize by evidence strength, expected information value, commercial relevance, affected scope, effort, risk, and reversibility. Avoid numerical scores when the inputs are arbitrary. If you use a score, show the components and do not present it as an expected lift.
 
 ## Result interpretation
 

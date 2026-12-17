@@ -2,12 +2,12 @@
 
 The catalog remains at nineteen skills. Validation, packaging, authored examples,
 recorded model evaluations and theme integration checks are separate evidence
-layers; passing one does not substitute for another.
+layers. Passing one does not substitute for another.
 
 ## Tooling setup
 
-Python 3.11 or newer is required for the repository tooling. The skills themselves
-remain Markdown packages; installing them does not require a Python environment.
+The repository tooling needs Python 3.11 or newer. The skills themselves
+remain Markdown packages, and installing them does not need a Python environment.
 From the repository root on macOS or Linux:
 
 ```bash
@@ -20,11 +20,11 @@ python -m unittest discover -s tests -v
 ```
 
 The shell commands remain the same. Packaging uses Python's standard-library
-ZIP support; no separate `zip` executable is needed. On Windows,
+ZIP support, so you do not need a separate `zip` executable. On Windows,
 activate the virtual environment with the appropriate shell command and call
 `python scripts/validate_repository.py` or
 `python scripts/package_skill.py shopify-analytics` directly. CI
-(`scripts/ci.sh` on Cloudflare Workers Builds) runs on Linux only; Windows is untested.
+(`scripts/ci.sh` on Cloudflare Workers Builds) runs on Linux only. Windows is untested.
 
 ## Repository structure
 
@@ -73,7 +73,7 @@ string-to-string mapping. Source checked September 6, 2026:
 
 The link checker is deliberately offline. It does not check remote URL health,
 Markdown anchor existence, generated links, or every possible Markdown extension.
-This is not a credential-content scanner; review every package for private data.
+This is not a credential-content scanner, so review every package for private data.
 
 ## Packaging behavior
 
@@ -81,8 +81,8 @@ Packaging validates the whole repository first. An invalid unrelated skill block
 packaging too, so release artifacts cannot silently skip a broken catalog entry.
 
 The ZIP contains one skill folder at its root, its resources, and a license file.
-Development directories `.git`, `.venv`, and `node_modules` are excluded, along
-with `.DS_Store`, `__pycache__`, and `.pyc` files. Links to excluded files fail
+Packaging excludes the development directories `.git`, `.venv`, and `node_modules`,
+along with `.DS_Store`, `__pycache__`, and `.pyc` files. Links to excluded files fail
 validation so packages cannot silently lose required resources.
 Sorted files and fixed archive timestamps make repeated builds reproducible in
 the same tooling environment. A temporary file is checked before it replaces the
@@ -91,13 +91,13 @@ last successful archive. Validation or write failures preserve the previous ZIP.
 Use `./scripts/package-skill.sh --all` (or
 `python scripts/package_skill.py --all`) for all nineteen archives with one
 validation pass. A validation failure writes none of the selected archives.
-Each ZIP replacement is atomic; the batch is not an atomic release. If a later
+Each ZIP replacement is atomic, but the batch is not an atomic release. If a later
 write fails, earlier completed ZIPs remain and the command exits with an error.
 
 The `core` stage of `scripts/ci.sh` also extracts each generated archive into an isolated
 directory and validates the skill there. Root-level project guidance is still
-maintainer documentation unless it is explicitly included in the skill folder;
-the shared operating contracts are not bundled into skill ZIPs.
+maintainer documentation unless it is explicitly included in the skill folder.
+The shared operating contracts are not bundled into skill ZIPs.
 
 ## What a passing check does not prove
 
@@ -115,7 +115,7 @@ merchant results or completed model evaluations.
 The five priority skills now have [authored worked examples](worked-examples.md)
 and a separate [answer-withheld comparison protocol](model-evaluations.md). The
 theme example also renders actual source through official Liquid core
-before local browser checks; [adapter limits](theme-verification.md) remain explicit.
+before local browser checks. Its [adapter limits](theme-verification.md) remain explicit.
 
 | Coverage | Scope | Evidence boundary |
 | --- | --- | --- |

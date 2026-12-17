@@ -91,8 +91,8 @@ applies only when written into the matrix.
 
 ## Client update (end-of-day and weekly)
 
-Send updates at the agreed time and timezone. Plain text that pastes cleanly
-into chat or email; no tables or formatting.
+Send updates at the agreed time and timezone. Use plain text that pastes into
+chat or email, with no tables or formatting.
 
 ```text
 [Store] update, [date or date range, timezone]
@@ -121,9 +121,9 @@ Rules:
   so and leave out the percent.
 - Do not explain why a figure moved unless evidence shows the cause. Write
   "cause not confirmed" otherwise.
-- Separate verified done from drafted, saved, or pending work; never round
+- Separate verified done from drafted, saved, or pending work. Never round
   partial completion up to done.
-- Route reconciled performance questions to `shopify-analytics` rather than
+- Route reconciled performance questions to `shopify-analytics` instead of
   diagnosing them inside the update.
 - Report mistakes the same day: what happened, what was fixed, and what changes
   next time.

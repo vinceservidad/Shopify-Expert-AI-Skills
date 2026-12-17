@@ -23,7 +23,7 @@ Own the product-record build, field mapping, copy assembly, draft creation, list
 
 ## Required inputs
 
-Collect target store, create or update mode, product source, title, description, media, category and attributes, product type, vendor, collections, tags, metafields, options, variants, SKU, barcode or other identifiers, price, compare-at price, cost, tax, inventory, locations, shipping, weight, purchase options, template, SEO fields, status, channels, markets, claims, policies, approver, and rollback.
+Collect the target store, create or update mode, product source, title, description, media, category and attributes, product type, vendor, collections, tags, and metafields. Add options, variants, SKU, barcode or other identifiers, price, compare-at price, cost, tax, inventory, locations, shipping, weight, and purchase options. Then gather the template, SEO fields, status, channels, markets, claims, policies, approver, and rollback.
 
 ## Workflow
 
@@ -34,9 +34,9 @@ Collect target store, create or update mode, product source, title, description,
 5. Recheck current values against the captured source before an authorized write. If concurrent edits conflict with the approved change set, stop the affected update and reconcile; do not overwrite them from an old sheet.
 6. Create or update only the authorized state. Draft-only work ends with an unsaved deliverable; inactive-save approval does not authorize activation or publication.
 7. Reopen the saved record and compare decision-critical and protected fields with the approved map. Stop further writes on unexpected variant, inventory, price, or channel changes.
-8. After approved publication, verify scoped channels, markets, product page, variants, price, availability, purchase behavior, structured output, and feed state where in scope. Handoff product identifiers, QA evidence, processing states, exceptions, rollback, and next owner.
+8. After approved publication, verify scoped channels, markets, product page, variants, price, availability, purchase behavior, structured output, and feed state where in scope. Hand off product identifiers, QA evidence, processing states, exceptions, rollback, and next owner.
 
-Use [references/listing-fields.md](references/listing-fields.md) for the field contract, [references/taxonomy-compliance.md](references/taxonomy-compliance.md) for Shopify Standard Product Taxonomy, Category Metafields, GTIN/HS customs fields, and EU GPSR listing disclosures, and [references/markets-localization.md](references/markets-localization.md) for translated listings, market prices, and market availability. Run [references/qa-checklist.md](references/qa-checklist.md) before save, activation, publication, and handoff. Before handoff, run [references/copy-quality-check.md](references/copy-quality-check.md) as a separate pass on every draft that a customer or client will read.
+Use [references/listing-fields.md](references/listing-fields.md) for the field contract. Use [references/taxonomy-compliance.md](references/taxonomy-compliance.md) for Shopify Standard Product Taxonomy, Category Metafields, GTIN/HS customs fields, and EU GPSR listing disclosures. Use [references/markets-localization.md](references/markets-localization.md) for translated listings, market prices, and market availability. Run [references/qa-checklist.md](references/qa-checklist.md) before save, activation, publication, and handoff. Before handoff, run [references/copy-quality-check.md](references/copy-quality-check.md) as a separate pass on every draft that a customer or client will read.
 
 For "Check this product listing," use [references/product-listing-check.md](references/product-listing-check.md) to compare approved facts with the inspected record, draft corrections, and report evidence gaps. This review makes no store changes.
 
@@ -46,4 +46,4 @@ Read [references/worked-example.md](references/worked-example.md) for a complete
 
 ## Output contract
 
-Provide the field map, evidence gaps, listing draft or exact changes, source for each claim and commercial field, state transition, QA result, exceptions, authorization, rollback, and saved or live verification. Do not call a listing complete when required fields, channels, or variants remain unverified.
+Provide the field map, evidence gaps, listing draft or exact changes, and the source for each claim and commercial field. Include the state transition, QA result, exceptions, authorization, rollback, and saved or live verification. Do not call a listing complete when required fields, channels, or variants remain unverified.

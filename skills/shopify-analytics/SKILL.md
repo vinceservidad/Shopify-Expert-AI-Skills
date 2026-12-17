@@ -29,14 +29,14 @@ Collect the decision, primary business outcome, source systems, schemas or expor
 
 1. Define the client decision, report cutoff, metric contract, source map, population, grain, compatible periods, timezone, currency, and comparison.
 2. Validate source completeness, freshness, duplicates, nulls, timestamps, identities, event quality, and status treatment before aggregating or joining. Paginate connected reads or label them partial; a sample cannot establish store totals.
-3. Reconcile the chosen ledger with GA4 and channel reports under their own definitions. Preserve unresolved differences rather than forcing totals to match or adding overlapping attribution.
+3. Reconcile the chosen ledger with GA4 and channel reports under their own definitions. Preserve unresolved differences instead of forcing totals to match or adding overlapping attribution.
 4. Decompose the outcome across compatible traffic, conversion, value, mix, returns, and costs. Block unsupported calculations only; continue bounded facts and rankings when their inputs remain trustworthy.
 5. Segment where it changes the decision and evidence is sufficient. Compare like populations; do not turn incomplete costs into zero or invent product-level media allocation.
-6. Rank explanations by evidence, test alternatives against change history, and identify unknowns capable of reversing the decision. Keep an arithmetic bridge distinct from causal attribution.
+6. Rank explanations by evidence, test alternatives against change history, and identify unknowns that could reverse the decision. Keep an arithmetic bridge distinct from causal attribution.
 7. QA totals, joins, formulas, denominators, deductions, and source-to-report traceability before delivery. Preserve the cutoff and mark late or pending records for a defined refresh.
-8. Handoff the reconciled report, data-quality limits, calculations, supported recommendation, guardrails, and next evidence/action owner with review time. A report is complete only for its declared evidence boundary; analysis does not execute account changes.
+8. Hand off the reconciled report, data-quality limits, calculations, supported recommendation, guardrails, and next evidence/action owner with review time. A report is complete only for its declared evidence boundary; analysis does not execute account changes.
 
-Read [references/reporting-framework.md](references/reporting-framework.md) for metric and report design. Read [references/diagnosis-framework.md](references/diagnosis-framework.md) for root-cause analysis. Read [references/shopify-analytics-ga4-consent.md](references/shopify-analytics-ga4-consent.md) for ShopifyQL queries, GA4 Web Pixel tracking via the Google and YouTube app, and Consent Mode v2 reconciliation gaps. Before handoff, run [references/copy-quality-check.md](references/copy-quality-check.md) as a separate pass on every draft that a customer or client will read.
+Read [references/reporting-framework.md](references/reporting-framework.md) for metric and report design. Read [references/diagnosis-framework.md](references/diagnosis-framework.md) for root-cause analysis. Read [references/shopify-analytics-ga4-consent.md](references/shopify-analytics-ga4-consent.md) for ShopifyQL queries, GA4 Web Pixel tracking through the Google and YouTube app, and Consent Mode v2 reconciliation gaps. Before handoff, run [references/copy-quality-check.md](references/copy-quality-check.md) as a separate pass on every draft that a customer or client will read.
 
 ## Worked example
 

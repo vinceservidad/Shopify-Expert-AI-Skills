@@ -1,6 +1,6 @@
 # Ecommerce Growth Audit
 
-Use growth audit mode when the question is "what is limiting this store's growth?" rather than "what is wrong with the storefront?". It extends the store audit across acquisition, conversion, order value, retention, measurement, and operations, and ends in one growth diagnosis, one priority roadmap, and an engagement scope outline.
+Use growth audit mode when the question is "what is limiting this store's growth?" rather than "what is wrong with the storefront?". It extends the store audit across acquisition, conversion, order value, retention, measurement, and operations. It ends in one growth diagnosis, one priority roadmap, and an engagement scope outline.
 
 `shopify-store-audit` keeps ownership of the final output. Specialists diagnose inside their own domain; this mode composes their findings, resolves conflicts, and decides the order.
 
@@ -30,7 +30,7 @@ When economics are missing, give a break-even table or a sensitivity range inste
 
 ## Orchestration map
 
-Each lens has an owner. Use the specialist's method and evidence rules for findings inside its domain. When the Marketing Skills catalog (`vinceservidad/marketing-skills`) is installed, its specialists may deepen the cross-channel lenses; when it is not, use the Shopify specialist and state that the cross-channel view is narrower.
+Each lens has an owner. Use the specialist's method and evidence rules for findings inside its domain. When the Marketing Skills catalog (`vinceservidad/marketing-skills`) is installed, its specialists may deepen the cross-channel lenses. When it is not, use the Shopify specialist and state that the cross-channel view is narrower.
 
 | Lens | Question | Shopify owner | Optional Marketing Skills depth |
 |---|---|---|---|
@@ -40,12 +40,12 @@ Each lens has an owner. Use the specialist's method and evidence rules for findi
 | Catalog and feed quality | Can products be found, compared, and advertised correctly? | `shopify-catalog-operations`, `shopify-product-listing` | |
 | Organic search | Is qualified organic demand reached and converted? | `shopify-seo` | `seo` |
 | Paid search and Shopping | Is search and product-feed spend reaching profitable demand? | `shopify-google-ads` | `google-ads` |
-| Paid social and creative | Is social spend and creative producing profitable new customers? | `shopify-meta-ads`, `shopify-creative-strategy` | `meta-ads`, `creative-strategy` |
+| Paid social and creative | Are social spend and creative producing profitable new customers? | `shopify-meta-ads`, `shopify-creative-strategy` | `meta-ads`, `creative-strategy` |
 | Lifecycle and retention | Do first-time customers come back, and is lifecycle revenue counted once? | `shopify-email-marketing` | `lifecycle-marketing`, `retention-strategy`, `retention-economics` |
 | Theme and performance | Does the theme block tasks or slow key templates? | `shopify-theme-development` | |
 | Operations and support | Can fulfillment, returns, and support sustain more volume? | `shopify-order-operations`, `shopify-support`, `shopify-flow-automation` | |
 
-Business-level priority across lenses belongs to this mode unless Marketing Skills `growth-strategy` is installed, in which case hand it the reconciled findings and let it own the cross-business priority. Paid-media scaling recommendations must pass the scaling gates in `shopify-meta-ads` and `shopify-google-ads`. Marketing Skills `optimization-scaling` adds optional depth when installed; it does not replace those gates. If any gate fails or cannot be verified, recommend no spend increase until measurement, economics, and conversion fundamentals are verified.
+Business-level priority across lenses belongs to this mode unless Marketing Skills `growth-strategy` is installed. If it is, hand it the reconciled findings and let it own the cross-business priority. Paid-media scaling recommendations must pass the scaling gates in `shopify-meta-ads` and `shopify-google-ads`. Marketing Skills `optimization-scaling` adds optional depth when installed; it does not replace those gates. If any gate fails or cannot be verified, recommend no spend increase until measurement, economics, and conversion fundamentals are verified.
 
 Do not run every lens by reflex. Run the lenses the evidence makes plausible and record skipped lenses with the reason.
 
@@ -81,7 +81,7 @@ Do not attach revenue or conversion lift estimates to roadmap items without a cr
 
 ## Engagement scope outline
 
-When the audit is performed by a service provider, translate the roadmap into scope options the merchant can choose between. Derive every option from roadmap items; do not add services the diagnosis does not support.
+When a service provider performs the audit, translate the roadmap into scope options the merchant can choose between. Derive every option from roadmap items; do not add services the diagnosis does not support.
 
 ```yaml
 option:                 # for example: fix list only, implementation, ongoing optimization
@@ -110,9 +110,9 @@ Guardrails:
 
 - Use only public information. Do not create accounts, place orders, submit forms with false details, or probe beyond normal visitor access.
 - Do not estimate the prospect's lost revenue, conversion rate, or ad performance. Do not imply access, a relationship, or urgency that does not exist.
-- Re-check the observation shortly before it is shared; storefronts change.
+- Re-check the observation shortly before sharing it, because storefronts change.
 - This skill drafts outreach; a person reviews and sends it under the outreach, privacy, and consent rules that apply to them and the recipient.
 
 ## Reuse after the audit
 
-Audit findings may become case studies or content only with the merchant's permission. Remove identifying details unless the merchant approves them, keep synthetic and real results distinct, and report outcomes only after they are measured on the source of truth.
+Audit findings may become case studies or content only with the merchant's permission. Remove identifying details unless the merchant approves them. Keep synthetic and real results distinct, and report outcomes only after they are measured on the source of truth.

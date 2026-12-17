@@ -29,11 +29,11 @@ When source truth is incomplete, create a gap list or clearly marked placeholder
 ## Workflow
 
 1. Confirm the named product or template, draft versus implementation scope, traffic context, and client acceptance criteria. Build a product truth table from authoritative inputs.
-2. Identify claim, policy, price, variant, and proof gaps. Continue supported sections while holding dependent copy; exclude unresolved placeholders and unsupported claims from any publishable handoff.
-3. Define the central buyer decision and map the questions needed before commitment, keeping real quotations distinct from paraphrase.
+2. Identify claim, policy, price, variant, and proof gaps. Continue supported sections while holding dependent copy. Exclude unresolved placeholders and unsupported claims from any publishable handoff.
+3. Define the central buyer decision and map the questions the buyer needs to have answered before committing. Keep real quotations distinct from paraphrase.
 4. Audit content order, media, variant and price clarity, purchase controls, proof, policies, mobile behavior, accessibility, and measurement using actual evidence.
 5. Draft the smallest complete message system, placing proof and qualifications beside the claims they support. Preserve approved facts and useful existing content.
-6. Separate product-record copy from shared-template, app, and theme implementation. Handoff technical changes to the responsible specialist with exact scope and source mapping.
+6. Separate product-record copy from shared-template, app, and theme implementation. Hand off technical changes to the responsible specialist with exact scope and source mapping.
 7. QA the draft for truth, links, policy, and source coverage. After any approved implementation, separately inspect rendered variants, price, availability, mobile controls, accessibility, and tracking in the scoped target.
 8. Deliver final supported copy, unresolved decisions, implementation owner, acceptance checks, and actual state. A copy review cannot establish that the saved or live page works.
 

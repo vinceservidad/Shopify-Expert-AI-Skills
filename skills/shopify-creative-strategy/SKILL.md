@@ -28,13 +28,13 @@ Collect objective, audience, awareness and intent evidence, product truth, appro
 ## Workflow
 
 1. Confirm the assigned concepts or assets, audience, placement, approved product and offer facts, deliverable formats, deadline, and production authority.
-2. Reconcile customer, performance, product, and brand evidence. Record provenance and usage rights for supplied quotations, creator material, and proof; missing rights blocks use of that material while original concept drafting can continue.
+2. Reconcile customer, performance, product, and brand evidence. Record provenance and usage rights for supplied quotations, creator material, and proof. Missing rights block use of that material, but original concept drafting can continue.
 3. Define one audience, problem or desire, approved promise, proof path, and action per concept. Never convert a proposed script into a claim that a creator used the product.
 4. Build a matrix across angle, hook, format, proof, visual mechanism, and call to action. Isolate the learning question and controlled elements unless a whole-concept comparison is intentional.
 5. Write production-ready briefs with shot sequence, claim sources, required assets, overlays, accessibility, safe zones, variants, exclusions, and landing destination.
-6. QA scripts and produced assets against approved claims, rights, product demonstrations, captions, destination, and offer continuity. Unsupported testimonials or before-and-after shots must be removed or replaced before release.
+6. QA scripts and produced assets against approved claims, rights, product demonstrations, captions, destination, and offer continuity. Remove or replace unsupported testimonials or before-and-after shots before release.
 7. Define leading indicators, primary business outcome, commercial guardrails, review window, stopping conditions, and learning log. Creative approval alone does not authorize media launch or budget changes.
-8. Handoff versioned briefs or reviewed assets, rights and claim evidence, unresolved production needs, approval state, test owner, and acceptance criteria. Label unproduced concepts and untested assets explicitly.
+8. Hand off versioned briefs or reviewed assets, rights and claim evidence, unresolved production needs, approval state, test owner, and acceptance criteria. Label unproduced concepts and untested assets explicitly.
 
 Use [references/hooks.md](references/hooks.md) for hook development, [references/testing-framework.md](references/testing-framework.md) for test design and briefs, and [references/ftc-endorsement-compliance.md](references/ftc-endorsement-compliance.md) for FTC endorsement and UGC disclosure compliance. Before handoff, run [references/copy-quality-check.md](references/copy-quality-check.md) as a separate pass on every draft that a customer or client will read.
 

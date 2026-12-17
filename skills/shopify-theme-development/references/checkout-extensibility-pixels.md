@@ -5,13 +5,13 @@ Official starting points:
 - <https://shopify.dev/docs/api/web-pixels-api> (Web Pixels API & custom pixels)
 - <https://shopify.dev/docs/apps/build/functions> (Shopify Functions)
 
-Use this playbook when migrating legacy checkout customizations, diagnosing missing conversion tracking on Checkout / Thank You / Order Status pages, or deciding whether a requested change belongs in the theme, a Checkout UI extension, a Web Pixel, or a Shopify Function.
+Use this playbook to migrate legacy checkout customizations or to diagnose missing conversion tracking on Checkout / Thank You / Order Status pages. Also use it to decide whether a requested change belongs in the theme, a Checkout UI extension, a Web Pixel, or a Shopify Function.
 
 ## 1. Legacy sunset rules (`checkout.liquid` & Additional Scripts)
 
-- **No theme edits for checkout**: `checkout.liquid` is deprecated/replaced by Checkout Extensibility, and `Settings → Checkout → Order status page → Additional scripts` (plus legacy ScriptTag checkout injections) are deprecated in favor of Web Pixels and Checkout UI Extensions.
-- **Do not promise theme-level checkout hacks**: Standard Liquid theme files (`layout/`, `templates/`, `sections/`, `assets/`) cannot modify Shopify's hosted Checkout, Thank You, or Order Status markup or inject inline `<script>` tags into checkout.
-- **Migration check**: When a merchant asks why a Thank You page survey, upsell, trust badge, or ad pixel stopped firing or shows an upgrade warning in Shopify Admin, inspect `Settings → Customer events` (Web Pixels) and `Settings → Checkout → Customize` (Checkout Editor / UI Extensions) instead of patching `theme.liquid`.
+- **No theme edits for checkout**: `checkout.liquid` is deprecated/replaced by Checkout Extensibility. `Settings → Checkout → Order status page → Additional scripts` (plus legacy ScriptTag checkout injections) are deprecated in favor of Web Pixels and Checkout UI Extensions.
+- **Do not promise theme-level checkout hacks**: Standard Liquid theme files (`layout/`, `templates/`, `sections/`, `assets/`) cannot modify Shopify's hosted Checkout, Thank You, or Order Status markup. They also cannot inject inline `<script>` tags into checkout.
+- **Migration check**: A merchant may ask why a Thank You page survey, upsell, trust badge, or ad pixel stopped firing or shows an upgrade warning in Shopify Admin. Inspect `Settings → Customer events` (Web Pixels) and `Settings → Checkout → Customize` (Checkout Editor / UI Extensions) instead of patching `theme.liquid`.
 
 ## 2. Picking the right Shopify extension surface
 
@@ -25,14 +25,14 @@ Use this playbook when migrating legacy checkout customizations, diagnosing miss
 
 ## 3. Web Pixels tracking checklist (Custom Pixels & App Pixels)
 
-1. **Prefer official App Pixels first**: Use Shopify's official Google & YouTube channel and Facebook & Instagram channel apps before writing Custom Pixels so server-side conversions and standard events stay maintained.
+1. **Prefer official App Pixels first**: Use Shopify's official Google & YouTube channel and Facebook & Instagram channel apps before writing Custom Pixels. The channel apps maintain server-side conversions and standard events for you.
 2. **Subscribe to standard Shopify customer events**:
    - `page_viewed`, `product_viewed`, `collection_viewed`, `search_submitted`
    - `product_added_to_cart`, `product_removed_from_cart`, `cart_viewed`
    - `checkout_started`, `checkout_contact_info_submitted`, `checkout_address_info_submitted`, `checkout_shipping_info_submitted`, `payment_info_submitted`, `checkout_completed`
-3. **Respect sandbox limits**: Custom Pixels cannot access `window.document` on the parent checkout page, cannot scrape DOM prices, and must read all order totals, currency, line items, and `checkout.order.id` from the `event.data.checkout` payload.
-4. **Deduplicate carefully**: Never fire the same ad pixel in `theme.liquid`, legacy Additional Scripts, AND Customer Events simultaneously. Check `Customer events` and theme app embeds first to prevent double-counted `Purchase` events.
-5. **Verify with Shopify Pixel Helper & test order**: Confirm the pixel status is `Connected` in `Settings → Customer events`, test consent states, and confirm `checkout_completed` fires once with accurate `currencyCode`, `subtotalPrice`, `totalPrice`, and item IDs.
+3. **Respect sandbox limits**: Custom Pixels cannot access `window.document` on the parent checkout page or scrape DOM prices. They must read all order totals, currency, line items, and `checkout.order.id` from the `event.data.checkout` payload.
+4. **Deduplicate carefully**: Never fire the same ad pixel in `theme.liquid`, legacy Additional Scripts, AND Customer Events at the same time. Check `Customer events` and theme app embeds first to prevent double-counted `Purchase` events.
+5. **Verify with Shopify Pixel Helper & test order**: Confirm the pixel status is `Connected` in `Settings → Customer events`, and test consent states. Then confirm `checkout_completed` fires once with accurate `currencyCode`, `subtotalPrice`, `totalPrice`, and item IDs.
 
 ## 4. Shopify Functions diagnostic checklist
 

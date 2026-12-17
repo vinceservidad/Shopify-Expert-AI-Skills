@@ -1,6 +1,6 @@
 # Instructions for Codex and other coding agents
 
-This repository is **Shopify VA Toolkit**, a job-based skill system that helps Shopify virtual assistants, freelancers, merchants, agencies, marketers, and developers perform real assigned Shopify work in the right sequence. It complements Shopify Sidekick and existing Shopify integrations. It is not a new autonomous Shopify operator.
+This repository is **Shopify VA Toolkit**, a job-based skill system. It helps Shopify virtual assistants, freelancers, merchants, agencies, marketers, and developers do real assigned Shopify work in the right order. It complements Shopify Sidekick and existing Shopify integrations. It is not a new autonomous Shopify operator.
 
 **Read first:** [Product brief](docs/product-brief.md) and, for any workflow change, [Job workflow design](docs/job-workflow-design.md).
 
@@ -12,13 +12,13 @@ This repository is **Shopify VA Toolkit**, a job-based skill system that helps S
 - [Skill writing guide](docs/skill-writing-guide.md): procedures, references, examples, evaluations.
 - [Connector guide](docs/plugin-and-connector.md): actual implemented MCP capabilities and limits.
 
-Never duplicate or replace the canonical lifecycle/routing map. Keep 19 skills unless a verified uncovered job genuinely requires another. Do not build a second set of parallel SOPs.
+Never duplicate or replace the canonical lifecycle/routing map. Keep 19 skills unless a verified uncovered job requires another. Do not build a second set of parallel SOPs.
 
 ## Implementing a task or feature
-1. Identify the real hired job, responsible operator, exact client deliverable, constraints and acceptance criteria.
+1. Identify the real hired job, responsible operator, exact client deliverable, constraints, and acceptance criteria.
 2. Read the relevant existing specialist `SKILL.md`, references, and tests. Select one owner skill; add contributors only for distinct decisions.
 3. Find the actual missing step, prerequisite, dependency, decision gate, exception path, quality check, or handoff.
-4. Define the useful order of work: what comes first, what needs approval, what can be skipped, what proves completion. Improve the owner skill or linked reference rather than adding generic prompts.
+4. Define the useful order of work: what comes first, what needs approval, what can be skipped, what proves completion. Improve the owner skill or linked reference instead of adding generic prompts.
 5. Treat `CONTEXT → GOAL → DIAGNOSE → STRATEGY → PLAN → IMPLEMENT → VERIFY → MEASURE → OPTIMIZE` as a **state model**, not nine mandatory steps. Begin at the earliest materially unresolved state; move backward when needed.
 6. Keep evidence, assumptions, unknowns, implementation status, saved/live verification, and business measurement separate.
 7. Implement small cohesive changes with realistic tests or examples for any changed decision behavior.
@@ -43,4 +43,4 @@ python scripts/check_evaluation_evidence.py
 ```
 CI runs locally, not on GitHub Actions: run `bash scripts/ci.sh` before you push and report its result. After a merge to `main`, Cloudflare Workers Builds runs the connector typecheck and tests again before it deploys the guide and connector Workers (see [Deploying the guide](docs/artifacts-deploy.md)). Do not add GitHub Actions workflows.
 
-A workflow evaluation should cover correct skill routing, dependencies, blockers, missing evidence, approvals, QA and terminal state, not just keyword/heading presence.
+A workflow evaluation should cover correct skill routing, dependencies, blockers, missing evidence, approvals, QA, and terminal state. Keyword or heading presence alone is not enough.

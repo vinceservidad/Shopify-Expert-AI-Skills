@@ -35,7 +35,7 @@ When a change alters a decision rule, evidence standard, platform claim, or auth
 1. Add or update a realistic scenario in `evals/core-scenarios.md`.
 2. Review the expected decision, evidence handling, uncertainty, and authorization behavior.
 3. Add an entry to `CHANGELOG.md`.
-4. Do not mark the evaluation passed until the actual output has been reviewed.
+4. Do not mark the evaluation passed until someone has reviewed the actual output.
 
 ## Validation
 
@@ -54,7 +54,7 @@ Before contributing or packaging, run:
 python -m unittest discover -s tests -v
 ```
 
-Packaging runs repository validation automatically. Add a regression test when changing validation or packaging behavior. CI is not on GitHub Actions: `bash scripts/ci.sh` runs every check locally, so run it before you open a pull request. After a merge to `main`, Workers Builds reruns the connector typecheck and tests before it deploys.
+Packaging runs repository validation automatically. Add a regression test when changing validation or packaging behavior. CI does not run on GitHub Actions. `bash scripts/ci.sh` runs every check locally, so run it before you open a pull request. After a merge to `main`, Workers Builds reruns the connector typecheck and tests before it deploys.
 
 The 200-character description ceiling is a repository policy, not the Agent Skills specification's 1,024-character maximum. When the `skills-ref` validator is available, also run it against every changed skill. Neither structural checker proves behavioral quality. See [Repository reliability](docs/reliability.md) for setup, guarantees, limitations, and the next depth milestone.
 

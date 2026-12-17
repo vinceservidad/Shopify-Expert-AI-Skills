@@ -4,7 +4,7 @@ Replace the bracketed fields and attach the evidence named in the request. Keep 
 
 ## Practical VA jobs
 
-For each job, attach its owner guide and [workflow reference](va-workflows.md#choose-a-job), then provide the named client files in chat or project files. The 0.2.8 connector can list and prepare these jobs. Workflows run only when requested.
+For each job, attach its owner guide and [workflow reference](va-workflows.md#choose-a-job), then provide the named client files in chat or project files. The 0.2.8 connector can list and prepare these jobs. Workflows run only when you request them.
 
 ### Set up my client's work guide
 
@@ -422,7 +422,7 @@ Evidence: [conversion actions, settings, history, search terms, keywords,
 campaigns, products, feed diagnostics, assets, landing pages, Shopify orders,
 economics, inventory, and capacity].
 
-Separate Brand Defence, non-brand Search, Shopping, Performance Max, products,
+Separate Brand Defense, non-brand Search, Shopping, Performance Max, products,
 and queries where evidence allows. Use "Primary conversion action" only for
 the Google Ads setting. Do not equate blended ROAS with acquisition profit.
 Provide facts, calculations, unknowns, controlled recommendations, guardrails,

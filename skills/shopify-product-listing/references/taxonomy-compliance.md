@@ -8,7 +8,7 @@ Official starting points:
 - <https://support.google.com/merchants/answer/6324478> (Google Merchant Center `identifier_exists` specification)
 - <https://eur-lex.europa.eu/eli/reg/2023/988/oj> (EU General Product Safety Regulation, Regulation (EU) 2023/988)
 
-Use this playbook when mapping Shopify categories and category metafields, product identifiers, customs fields, and EU product safety disclosures on individual Shopify product listings. Never invent barcodes, HS codes, manufacturer details, or safety claims; flag missing compliance inputs for the merchant owner.
+Use this playbook to map Shopify categories and category metafields, product identifiers, customs fields, and EU product safety disclosures on individual Shopify product listings. Never invent barcodes, HS codes, manufacturer details, or safety claims. Flag missing compliance inputs for the merchant owner.
 
 ## 1. Shopify Standard Product Taxonomy and Category Metafields
 
@@ -32,14 +32,14 @@ External sales channels rely on accurate variant-level product identifiers to ma
 
 - GTIN (`Barcode` field in Shopify): enter the manufacturer-assigned UPC (12 digits), EAN (13 digits), JAN, or ISBN exactly as issued. Never make up placeholder numbers or reuse another SKU's barcode.
 - MPN (Manufacturer Part Number): store the supplier's model or style code in the merchant's approved field or metafield when selling branded or multi-model goods.
-- Custom or handmade goods without a GTIN: leave `Barcode` blank and follow the target channel's exemption rule (for example setting `identifier_exists` to `no` in Google Merchant Center only when the item genuinely has no assigned GTIN and MPN, or using Shopify's no-barcode declaration where supported for EU customs).
+- Custom or handmade goods without a GTIN: leave `Barcode` blank and follow the target channel's exemption rule. For example, set `identifier_exists` to `no` in Google Merchant Center only when the item genuinely has no assigned GTIN and MPN, or use Shopify's no-barcode declaration where supported for EU customs.
 
 ## 3. International customs fields (HS Code and Country of Origin)
 
 For any physical product shipped across borders, populate both customs fields under the variant's Shipping and Customs section:
 
 - Country/Region of origin: the country where the product was manufactured, produced, or underwent its last major processing (confirmed from supplier documentation, not guessed from the warehouse address).
-- Harmonized System (HS) code: the 6-digit international tariff prefix (plus country-specific digits when required by the destination market).
+- Harmonized System (HS) code: the 6-digit international tariff prefix (plus country-specific digits when the destination market requires them).
 
 Missing HS codes or country of origin cause inaccurate duty estimates in Shopify Markets and increase the risk of customs holds or returned parcels.
 
@@ -58,7 +58,7 @@ For non-food consumer products offered to shoppers in the European Union, EU GPS
 
 ## 5. Pre-publish QA checks
 
-1. Confirm `Category` is the most specific valid Standard Product Taxonomy node and required Category Metafields are populated from approved product data.
+1. Confirm `Category` is the most specific valid Standard Product Taxonomy node. Check that required Category Metafields are populated from approved product data.
 2. Confirm every variant `Barcode` is verified against the supplier sheet (or explicitly documented as exempt/custom).
 3. Confirm `Country of origin` and `HS code` are populated for all internationally shipped physical products.
 4. For EU-targeted catalogs, confirm GPSR metafields exist, contain owner-approved text, and actually render on the live EU market product template before publishing.

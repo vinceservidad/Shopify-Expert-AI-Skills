@@ -14,7 +14,7 @@
 - lapse and win-back
 - suppression, sunset, and re-permission
 
-Not every brand needs every flow. Choose based on the customer journey, product cycle, event quality, economics, and message capacity.
+Not every brand needs every flow. Choose flows based on the customer journey, product cycle, event quality, economics, and message capacity.
 
 ## Event contract
 
@@ -54,7 +54,7 @@ Separate:
 - realized Shopify orders, net revenue, contribution profit, refunds, and retention
 - incrementality from holdouts or credible comparisons
 
-Attributed revenue across channels overlaps and should not be added together as realized revenue.
+Attributed revenue overlaps across channels. Do not add it together as realized revenue.
 
 ## Message brief
 

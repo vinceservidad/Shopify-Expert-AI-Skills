@@ -2,7 +2,7 @@
 
 ## Query evidence
 
-Prefer current first-party Search Console query and page data, then supplement with credible research tools and live result inspection when available. Label estimated volume and difficulty as estimates with source and date.
+Prefer current first-party Search Console query and page data. Supplement it with credible research tools and live result inspection when available. Label estimated volume and difficulty as estimates with source and date.
 
 ## Intent record
 
@@ -34,7 +34,7 @@ Assign one primary destination per intent and market unless distinct pages satis
 
 ## On-page evidence
 
-Align title, primary heading, copy, product or collection content, metadata, media, internal anchors, and structured data with the actual page. Preserve readability and product truth. Keyword repetition is not a substitute for satisfying intent.
+Align title, primary heading, copy, product or collection content, metadata, media, internal anchors, and structured data with the actual page. Preserve readability and product truth. Repeating keywords does not satisfy intent.
 
 ## Cannibalization review
 

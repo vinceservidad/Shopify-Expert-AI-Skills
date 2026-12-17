@@ -6,7 +6,7 @@ This is the project context for Codex, Claude Code, and contributors. It describ
 
 Merchants and ecommerce agencies hire Shopify VAs, freelancers, specialists, and developers for concrete jobs: product research, product listings, catalog maintenance, merchandising, store audits, CRO, SEO, ads, email, support, order workflows, analytics, automations, and theme development.
 
-The toolkit should help those people see what to do first, what comes next, what is blocked, how to check the result, and what to hand back to the client. A beginner should have a clear path; an experienced operator should skip unnecessary steps. The goal is to reduce guesswork and rework while keeping delivery consistent. Do not claim proven time or revenue gains without evidence.
+The toolkit should help those people see what to do first, what comes next, what is blocked, how to check the result, and what to hand back to the client. A beginner should have a clear path. An experienced operator should skip unnecessary steps. The goal is to reduce guesswork and rework while keeping delivery consistent. Do not claim proven time or revenue gains without evidence.
 
 ## What it is and is not
 
@@ -50,22 +50,22 @@ Real client / merchant assignment
 The canonical [Shopify Store Operating Lifecycle](../skills/shopify-va/references/store-operating-lifecycle.md) remains:
 `CONTEXT → GOAL → DIAGNOSE → STRATEGY → PLAN → IMPLEMENT → VERIFY → MEASURE → OPTIMIZE ↺`.
 
-**This is a state model.** Start at the earliest unresolved step relevant to the task. An already-approved listing may start near implementation; a CRO investigation begins with sound diagnosis; a simple support draft may need only policy checks and drafting. Never force all stages or confuse completion of a stage with permission.
+**This is a state model.** Start at the earliest unresolved step relevant to the task. An already-approved listing may start near implementation. A CRO investigation begins with sound diagnosis, and a simple support draft may need only policy checks and drafting. Never force all stages or confuse completion of a stage with permission.
 
 ## Non-negotiable design principles
 
-1. **Job first, not prompt first.** Define the client's real expected output, and the role responsible.
+1. **Job first, not prompt first.** Define the client's real expected output and the role responsible.
 2. **Dependencies before actions.** Product truth precedes listing; policy precedes support action; data validation precedes causal diagnosis; approval precedes live modification.
 3. **One owner.** Specialists own domain decisions; the VA coordinator handles multi-task routing, exceptions, and handoffs.
 4. **Evidence over invention.** Unknown commercial/product facts stay unknown. Never invent results or verified state.
 5. **Appropriate human control.** Read/draft/inactive/live permissions are distinct, and sensitive changes require explicit authorization.
 6. **Verification before claiming completion.** Confirm authoritative saved/live target, representative conditions, and rollback when relevant.
-7. **Right-sized workflow.** Short tasks stay short; risky, cross-system tasks warrant more checks.
-8. **No platform competition.** Shopify supplies native store features and integrations; this toolkit teaches repeatable skillful work across supported AI hosts.
+7. **Right-sized workflow.** Short tasks stay short. Risky, cross-system tasks need more checks.
+8. **No platform competition.** Shopify supplies native store features and integrations. This toolkit teaches repeatable, skillful work across supported AI hosts.
 
 ## Actual connector boundary
 
-The repository's custom MCP currently exposes **read-only** Shopify shop, product, variant, inventory, and limited order-summary evidence when connected; it does not expose writes, refunds, publishing, ad changes, or a proven hosted client integration. Consult [plugin and connector documentation](plugin-and-connector.md) before making technical or deployment claims. Official Shopify tools may have their own permissions; do not assume any are installed or enabled.
+The repository's custom MCP currently exposes **read-only** Shopify shop, product, variant, inventory, and limited order-summary evidence when connected. It does not expose writes, refunds, publishing, ad changes, or a proven hosted client integration. Read the [plugin and connector documentation](plugin-and-connector.md) before making technical or deployment claims. Official Shopify tools may have their own permissions. Do not assume any are installed or enabled.
 
 ## Development priorities
 
@@ -74,8 +74,8 @@ The repository's custom MCP currently exposes **read-only** Shopify shop, produc
 3. Improve one workflow at a time with [job workflow design](job-workflow-design.md). Reuse canonical references.
 4. Validate with realistic cases that test decisions, missing data, handoffs, and failure modes, not answer-style mimicry.
 5. Add platform/tool integration only when it materially improves the job and can be permissioned and verified.
-6. Measure usefulness when real observations exist (completion accuracy, defects, escalation quality, time to verified completion); never invent productivity claims.
+6. Measure usefulness when real observations exist (completion accuracy, defects, escalation quality, time to verified completion). Never invent productivity claims.
 
 ## Definition of success
 
-A Shopify VA or specialist can identify the right first action, dependencies, approved scope, skill owner, next step, completion criteria, QA, and client-facing handoff without guessing. Blocked work is marked blocked; a polished answer is not confused with an implemented store change.
+A Shopify VA or specialist can identify the right first action, dependencies, approved scope, skill owner, next step, completion criteria, QA, and client-facing handoff without guessing. Blocked work is marked blocked, and no one mistakes a polished answer for an implemented store change.

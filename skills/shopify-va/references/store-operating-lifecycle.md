@@ -17,7 +17,7 @@ The same lifecycle works at different levels of responsibility:
 - **Merchant / store owner:** define outcomes, approve tradeoffs, authorize live changes, and judge business results.
 - **Freelancer / consultant:** diagnose, recommend, plan, implement within scope, verify, and report evidence without claiming authority the client did not grant.
 - **Agency / specialist:** own domain decisions, coordinate dependencies, preserve source-of-truth evidence, and separate recommendation from implementation.
-- **Shopify VA:** execute defined procedures, route specialist decisions, verify terminal states, and escalate exceptions rather than inventing judgment.
+- **Shopify VA:** execute defined procedures, route specialist decisions, verify terminal states, and escalate exceptions instead of inventing judgment.
 - **Developer:** diagnose technical causes, implement the smallest compatible change, validate representative states, and distinguish preview/upload/publish/live/verified.
 - **Marketer / growth operator:** connect storefront, merchandising, lifecycle, acquisition, measurement, and commercial outcomes without double-counting attribution.
 
@@ -42,7 +42,7 @@ Different roles may enter at different stages. Role does not change the evidence
 1. Identify the requested result and the current observed state.
 2. Check whether the request already supplies enough safe context and a bounded objective.
 3. Identify the earliest unresolved stage that could reverse the requested decision.
-4. Start there. Do not restart at `context` simply because the lifecycle begins there.
+4. Start there. Do not restart at `context` just because the lifecycle begins there.
 5. Do not skip a blocking earlier stage. Missing product truth can block a listing; unclear economics can block a commercial decision; unresolved current state can block a second refund; missing authorization can block implementation.
 6. Route substantive decisions to one owner skill. Add another skill only for a distinct dependency.
 7. Name the next stage only when continuity matters. A completed bounded task does not need a manufactured next step.
@@ -79,7 +79,7 @@ Technical examples:
 - correct a catalog mapping without overwriting later authorized edits
 - make a Flow idempotent and observable before enabling it
 
-Do not replace the real goal with a convenient proxy. CTR, sessions, attributed revenue, AOV, or a passing build may be supporting signals rather than the requested outcome.
+Do not replace the real goal with a convenient proxy. CTR, sessions, attributed revenue, AOV, or a passing build may be supporting signals, not the requested outcome.
 
 ### 3. Diagnose
 
@@ -113,7 +113,7 @@ Strategy is the chosen approach and tradeoff, not a task list.
 Examples:
 
 - fix message hierarchy and product-decision friction before redesigning the whole theme
-- make Shopify's variant state the source of truth rather than maintaining a second custom state system
+- make Shopify's variant state the source of truth instead of maintaining a second custom state system
 - recover only corrupted catalog fields from the backup while preserving later authorized edits
 - protect current profitable product coverage while testing a narrower merchandising change
 
@@ -157,7 +157,7 @@ Examples:
 
 ### 7. Verify
 
-Verification is a first-class stage because Shopify work frequently crosses configuration, rendering, publication, market, variant, app, feed, and asynchronous processing boundaries.
+Verification is a first-class stage because Shopify work often crosses configuration, rendering, publication, market, variant, app, feed, and asynchronous processing boundaries.
 
 Verify against the authoritative state, not memory or the change request.
 

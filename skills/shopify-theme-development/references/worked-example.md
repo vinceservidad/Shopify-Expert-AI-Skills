@@ -2,7 +2,7 @@
 
 **Teaching implementation. Not a production theme, live checkout test, or approval to publish.**
 
-The [three-variant input](../assets/worked-example/input.json) defines a synthetic single-option mug. Source files are included in this skill:
+The [three-variant input](../assets/worked-example/input.json) defines a synthetic single-option mug. This skill includes the source files:
 
 - [Product section](../assets/worked-example/theme/sections/main-product.liquid)
 - [Variant controller](../assets/worked-example/theme/assets/skills-variant-picker.js)
@@ -13,7 +13,7 @@ The [three-variant input](../assets/worked-example/input.json) defines a synthet
 
 ## Reproduction and acceptance criteria
 
-A frequent implementation error is to update the visible option label while leaving the purchase form's variant ID or price unchanged. In this fixture, choosing Moss must display £26 and submit ID `102`; Clay must display £28 and disable the unavailable purchase action. Sand starts at £24 and ID `101`.
+A common implementation error updates the visible option label but leaves the purchase form's variant ID or price unchanged. In this fixture, choosing Moss must display £26 and submit ID `102`. Clay must display £28 and disable the unavailable purchase action. Sand starts at £24 and ID `101`.
 
 Treat that as the problem to reproduce in the target theme, not proof that every theme has the bug. Inspect existing forms, events, working-tree changes and app dependencies before adapting anything.
 
@@ -23,7 +23,7 @@ Use one custom element per product component. Scope every DOM lookup to that ins
 
 The controller updates the price, hidden ID, purchase-button availability, accessible current selection, and live status together. Browser history restores the selected variant. An invalid historical ID clears the stale ID and disables submission. Text is assigned with `textContent`, not inserted as HTML.
 
-An `AbortController` removes listeners when the element disconnects, and the registration guard prevents duplicate custom-element definitions. Loading the asset once from the teaching layout allows newly inserted elements to initialize without depending on inline scripts inside replaced section HTML.
+An `AbortController` removes listeners when the element disconnects, and the registration guard prevents duplicate custom-element definitions. Loading the asset once from the teaching layout lets newly inserted elements initialize without depending on inline scripts inside replaced section HTML.
 
 ## Expected state checks
 
@@ -41,7 +41,7 @@ An `AbortController` removes listeners when the element disconnects, and the reg
 
 ## Test boundaries and rollout
 
-The repository tests this example with the real JavaScript in a synthetic HTML test fixture. It also renders the actual JSON template, Liquid section and layout with Shopify's official open-source Liquid core, then runs Chromium checks on that output, including a direct sold-out deep link, fresh section replacement, unique form IDs, escaped supplied titles, and a browser POST captured on localhost. Check counts live in the theme verification guide linked below.
+The repository tests this example with the real JavaScript in a synthetic HTML test fixture. It also renders the actual JSON template, Liquid section and layout with Shopify's official open-source Liquid core. Chromium checks then run on that output, including a direct sold-out deep link, fresh section replacement, unique form IDs, escaped supplied titles, and a browser POST captured on localhost. Check counts live in the theme verification guide linked below.
 
 **The Liquid core is authentic; Shopify-specific extensions and data are explicit local test adapters.** Product forms, schema handling, money/translation/asset filters and product/request objects are modeled narrowly for this fixture. Renderer regressions check state rendering and reject invalid or unsupported inputs. Theme Check remains a separate Shopify-owned static check. These are authored integration checks, not independent model evaluations, actual theme-editor operation, Shopify cart acceptance, market-pricing verification or live-store evidence. See the repository's [theme verification evidence and reproduction guide](https://github.com/vinceservidad/Shopify-Expert-AI-Skills/blob/main/docs/theme-verification.md) for the exact boundaries.
 
@@ -49,7 +49,7 @@ This deliberately small example excludes variant-specific media, selling plans, 
 
 For larger catalogs, use the high-variant guidance in [Liquid patterns](liquid-patterns.md). The local fixture does not model Shopify's variant-array limit or deferred option rendering.
 
-Before production use, integrate the smallest compatible change into an unpublished development theme. Run Theme Check, inspect actual rendered variants and media, test apps, markets, editor re-rendering, keyboard and screen-reader behavior, and confirm the cart receives the intended variant. Publish only with explicit approval and verify the canonical storefront afterward. Keep the prior theme/version for rollback.
+Before production use, integrate the smallest compatible change into an unpublished development theme. Run Theme Check and inspect actual rendered variants and media. Test apps, markets, editor re-rendering, and keyboard and screen-reader behavior, then confirm the cart receives the intended variant. Publish only with explicit approval and verify the canonical storefront afterward. Keep the prior theme/version for rollback.
 
 ## Official sources
 

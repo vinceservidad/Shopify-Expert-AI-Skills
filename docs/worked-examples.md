@@ -25,7 +25,7 @@ python -m unittest discover -s tests -v
 
 The expected JSON was specified separately from the runner. Do not regenerate expected files automatically whenever code changes. Review the source evidence and arithmetic before accepting an intentional difference.
 
-The runner is deliberately bounded to these synthetic cases. It rejects production-mode inputs, never connects to Shopify, never creates an import payload, and does not mutate the input records. It is not a general store analyzer or listing generator.
+The runner deliberately handles only these synthetic cases. It rejects production-mode inputs, never connects to Shopify, never creates an import payload, and does not mutate the input records. It is not a general store analyzer or listing generator.
 
 ## Run browser checks
 
@@ -40,7 +40,7 @@ python -m unittest discover -s tests/theme -v
 python -m unittest discover -s tests/browser -p 'check_*.py' -v
 ```
 
-On Linux hosts that lack browser system libraries, use Playwright's documented dependency installation for that host. A preinstalled compatible Chromium binary can be selected with `BROWSER_EXECUTABLE`. Restricted environments may block localhost navigation; record that as a blocked environment, not a code pass or a skipped success. The `theme` stage of `scripts/ci.sh` runs the browser checks in CI.
+On Linux hosts that lack browser system libraries, use Playwright's documented dependency installation for that host. To use a preinstalled compatible Chromium binary, set `BROWSER_EXECUTABLE`. Restricted environments may block localhost navigation. Record that as a blocked environment, not a code pass or a skipped success. The `theme` stage of `scripts/ci.sh` runs the browser checks in CI.
 
 The original harness uses the real example JavaScript with hand-written HTML. A separate path renders the actual section, JSON template and layout through Shopify's official Liquid core with explicit local adapters for proprietary extensions. The browser captures a synthetic product-form POST locally. Neither path contacts Shopify or submits an order. See [Theme verification](theme-verification.md) for tested behavior and the remaining hosted-editor/cart boundary. Static Liquid/JSON checking is separate:
 

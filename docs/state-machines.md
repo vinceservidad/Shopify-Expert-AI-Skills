@@ -1,6 +1,6 @@
 # Implicit state machines
 
-A map of the state the connector, Worker and scripts keep without naming it as a state machine. It was first written on 2026-12-10 from a review of the code. Six of the risky machines were then checked with runnable probe tests. Use this page to find where state lives before you change auth, storage or the scripts. Statuses are as of 2026-12-11.
+This page maps the state that the connector, Worker and scripts keep without naming it as a state machine. It was first written on 2026-12-10 from a review of the code. Six of the risky machines were then checked with runnable probe tests. Use this page to find where state lives before you change auth, storage or the scripts. Statuses are as of 2026-12-11.
 
 ## Findings and status
 

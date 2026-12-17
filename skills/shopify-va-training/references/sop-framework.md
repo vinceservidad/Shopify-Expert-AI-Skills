@@ -25,7 +25,7 @@ last_reviewed:
 
 ## Procedure rules
 
-- Use current interface labels only when verified and date the screenshots.
+- Use current interface labels only when verified, and date the screenshots.
 - Explain why a decision point matters, not only where to click.
 - Keep owner-only, financial, destructive, and sensitive actions outside a VA SOP unless the role explicitly includes them.
 - Use examples that do not contain live secrets or unnecessary customer data.

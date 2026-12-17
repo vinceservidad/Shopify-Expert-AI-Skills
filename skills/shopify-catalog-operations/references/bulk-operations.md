@@ -21,7 +21,7 @@ Verify the current CSV template, fields, encoding, overwrite behavior, product-p
 
 ## Pilot
 
-Choose a small representative set containing simple and complex products, variants, images, metafields, and exceptions. The pilot must be large enough to exercise the field-mapping paths, not a universal percentage.
+Choose a small representative set containing simple and complex products, variants, images, metafields, and exceptions. Size the pilot to exercise the field-mapping paths; no universal percentage applies.
 
 ## Batch record
 
@@ -53,12 +53,12 @@ rollback:
 
 For a failed pilot, show each record's approved target, latest observed fields,
 protected-field deviations and downstream state. A correctly unchanged no-op is
-not a missing write; a correct target field does not make a record conforming if
+not a missing write. A correct target field does not make a record conforming if
 another protected field drifted. Report transport counts, actual field changes,
 fully conforming records and downstream verification separately.
 
 Draft recovery as explicit current-to-target field changes, citing the backup
-and any later authorized edits. Obtain approval for corrective writes, then
+and any later authorized edits. Get approval for corrective writes, then
 re-query corrected and protected fields, check the relevant downstream output,
 and repeat a bounded pilot. Keep broad execution stopped until the deviation is
 explained and the agreed acceptance checks pass. Existing authorization for

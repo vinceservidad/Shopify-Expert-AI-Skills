@@ -14,7 +14,7 @@ Official starting points:
 - <https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html> (WCAG 2.2 SC 2.5.8 Target Size Minimum)
 - <https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html> (WCAG 2.2 SC 2.4.11 Focus Not Obscured Minimum)
 
-Use this playbook when auditing or updating Shopify theme code for Core Web Vitals, cleaning up legacy `ScriptTag` or app snippet bloat, or checking storefront templates against WCAG 2.2 Level AA accessibility criteria. Always inspect the target theme first and never publish theme changes without explicit approval.
+Use this playbook to audit or update Shopify theme code for Core Web Vitals, clean up legacy `ScriptTag` or app snippet bloat, or check storefront templates against WCAG 2.2 Level AA accessibility criteria. Inspect the target theme first. Never publish theme changes without explicit approval.
 
 ## 1. Shopify Theme Check and CLI baseline
 
@@ -32,7 +32,7 @@ High-impact performance checks enforced by Theme Check:
 - `ParserBlockingScript`: catches `<script src="...">` tags missing `defer` or `async`.
 - `AssetPreload`: prefers Liquid preload filters over manual preload markup that can drift from CDN asset URLs.
 - `CdnPreconnect`: flags missing or redundant preconnect hints for Shopify's CDN.
-- `AssetSizeCSS` and `AssetSizeJavaScript`: flags oversized CSS or JS payloads that hurt mobile load and interaction times.
+- `AssetSizeCSS` and `AssetSizeJavaScript`: flag oversized CSS or JS payloads that hurt mobile load and interaction times.
 
 ## 2. Core Web Vitals: Web Performance Dashboard vs Lighthouse
 
@@ -64,11 +64,11 @@ Choose the supported integration surface when auditing or replacing legacy code:
 | Site-wide widget (chat, popup, announcement) | App Embed (Theme App Extension) | Merchants toggle it on or off in Theme Editor; uninstalling leaves no orphan code |
 | Conversion and analytics tracking | Web Pixels (`Settings > Customer events`) | Runs inside a privacy-aware sandbox across storefront and checkout |
 
-When cleaning up uninstalled apps from a theme, inspect `layout/theme.liquid`, `templates/`, and `snippets/` for leftover `{% render %}` calls, inline `<script>` loaders, or dead external URLs returning 404 errors. Duplicate the theme before removing any snippet and verify the preview across desktop and mobile.
+When cleaning up uninstalled apps from a theme, inspect `layout/theme.liquid`, `templates/`, and `snippets/` for leftover `{% render %}` calls, inline `<script>` loaders, or dead external URLs that return 404 errors. Duplicate the theme before removing any snippet, then verify the preview on desktop and mobile.
 
 ## 4. WCAG 2.2 Level AA storefront accessibility checks
 
-Shopify hosts and maintains accessibility inside Checkout, while the merchant and theme developer own storefront templates (such as navigation, collections, product pages, and cart drawers).
+Shopify hosts and maintains accessibility inside Checkout. The merchant and theme developer own storefront templates (such as navigation, collections, product pages, and cart drawers).
 
 Run both automated checks (Lighthouse Accessibility or axe) and manual keyboard checks on every modified template:
 
@@ -76,11 +76,11 @@ Run both automated checks (Lighthouse Accessibility or axe) and manual keyboard 
 2. Focus Not Obscured (WCAG 2.2 SC 2.4.11, Level AA): when tabbing down and back up a page, the focused element must never be completely hidden behind sticky headers, announcement bars, cookie banners, or chat launchers. Add CSS `scroll-margin-top` or `scroll-padding-top` to match sticky header height.
 3. Target Size Minimum (WCAG 2.2 SC 2.5.8, Level AA): clickable and tappable controls such as color swatches, pagination dots, close buttons, and quantity steppers must be at least `24 x 24` CSS pixels (unless they meet a documented WCAG exception such as inline text links or sufficient spacing).
 4. Visible focus and contrast: never strip `:focus-visible` outlines without providing a clear replacement. Check text contrast (at least `4.5:1` for normal text and `3:1` for large text or UI components).
-5. Semantics, labels, and alt text: pair every form input with a visible `<label for="...">` because placeholder text alone is not a label. Keep heading levels ordered, and output descriptive `alt` text on product media (or empty `alt=""` on purely decorative images).
+5. Semantics, labels, and alt text: pair every form input with a visible `<label for="...">`. Placeholder text alone is not a label. Keep heading levels ordered, and output descriptive `alt` text on product media (or empty `alt=""` on purely decorative images).
 6. Dialogs and live updates: trap focus inside open drawers or modals, return focus to the trigger on close, and announce dynamic cart or error updates using `aria-live="polite"` or `role="alert"`.
 
 ## 5. Verification before handoff
 
 1. Run `shopify theme check` and resolve new errors introduced in scoped files.
 2. Test affected templates at desktop and `390px` mobile widths with keyboard-only navigation.
-3. Record before/after Lighthouse lab metrics on the preview URL, note that Web Performance Dashboard field data updates over time after publish, and keep publishing gated on explicit merchant approval.
+3. Record before/after Lighthouse lab metrics on the preview URL. Note that Web Performance Dashboard field data updates over time after publish. Keep publishing gated on explicit merchant approval.

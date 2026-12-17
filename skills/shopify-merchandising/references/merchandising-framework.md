@@ -52,4 +52,4 @@ review_date:
 
 ## Recommendation rules
 
-A cross-sell, upsell, bundle, or recommendation should have a clear customer relationship, product compatibility, availability, offer truth, margin guardrail, and fulfillment feasibility. Avoid irrelevant attachment that adds friction or creates return risk.
+Each cross-sell, upsell, bundle, or recommendation needs a clear customer relationship, product compatibility, availability, offer truth, margin guardrail, and fulfillment feasibility. Avoid irrelevant attachment that adds friction or creates return risk.

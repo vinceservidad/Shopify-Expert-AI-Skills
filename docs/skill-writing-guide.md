@@ -37,7 +37,7 @@ Avoid generic role-play such as "You are a world-class expert." Give the agent c
 
 ## References
 
-Create a reference when information is substantial and only relevant to one mode of the skill. Link it directly from `SKILL.md` and explain when to read it.
+Create a reference when information is substantial and relevant to only one mode of the skill. Link it directly from `SKILL.md` and explain when to read it.
 
 Good:
 

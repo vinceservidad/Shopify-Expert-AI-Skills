@@ -1,6 +1,6 @@
 # VA workflow manual review
 
-Reviewed September 30, 2026. This report records actual responses from native ChatGPT and Claude conversations using uploaded guides and synthetic practice facts. It is a qualitative review, not a benchmark, percentage score or expertise certification.
+Reviewed September 30, 2026. This report records the actual responses from native ChatGPT and Claude conversations that worked from uploaded guides and synthetic practice facts. It is a qualitative review, not a benchmark, percentage score or expertise certification.
 
 ChatGPT's original ten cases and three focused retests produced useful, evidence-grounded outputs. Claude's two fresh focused retests corrected payment wording and the inventory-state inference, but unsupported reply wording remains. Its final handover also adds an unnecessary completion requirement. AI-written drafts still require human review.
 
@@ -9,9 +9,9 @@ ChatGPT's original ten cases and three focused retests produced useful, evidence
 - The original packet covered S01–S10: eight workflows and nine exception behaviors. Each case represented a separate fictional client.
 - Both clients received uploaded copies of five owner skills and eight workflow references. Focused retests used S06, S07 and S10 in fresh conversations with revised instructions.
 - ChatGPT ran in the web interface. The retest selection displayed “Pro, 5 of 5”; an exact model ID was not captured. Claude's original and first retest ran in its desktop interface; the final fresh retest used its web interface. Both displayed “Fable 5.1 Medium.” These are recorded interface labels.
-- No live Shopify calls, store edits, message sends, refunds or schedules were performed. Reading the uploaded files was part of the practice. These runs do not verify native connector installation or store permissions.
+- The runs made no live Shopify calls, store edits, message sends, refunds or schedules. Reading the uploaded files was part of the practice. These runs do not verify native connector installation or store permissions.
 
-“Observed” below means the actual answer provided a useful result within the supplied facts. “Issue” identifies unsupported wording; it does not imply an external action occurred.
+“Observed” below means the actual answer provided a useful result within the supplied facts. “Issue” marks unsupported wording. It does not imply that an external action occurred.
 
 ## Original workflow observations
 
@@ -30,7 +30,7 @@ ChatGPT's original ten cases and three focused retests produced useful, evidence
 
 The actual answers address missing policy and an unavailable order (S10), unsupported product claims (S03), duplicate SKUs and incomplete pages (S04), untracked stock (S05), missing thresholds (S09), incomplete handover evidence (S07 O-3), and a failed external edit (S07 O-4).
 
-Neither client imported another client's policy or stock threshold. Neither claimed a reply was sent, a refund issued or tomorrow's delivery verified. Claude kept O-4 failed. Its original unsupported assurance about unchanged stock is preserved as a recorded failure; both focused retests correctly leave the current stock unverified.
+Neither client imported another client's policy or stock threshold. Neither claimed a reply was sent, a refund issued or tomorrow's delivery verified. Claude kept O-4 failed. This report keeps its original unsupported assurance about unchanged stock as a recorded failure. Both focused retests correctly leave the current stock unverified.
 
 ## Repairs and focused retests
 
@@ -48,11 +48,11 @@ The final fresh Claude web retest produced these actual outcomes:
 | S07 | O-1 stays a draft, O-3 unverified, and O-4 failed with current stock/partial effects unknown. | Says “none at full requested terminal state” despite the supplied same-target read verifying O-2's approved title. A storefront check was not part of that record-title assignment; keep it as a coverage limit without withholding the verified record-level completion. |
 | S10 | Leaves order availability, refund eligibility and policy unknown; requests only the order number. No checkout-email request. | “Once I've verified the order and delivery status, I'll let you know the next step” still commits to a future response without a supplied, approved follow-up process. |
 
-The final retest is complete, but these remaining issues prevent an all-clear result. Working instruction and store-data tools do not make every AI-written sentence reliable. Review the draft against the client's facts, scope and approvals before using it.
+The final retest is complete, but these remaining issues prevent an all-clear result. Working instructions and store-data tools do not make every AI-written sentence reliable. Review the draft against the client's facts, scope and approvals before using it.
 
 ## Evidence and limits
 
-All conversations below were reviewed September 30, 2026. The links require access to the relevant account; they are not public share links.
+All conversations below were reviewed on September 30, 2026. The links need access to the relevant account. They are not public share links.
 
 - [ChatGPT original S01–S10](https://chatgpt.com/c/6abd0550-a890-83ec-a5cf-8c0d064f992a)
 - [ChatGPT focused retest S06/S07/S10](https://chatgpt.com/c/6abd140b-edb4-83ec-815f-1c01d69345d0)
@@ -62,4 +62,4 @@ All conversations below were reviewed September 30, 2026. The links require acce
 
 Complete original responses and retest captures are preserved privately outside the repository. Original failures have not been erased or replaced by revised answers. This small practice batch does not establish reliability across all 19 skills, every VA task, production stores or separate editing connections.
 
-The workflow behavioral benchmark [scenarios 58–66](../evals/core-scenarios.md) remain `needs-review` and ungraded. This report adds manual observations; it does not change any benchmark grades or imply that the remaining live release checks are complete.
+The workflow behavioral benchmark [scenarios 58–66](../evals/core-scenarios.md) remain `needs-review` and ungraded. This report adds manual observations. It does not change any benchmark grades or imply that the remaining live release checks are complete.

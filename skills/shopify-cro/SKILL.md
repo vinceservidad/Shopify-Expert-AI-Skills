@@ -31,13 +31,13 @@ Confirm that compared rates use compatible numerators, denominators, filters, ti
 1. Define the requested decision, funnel, business outcome, compatible rate definitions, eligible population, period, comparison, and evidence quality.
 2. Localize the change to acquisition, landing, discovery, product evaluation, cart, checkout, payment, fulfillment, or retention.
 3. Check measurement, traffic mix, stock, price, offer, seasonality, and operations before declaring UX friction. If instrumentation is unreliable, route its repair and revalidation to `shopify-analytics` before using it to judge a test.
-4. Separate reproducible functional defects from uncertain behavioral hypotheses. Route a broken control for scoped correction; do not require an experiment to establish whether the control functions.
+4. Separate reproducible functional defects from uncertain behavioral hypotheses. Route a broken control for scoped correction. Do not require an experiment to establish whether the control functions.
 5. For a hypothesis, name the observed problem, proposed mechanism, smallest reversible change, expected direction, alternatives, and falsifying evidence.
 6. Define assignment, eligibility, exposure and conversion QA, primary metric, commercial and customer guardrails, decision rule, minimum duration, and stopping rule. Insufficient volume supports a bounded research or usability plan, not an invented sample size.
 7. Obtain implementation and launch approval, then verify the authorized variant, control, event parity, and purchase path before accepting exposure. Stop on invalid data or harm.
-8. Review data quality and guardrails before interpreting the outcome. Report valid, invalid, or inconclusive results honestly; handoff the decision, uncertainty, rollback or follow-up, and owner without claiming lift from publication.
+8. Review data quality and guardrails before interpreting the outcome. Report valid, invalid, or inconclusive results honestly. Hand off the decision, uncertainty, rollback or follow-up, and owner without claiming lift from publication.
 
-Use [references/conversion-frameworks.md](references/conversion-frameworks.md) for diagnosis and experiment design, [references/experiment-validity-friction.md](references/experiment-validity-friction.md) for statistical validity checks and checkout or mobile friction audits, and [references/examples.md](references/examples.md) when drafting a backlog or experiment brief.
+Use [references/conversion-frameworks.md](references/conversion-frameworks.md) for diagnosis and experiment design. Use [references/experiment-validity-friction.md](references/experiment-validity-friction.md) for statistical validity checks and checkout or mobile friction audits, and [references/examples.md](references/examples.md) when drafting a backlog or experiment brief.
 
 ## Output contract
 

@@ -95,7 +95,7 @@ Approval must identify the action and target closely enough to prevent scope dri
 - rollback method
 - verification method
 
-If the requested action would affect customers, spend, tracking, compliance, public content, or irreversible data and the target is ambiguous, stop and request direction.
+If the requested action would affect customers, spend, tracking, compliance, public content, or irreversible data and the target is ambiguous, stop and ask for direction.
 
 ## Privacy and provenance
 

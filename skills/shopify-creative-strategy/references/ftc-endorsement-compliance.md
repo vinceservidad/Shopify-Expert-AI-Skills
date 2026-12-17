@@ -15,7 +15,7 @@ When an endorser has a connection to the brand that viewers would not expect, th
 
 - **What requires disclosure:** Cash payment, free or discounted products, affiliate commissions, or employment and family ties all create material connections.
 - **Format parity:** Put the disclosure in the same medium as the claim. For video UGC and Reels or TikTok ads, place a legible visual disclosure on screen and speak it aloud if the endorsement is spoken. Do not bury disclosures below a "more" toggle or inside a wall of hashtags.
-- **Safe-zone visibility:** Keep visual disclosures inside placement safe zones in high-contrast text long enough for viewers to read. Do not rely solely on a platform's built-in paid partnership tag if viewers can easily miss it.
+- **Safe-zone visibility:** Keep visual disclosures inside placement safe zones in high-contrast text long enough for viewers to read. Do not rely only on a platform's built-in paid partnership tag if viewers can easily miss it.
 - **Plain wording:** Use direct phrases such as `Ad`, `Paid partnership with [Brand]`, or `Sponsored`. Avoid ambiguous abbreviations like `#sp`, `#collab`, or `#ambassador` on their own.
 
 ## Honest experience and claim substantiation

@@ -1,6 +1,6 @@
 # Use ShopifySkills in chat
 
-The intended experience is: install **ShopifySkills** once, select it in a
+The intended flow is to install **ShopifySkills** once, select it in a
 supported plugin picker, and ask for a task. The [v0.2.8 skills-only archive](../releases/v0.2.8/README.md)
 contains the native plugin metadata. Research and work from supplied
 files do not need Shopify sign-in. The host supplies any web-search or other
@@ -19,8 +19,8 @@ codex plugin add shopify-va-toolkit@shopify-skills
 
 Its displayed name is **ShopifySkills**; `shopify-va-toolkit@shopify-skills` is
 its stable plugin/marketplace identifier. The installed Codex CLI recognizes the
-catalog and native manifest. Actual installation and mention behavior must be
-verified in the user's host.
+catalog and native manifest. Verify actual installation and mention behavior
+in the user's host.
 
 ### Claude plugin hosts
 
@@ -67,7 +67,7 @@ To appear beside a curated plugin such as Plugin Creator, ShopifySkills must be
 installed/imported or registered through this app's supported plugin flow.
 The native manifest and skills-only archive are prepared, but no curated
 registration or working `plugin://` listing has been created. An arbitrary
-GitHub URL is not an installed `@` plugin. If the app only permits curated
+GitHub URL is not an installed `@` plugin. If the app permits only curated
 plugins, its directory owner must publish the entry first.
 
 Where a host supports importing a custom archive, use the **skills-only** plugin;
@@ -86,7 +86,7 @@ Show sourced facts, unknowns, economics assumptions, and a validation plan.
 Do not change a Shopify store.
 ```
 
-An `@ShopifySkills` mention is appropriate only in a host exposing that installed
+Use an `@ShopifySkills` mention only in a host that shows that installed
 plugin in its `@` picker. Claude plugin hosts may invoke the installed skills by
 name or their own command mechanism. The plugin does not invent one universal
 mention syntax across products.
@@ -116,8 +116,8 @@ following the same evidence and permission rules.
 ### Upload and enable
 
 Check the uploaded skill is enabled and recognizes a matching request. Test a
-nearby unrelated request too. Use the account's current Skills controls rather
-than relying on a menu label from another plan or version.
+nearby unrelated request too. Use the account's current Skills controls instead
+of relying on a menu label from another plan or version.
 
 ### Package a skill
 
@@ -149,7 +149,7 @@ inputs, and do not claim a store change has been made.
 ```
 
 Use [shopify-va](../skills/shopify-va/SKILL.md) for routing mixed work, or choose
-one specialist for a bounded job. There is no need to install every skill first.
+one specialist for a bounded job. You do not need to install every skill first.
 
 ## ChatGPT custom GPTs
 
@@ -169,7 +169,7 @@ unnecessary personal data out of long-lived project context.
 
 If an assigned task needs private store evidence, an optional **hosted MCP
 connector** can provide it after hosting and client verification. This is
-separate from using the research plugin. The connected journey would be:
+separate from using the research plugin. The connected steps would be:
 
 1. Add the real service URL using the app's custom connector/app controls, where
    the account and workspace allow custom MCP connections.
@@ -185,12 +185,12 @@ needs no store. See the
 The GitHub repository URL cannot be used as a connector endpoint.
 
 The server implements discovery of the 19 workflows and Markdown references.
-A client must actually call those tools to use them; this does not install or
+A client must call those tools to use them. Discovery does not install or
 prove automatic activation of native Skills, and supporting assets may still
 need separate files. The hosted server currently requires Shopify OAuth before
 MCP access, including workflow discovery. Store tools supply read-only identity,
-products, variants, inventory, and order summaries. Other evidence must be
-provided separately, and no write, refund, publishing, or campaign tools exist.
+products, variants, inventory, and order summaries. Provide other evidence
+separately. No write, refund, publishing, or campaign tools exist.
 
 ## What MCP, connector, and plugin mean
 
@@ -201,7 +201,7 @@ provided separately, and no write, refund, publishing, or campaign tools exist.
 
 A plugin is an optional path for supported extension hosts. Ordinary ChatGPT or
 Claude chat users should follow the app steps above. Developer/local setup is
-kept in [plugin and connector setup](plugin-and-connector.md).
+in [plugin and connector setup](plugin-and-connector.md).
 
 ## Minimum acceptance tests
 

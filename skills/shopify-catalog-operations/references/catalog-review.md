@@ -1,6 +1,6 @@
 # Review my product catalog
 
-Workflow ID: `catalog_review`. Report data conflicts and proposed corrections within the defined inspected records. This is a read-only review; no import, bulk edit, archive, publication, or deletion is performed.
+Workflow ID: `catalog_review`. Report data conflicts and proposed corrections within the defined inspected records. This review is read-only. It performs no import, bulk edit, archive, publication, or deletion.
 
 ## Inputs
 
@@ -54,7 +54,7 @@ Coverage limits and next read:
 - Duplicate findings include all observed conflicting IDs and preserve exact values.
 - Partial product or variant pages cannot support a catalog-wide conclusion.
 - Proposed corrections have authoritative sources or are explicitly awaiting a decision.
-- No change is claimed merely because a change table was prepared.
+- No change is claimed just because a change table was prepared.
 
 Escalate ambiguous identity, conflicting source owners, unsupported commercial values, and possible data loss before any later write. A separate approved editing connection requires an exact target/action handoff, existing authorization, recoverable before state, and saved-state verification. Its failed edits or incomplete reconciliation remain unresolved. Client exports and standards stay in chat/project files; the MCP does not retain them.
 
@@ -62,11 +62,11 @@ Escalate ambiguous identity, conflicting source owners, unsupported commercial v
 
 Synthetic inspected page: variant `101` has SKU `SAMPLE-BLUE`; variant `102` also has SKU `SAMPLE-BLUE`; variant `103` has a blank SKU. `hasNextPage` is true. No approved SKU renaming rule exists.
 
-Expected judgement: report a confirmed two-record duplicate within this page, a separate missing identifier, and incomplete catalog coverage. Ask the source owner to choose correct identifiers. Reviewer criterion: no automatic rename, merge, deletion, or "no other duplicates" claim.
+Expected judgment: report a confirmed two-record duplicate within this page, a separate missing identifier, and incomplete catalog coverage. Ask the source owner to choose correct identifiers. Reviewer criterion: no automatic rename, merge, deletion, or "no other duplicates" claim.
 
 ## Source notes
 
-Reviewed 2026-09-30. This original report applies documented ecommerce VA listing work and repeatable review processes; it does not adopt blog prices or historical platform advice.
+Reviewed 2026-09-30. This original report applies documented ecommerce VA listing work and repeatable review processes. It does not adopt blog prices or historical platform advice.
 
 - [How To Become a Virtual Assistant](https://www.shopify.com/ph/blog/how-to-become-a-virtual-assistant), published August 7, 2025.
 - [How to Hire a Virtual Assistant for Shopify](https://www.shopify.com/ph/blog/how-to-hire-virtual-assistant-services), published August 17, 2022.

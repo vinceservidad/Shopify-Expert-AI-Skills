@@ -32,9 +32,9 @@ Do not recommend scaling until all relevant gates pass:
 6. Guardrails: commercial, customer, policy, and measurement limits are defined.
 7. Authorization: the exact budget or control change is approved.
 
-Meta's official learning phase documentation (<https://www.facebook.com/business/help/112167992830700>) and significant edits guide (<https://www.facebook.com/business/help/316478108955072>) evaluate budget and bid-control edits by magnitude rather than a universal percentage cutoff. Large jumps can trigger a significant edit and reset learning, while minor adjustments usually do not.
+Meta's official learning phase documentation (<https://www.facebook.com/business/help/112167992830700>) and significant edits guide (<https://www.facebook.com/business/help/316478108955072>) say that Meta evaluates budget and bid-control edits by magnitude, not by a universal percentage cutoff. Large jumps can trigger a significant edit and reset learning. Minor adjustments usually do not.
 
-Select the change size from account volume, volatility, learning risk, and cash exposure. Weigh your bid controls and monitoring capacity, check the "Last significant edit" column in Ads Manager before editing, and never default to a fixed percentage rule.
+Base the change size on account volume, volatility, learning risk, and cash exposure. Weigh your bid controls and monitoring capacity, and check the "Last significant edit" column in Ads Manager before editing. Never default to a fixed percentage rule.
 
 ## Common controlled responses
 

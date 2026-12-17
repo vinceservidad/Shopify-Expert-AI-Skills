@@ -4,14 +4,14 @@ An independent toolkit by Vince Servidad: 19 Shopify skills, eight practical
 VA workflows and a read-only MCP connector. Not affiliated with or endorsed by Shopify.
 
 The packaged plugin includes skills, references, teaching assets, licenses and
-the bundled local server. Node.js 24+ must be available to the host. No npm
-installation is needed to run the bundled server. Without Shopify credentials,
+the bundled local server. Node.js 24+ must be available to the host. You do not need
+npm to run the bundled server. Without Shopify credentials,
 the skill catalog, skill reader, resources and task prompt work; store-data
 tools return `NOT_CONNECTED`.
 
 For local store reads, launch the host with `SHOPIFY_SHOP` set to the exact
 `*.myshopify.com` domain and `SHOPIFY_ADMIN_ACCESS_TOKEN` supplied through your
-private runtime environment. Use an approved app token and the least scopes
+private runtime environment. Use an approved app token and the fewest scopes
 needed (`read_products`, `read_inventory`, `read_orders`). Do not put tokens in
 prompts, plugin files, URLs, source control or screenshots. `SHOPIFY_SCOPES`
 describes the configured token's scopes; Shopify still enforces actual access.

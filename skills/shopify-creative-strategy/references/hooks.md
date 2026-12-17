@@ -1,6 +1,6 @@
 # Hook Development
 
-Hooks earn attention by making a relevant promise, tension, demonstration, or proof legible quickly. Lead with the result, the number, or the product in use. Avoid question hooks and rhetorical setups; [copy-quality-check.md](copy-quality-check.md) lists the patterns to fix.
+Hooks earn attention by making a relevant promise, tension, demonstration, or proof legible quickly. Lead with the result, the number, or the product in use. Avoid question hooks and rhetorical setups. [copy-quality-check.md](copy-quality-check.md) lists the patterns to fix.
 
 ## Evidence sources
 

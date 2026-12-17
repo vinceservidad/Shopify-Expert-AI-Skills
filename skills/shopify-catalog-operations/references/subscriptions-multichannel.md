@@ -22,13 +22,13 @@ When a store sells the same inventory across Online Store + marketplaces, most u
    - **TikTok Shop**: Check strict fulfillment SLA windows (late dispatch triggers shop health points/penalties), prohibited-claim wording in titles/descriptions, category approvals, and sample/creator order inventory tracking.
    - **Amazon / eBay connectors**: Confirm price parity rules, tax/fee margin differences, variant mapping (parent/child structure), and whether FBA vs. FBM inventory is separated cleanly from Shopify fulfillment locations.
 4. **Channel error queue review (weekly)**:
-   - Export or list rejected/unmapped SKUs by channel, group by root cause (missing barcode, missing category, restricted wording, image ratio, missing weight), and prepare one clean bulk fix batch instead of random manual edits.
+   - Export or list rejected/unmapped SKUs by channel and group them by root cause (missing barcode, missing category, restricted wording, image ratio, missing weight). Prepare one clean bulk fix batch instead of random manual edits.
 
 ## 2. Subscription Catalog & Selling-Plan Operations
 
-1. **Selling-plan integrity**: Verify every subscription-eligible product is attached to the right selling plan group (delivery frequency, discount percentage, minimum billing cycles if any) and that discontinued/out-of-stock SKUs are flagged before upcoming renewal dates.
+1. **Selling-plan integrity**: Verify every subscription-eligible product is attached to the right selling plan group (delivery frequency, discount percentage, minimum billing cycles if any). Also verify that discontinued/out-of-stock SKUs are flagged before upcoming renewal dates.
 2. **Pre-renewal stock watch**: Cross-check upcoming subscription renewals (next 7 to 14 days) against available inventory so recurring subscribers do not get failed/backordered shipments during a promo spike.
-3. **Price or SKU swaps**: Never change a subscription SKU, delete a variant, or raise subscription prices without verifying how the subscription app handles existing active contracts (some apps keep legacy variant IDs and fail renewals if a variant is deleted).
+3. **Price or SKU swaps**: Never change a subscription SKU, delete a variant, or raise subscription prices without verifying how the subscription app handles existing active contracts. Some apps keep legacy variant IDs and fail renewals if a variant is deleted.
 4. **Failed-payment (dunning) & churn review**: Track involuntary churn (expired cards / failed retries) separately from voluntary cancels (too much product, price, shipping delay). Route customer-facing skip/swap/cancel retention replies to `shopify-support` and renewal/dunning flows to `shopify-email-marketing`.
 
 ## 3. Verification before closing

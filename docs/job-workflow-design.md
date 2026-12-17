@@ -1,6 +1,6 @@
 # Designing step-by-step Shopify job workflows
 
-Use this when enhancing procedures inside the current skills. The aim is to move from a real assignment through the right sequence to a verifiable deliverable. Read [product brief](product-brief.md) and reuse canonical [lifecycle](../skills/shopify-va/references/store-operating-lifecycle.md), [routing](../skills/shopify-va/references/task-routing.md), [skill writing guidance](skill-writing-guide.md), and [operating checklists](../skills/shopify-va/references/operating-checklists.md).
+Use this guide when you improve procedures inside the current skills. The aim is to move from a real assignment through the right sequence to a verifiable deliverable. Read the [product brief](product-brief.md) and reuse canonical [lifecycle](../skills/shopify-va/references/store-operating-lifecycle.md), [routing](../skills/shopify-va/references/task-routing.md), [skill writing guidance](skill-writing-guide.md), and [operating checklists](../skills/shopify-va/references/operating-checklists.md).
 
 ## Required design questions
 
@@ -46,7 +46,7 @@ MEASURE LATER: <only if relevant, metric/baseline/window/owner>
 3. Obtain approved product specifications, copy claims, variants, SKUs, prices, inventory, media and shipping/returns rules. Missing facts block dependent fields.
 4. Draft accurate titles, descriptions, variant data, images/alt text, metadata, page copy, and collection placement only where applicable.
 5. QA product truth, variants, media, availability, policy compatibility, channels, mobile presentation and protected fields.
-6. Save an inactive draft only with separate authority to save inactive records, or implement the **exact approved scope** through an actually available write-capable integration. Otherwise deliver an unsaved implementation-ready draft and state it has **not** been saved or published.
+6. Save an inactive draft only with separate authority to save inactive records, or implement the **exact approved scope** through an actually available write-capable integration. Otherwise deliver an unsaved implementation-ready draft and state that it has **not** been saved or published.
 7. Re-open authoritative Shopify state after any action; distinguish draft, saved, published, live, and verified. Document exceptions and rollback.
 8. After an appropriate baseline and measurement period, consider SEO/CRO or sales optimization. Do not call the launch successful based on a save confirmation.
 
@@ -63,7 +63,7 @@ MEASURE LATER: <only if relevant, metric/baseline/window/owner>
 5. QA each result against the request and authoritative target. Do not report 'complete' for a plan, attempted API call, or unverified save.
 6. Deliver a concise client report covering verified done, draft/pending, blocked items, QA evidence, and next action/owner.
 
-**Done means:** the client can see which jobs are actually finished versus awaiting approval.
+**Done means:** the client can see which jobs are finished and which await approval.
 
 ## Example C: CRO request after a performance drop
 
@@ -74,9 +74,9 @@ MEASURE LATER: <only if relevant, metric/baseline/window/owner>
 3. Inspect real funnel steps and relevant pages; distinguish observed defects from hypotheses.
 4. Prioritize a test with guardrails, owner, QA, stopping rules, and explicit approval.
 5. Implement only with approved scope and tools. Verify the live target **and** measurement instrumentation.
-6. Measure after a valid observation window; iterate, keep, rollback, or investigate rather than invent lift.
+6. Measure after a valid observation window; iterate, keep, roll back, or investigate instead of inventing lift.
 
-**Done means:** an evidence-led decision and properly controlled follow-through.
+**Done means:** an evidence-led decision and controlled follow-through.
 
 ## Where changes belong
 
@@ -84,7 +84,7 @@ MEASURE LATER: <only if relevant, metric/baseline/window/owner>
 - **Mixed tasks:** use the existing `shopify-va` coordinator and its checklists/initiative record.
 - **Shared rule:** edit the canonical lifecycle/routing/authorization document, then affected examples.
 - **Evidence gap:** add a real/synthetic *clearly labeled* scenario and substantive behavioral evaluation.
-- **Connection/action:** use actual supported tools and approved permissions, never assume a hosted or write-capable MCP.
+- **Connection/action:** use actual supported tools and approved permissions; never assume a hosted or write-capable MCP.
 
 ## Acceptance checklist for agent-authored workflow changes
 
