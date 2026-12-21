@@ -42,7 +42,7 @@ const CURSOR_PLUGIN_CMD = '/add-plugin vinceservidad/Shopify-Expert-AI-Skills';
 const AGY_PLUGIN_CMD = `agy plugin install ${REPOSITORY}`;
 const CODEX_MARKETPLACE_CMD = 'codex plugin marketplace add vinceservidad/Shopify-Expert-AI-Skills --ref main';
 const CODEX_PLUGIN_CMD = 'codex plugin add shopify-va-toolkit@shopify-skills';
-const RELEASE_VERSION = 'v0.2.8';
+const RELEASE_VERSION = 'v0.2.9';
 const RELEASE_TAG_URL = `${REPOSITORY}/releases/tag/${RELEASE_VERSION}`;
 const RELEASE_DOWNLOAD_BASE = `${REPOSITORY}/releases/download/${RELEASE_VERSION}`;
 const STARTER_SKILL_ZIP_URL = `${RELEASE_DOWNLOAD_BASE}/shopify-va.zip`;
@@ -809,7 +809,7 @@ export function renderHelpPage(config: PublicPageConfig = {}): string {
         <h2>All ways to connect</h2>
         <dl>
           <dt>ChatGPT and Claude (custom connector)</dt>
-          <dd><p>Add this link as a custom connector (remote MCP server). It gives your AI app all ${SKILL_COUNT} skills and 8 VA task workflows.</p>${cmdRow(openMcpUrl, 'connector link')}</dd>
+          <dd><p>Add this link as a custom connector (remote MCP server). It gives your AI app all ${SKILL_COUNT} skills and ${WORKFLOWS.length} VA task workflows. Compare a rival’s offer or investigate why sales rose while earnings fell.</p>${cmdRow(openMcpUrl, 'connector link')}</dd>
           <dt>Agent Skills CLI (most coding agents)</dt>
           <dd><p>Run this once. To see the list before you install, add <code>--list</code> to the end.</p>${cmdRow(CLI_ADD_CMD, 'Agent Skills CLI command')}</dd>
           <dt>Context7 CLI</dt>
@@ -1482,6 +1482,50 @@ const REFERENCE_META: Readonly<Record<string, ReferenceMeta>> = {
       'Prepare role-specific Shopify VA instructions, sanitized practice tasks, exception drills, and a reviewer checklist without granting live access.',
   },
 
+  'shopify-product-research/competitor-review': {
+    title: 'Shopify Competitor Review: Compare Storefront Offers',
+    description: 'Compare product claims, visual hierarchy and return terms on a rival Shopify page. Use your own evidence to draft one original test.',
+  },
+  'shopify-analytics/profit-review': {
+    title: 'Shopify Profit Review: When Sales Rise and Earnings Fall',
+    description: 'Trace changes in Shopify net sales, refunds, costs and ad spend across two periods. See when you can report contribution and what is missing.',
+  },
+  'shopify-catalog-operations/copy-quality-check': {
+    title: 'Shopify Copy Quality Check: Catalog Changes',
+    description: 'Review Shopify catalog handovers for exact variant names, item counts and approved changes. Separate proposed edits from verified updates.',
+  },
+  'shopify-cro/copy-quality-check': {
+    title: 'Shopify Copy Quality Check: Conversion Tests',
+    description: 'Check Shopify conversion test briefs for clear hypotheses, supported claims and accurate results. Keep planned changes distinct from observed lift.',
+  },
+  'shopify-flow-automation/copy-quality-check': {
+    title: 'Shopify Copy Quality Check: Flow Automation',
+    description: 'Check Shopify Flow instructions for clear triggers, conditions and actions. Explain what was tested and which automations still need approval.',
+  },
+  'shopify-merchandising/copy-quality-check': {
+    title: 'Shopify Copy Quality Check: Merchandising',
+    description: 'Review Shopify collection copy, promotion terms and product placement notes. Match availability, prices and dates to the approved campaign.',
+  },
+  'shopify-order-operations/copy-quality-check': {
+    title: 'Shopify Copy Quality Check: Order Updates',
+    description: 'Check Shopify order updates against verified fulfillment, payment and refund records. Give the customer a clear next step without false promises.',
+  },
+  'shopify-product-research/copy-quality-check': {
+    title: 'Shopify Copy Quality Check: Product Research',
+    description: 'Edit Shopify product research briefs for clear sources, accurate quotes and realistic demand estimates. Flag product claims that need verification.',
+  },
+  'shopify-store-audit/copy-quality-check': {
+    title: 'Shopify Copy Quality Check: Store Audits',
+    description: 'Edit Shopify audit findings for clear evidence, realistic priorities and specific next steps. Distinguish observed problems from possible causes.',
+  },
+  'shopify-theme-development/copy-quality-check': {
+    title: 'Shopify Copy Quality Check: Theme Changes',
+    description: 'Review Shopify theme handovers for precise preview links, tested devices and rollback instructions. Keep draft changes distinct from live updates.',
+  },
+  'shopify-va-training/copy-quality-check': {
+    title: 'Shopify Copy Quality Check: VA Training',
+    description: 'Check Shopify VA training instructions for realistic examples, plain language and explicit approvals. Remove private customer details before sharing.',
+  },
   // Canonicalized copy-quality-check twins (each carries unique SERP metadata while canonicalizing to shopify-va/copy-quality-check)
   'shopify-analytics/copy-quality-check': {
     title: 'Shopify Copy Quality Check: Store Analytics',

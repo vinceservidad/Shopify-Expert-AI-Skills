@@ -23,12 +23,13 @@ const expectedOwners = {
   client_setup: 'shopify-va', daily_work_plan: 'shopify-va', product_listing_check: 'shopify-product-listing',
   catalog_review: 'shopify-catalog-operations', stock_review: 'shopify-catalog-operations', customer_reply: 'shopify-support',
   end_of_day_handover: 'shopify-va', va_training: 'shopify-va-training',
+  competitor_review: 'shopify-product-research', profit_review: 'shopify-analytics',
 };
 
-test('all eight registry workflows resolve owner guidance and preserve explicit inputs and review contracts', async () => {
+test('all ten registry workflows resolve owner guidance and preserve explicit inputs and review contracts', async () => {
   assert.deepEqual(WORKFLOW_IDS, Object.keys(expectedOwners));
   assert.deepEqual(WORKFLOWS.map(workflow => workflow.id), WORKFLOW_IDS);
-  assert.equal(new Set(WORKFLOWS.map(workflow => workflow.id)).size, 8);
+  assert.equal(new Set(WORKFLOWS.map(workflow => workflow.id)).size, 10);
   await withClient({ skillsRoot: root }, async client => {
     const listed = await client.callTool({ name: 'list_shopify_va_workflows', arguments: {} });
     assert.equal(listed.isError, undefined);
@@ -262,4 +263,25 @@ test('object-access denial explains app approval without exposing upstream messa
     assert.ok(!error.message.includes(connection.accessToken));
     return true;
   });
+});
+
+test('review gates depend on evidence availability and never verify supplied names', async () => {
+  const prepare = (id: string, keys: string[]) => prepareWorkflow(id, keys, (name, path) => readSkill(root, name, path));
+  const empty = await prepare('competitor_review', []);
+  assert.deepEqual(empty.missing_inputs, ['public_evidence', 'our_offer']);
+  assert.match(empty.review_blockers.join(' '), /dated public excerpt/);
+  const text = await prepare('competitor_review', ['public_evidence', 'our_offer']);
+  assert.deepEqual(text.missing_inputs, []);
+  assert.equal(text.review_blockers.length, 1);
+  assert.match(text.review_blockers[0]!, /Visual hierarchy unknown/);
+  const visual = await prepare('competitor_review', [...text.provided_input_keys, 'screenshot']);
+  assert.deepEqual(visual.review_blockers, []);
+  assert.equal(visual.inputs_verified, false);
+  const partial = await prepare('profit_review', ['periods', 'sales_basis', 'cost_breakdown']);
+  assert.equal(partial.review_blockers.length, 3);
+  assert.match(partial.review_blockers.join(' '), /refunds.*ad spend.*Profit is unknown/);
+  const complete = await prepare('profit_review', [...partial.provided_input_keys, 'ad_spend', 'refund_basis', 'fixed_expenses']);
+  assert.deepEqual(complete.review_blockers, []);
+  assert.equal(complete.inputs_verified, false);
+  assert.equal(complete.external_edit_handoff.authorized_by_this_tool, false);
 });

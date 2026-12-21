@@ -12,7 +12,7 @@ Use the [19-skill catalog](README.md#skill-catalog) to choose the owner of your 
 
 Install the **ShopifySkills** skills-only plugin once in a supported plugin host,
 then select it in the plugin picker and ask in plain language. It includes all
-19 workflows and needs no Shopify sign-in for public research or supplied files.
+19 skills and needs no Shopify sign-in for public research or supplied files.
 Follow the [native plugin installation guide](docs/ai-agent-setup.md#install-shopifyskills-once).
 App-directory registration is separate; an `@` entry exists only after the host
 has installed or registered the plugin.
@@ -66,7 +66,7 @@ Use the [Initiative Record](skills/shopify-va/references/initiative-record.md) f
 
 ## Choose an everyday VA job
 
-The toolkit also has eight repeatable workflows using the existing guides. A workflow tells the AI which information to check and what result to prepare.
+The toolkit also has ten repeatable workflows using the existing guides. A workflow tells the AI which information to check and what result to prepare.
 
 | Say... | Have ready |
 | --- | --- |
@@ -77,6 +77,8 @@ The toolkit also has eight repeatable workflows using the existing guides. A wor
 | "Review stock." | Target items, stock by location and the owner's stock thresholds. |
 | "Help me answer this customer." | Customer question, approved policy and verified order facts when relevant. |
 | "Prepare my handover." | Work log, drafts, verification evidence, blocked tasks and next owners. |
+| "Compare a rival’s product page." | Dated excerpt, our offer and a screenshot for visual analysis. |
+| "Sales grew but earnings fell." | Comparable periods, sales basis, refunds and itemized costs. |
 | "Train a new VA." | Assigned task, current instructions, sanitized examples and reviewer criteria. |
 
 Open [Practical VA jobs](docs/va-workflows.md), attach the job's owner guide and linked reference, then use its [sample request](docs/prompt-library.md#practical-va-jobs). Missing policies, facts or thresholds remain gaps for the owner to resolve. A checklist alone does not prove that a task or store change is complete.
@@ -95,7 +97,7 @@ Connecting a store lets the AI use current store information instead of relying 
 
 The connector is read-only. The original hosted development-store connector (0.1.0, eight tools) was verified on September 30, 2026, on VA Toolkit Connector Test, a development store with sample data. It was retired on December 11, 2026. Later local 0.2.0 testing read an unpaid sample order and both item pages. None of this verifies a public app or every merchant store.
 
-The 0.2.8 plugin/connector source has 20 read-only tools. They add workflow discovery, task preparation, product and order details, a daily store check, collections, metafields, reports, discounts, themes and customer totals. The public-app Worker runs 0.2.8, but its store sign-in is waiting for Shopify App Store review. The connector keeps the existing read permissions (`read_products`, `read_inventory`, `read_orders`) and cannot edit the store. The new order-details read excludes customer identities, addresses and payment details.
+The 0.2.9 plugin/connector source has 20 read-only tools. They add workflow discovery, task preparation, product and order details, a daily store check, collections, metafields, reports, discounts, themes and customer totals. The public-app Worker runs 0.2.9, but its store sign-in is waiting for Shopify App Store review. The connector keeps the existing read permissions (`read_products`, `read_inventory`, `read_orders`) and cannot edit the store. The new order-details read excludes customer identities, addresses and payment details.
 
 Supported editing depends on the separate integration. See Shopify's instructions for [ChatGPT](https://help.shopify.com/en/manual/ai-powered-tools/connecting-ai-tools/shopify-plugin-for-chatgpt) or [Claude](https://help.shopify.com/en/manual/ai-powered-tools/connecting-ai-tools/shopify-connector-for-claude). Installing the guides alone does not give either app access to your store.
 

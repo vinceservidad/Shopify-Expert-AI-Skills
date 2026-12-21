@@ -176,7 +176,7 @@ test('unique titles under 60 characters where the heading allows, meta descripti
   }
   assert.equal(titles.size, ALL.length, 'every title is unique');
   assert.equal(descriptions.size, ALL.length, 'every description is unique');
-  assert.equal(canonicals.size, ALL.length - 9, 'nine copies of the shared file point at one canonical');
+  assert.equal(canonicals.size, ALL.length - (SKILL_CATALOG.length - 1), 'the other copies of the shared file point at one canonical');
   for (const guideTitle of guideTitles) assert.ok(!titles.has(guideTitle));
 });
 
@@ -195,7 +195,7 @@ test('the guide sitemap lists the three guide pages and every skill and referenc
   assert.match(xml, /^<\?xml version="1\.0" encoding="UTF-8"\?>\n<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]!);
   const listed = ALL.filter(path => canonicalOf(path) === path);
-  assert.equal(listed.length, ALL.length - 9);
+  assert.equal(listed.length, ALL.length - (SKILL_CATALOG.length - 1));
   assert.deepEqual(locs, ['/shopify-va', '/shopify-va/setup', '/shopify-va/privacy', ...listed].map(path => `https://mktskills.com${path}`));
   assert.equal(new Set(locs).size, locs.length);
   for (const loc of locs) {
@@ -211,7 +211,7 @@ test('llms.txt links every skill and listed reference file to its page here, and
   const llms = publicContent('/shopify-va/llms.txt', config)!.body as string;
   for (const skill of SKILL_CATALOG) assert.ok(llms.includes(`- [${skill.name}](https://mktskills.com/shopify-va/skills/${skill.slug}): `), skill.slug);
   const references = [...llms.matchAll(/^- \[[^\]]+\]\((https:\/\/mktskills\.com\/shopify-va\/skills\/[a-z0-9-]+\/references\/[a-z0-9-]+)\): (?!Source: )(.+) Source: (https:\/\/github\.com\/\S+\.md)$/gm)];
-  assert.equal(references.length, REFERENCE_PATHS.length - 9, `found ${references.length}`);
+  assert.equal(references.length, REFERENCE_PATHS.length - (SKILL_CATALOG.length - 1), `found ${references.length}`);
   for (const [, url, summary, source] of references) {
     assert.ok(summary!.length >= 100, `${url} carries a real human description`);
     assert.ok(publicContent(url!.replace('https://mktskills.com', ''), config), url);

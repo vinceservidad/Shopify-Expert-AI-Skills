@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Added competitor and profit reviews to the read-only connector. All 19 guides now include a final writing review. The new tasks identify missing evidence without reading a store.
+- Declared the Base64 dependency used by Liquid filters so rendering tests work with Ruby 3.4.
+
 ### Copy quality: readability and grammar pass (2026-12-17)
 
 - Edited the prose in 107 Markdown files across all 19 skills, the docs and the root guides. The pass used Humanizer 5.0.0, the 26-rule copy quality check, Hemingway readability rules and a LanguageTool grammar check. No heading, code, link, number, platform term or decision rule changed. Dated records, quoted text and recorded results kept their wording.

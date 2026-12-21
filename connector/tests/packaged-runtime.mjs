@@ -73,7 +73,7 @@ try {
         const result = await client.callTool({name,arguments:{id}});
         assert.equal(result.isError,true); assert.equal(result.structuredContent.error.code,'NOT_CONNECTED');
       }
-      console.log(`Verified extracted standalone runtime using ${config}: 19 skills, 8 complete VA workflows, 20 read-only tools, Node contract parity, no credentials required.`);
+      console.log(`Verified extracted standalone runtime using ${config}: 19 skills, 10 complete VA workflows, 20 read-only tools, Node contract parity, no credentials required.`);
     } finally { await client.close(); }
   }
 } finally { await rm(destination,{recursive:true,force:true}); }

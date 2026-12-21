@@ -1,6 +1,6 @@
 # Practical Shopify VA Jobs
 
-Choose one job, provide the client's approved information and review the result. These eight workflows use the existing 19 skills. They organize work; they do not grant store access or approve changes.
+Choose one job, provide the client's approved information and review the result. These ten workflows use the existing 19 skills. They organize work; they do not grant store access or approve changes.
 
 These workflows are in `main`. To get the source files, [download the main source ZIP](https://github.com/vinceservidad/Shopify-Expert-AI-Skills/archive/refs/heads/main.zip) and unzip it. This is a source-file download, not a one-click plugin installation.
 
@@ -15,6 +15,8 @@ These workflows are in `main`. To get the source files, [download the main sourc
 | Review stock | `stock_review` | [shopify-catalog-operations](../skills/shopify-catalog-operations/SKILL.md): [stock review](../skills/shopify-catalog-operations/references/stock-review.md) | Exceptions against owner thresholds, locations and coverage gaps. |
 | Help me answer this customer | `customer_reply` | [shopify-support](../skills/shopify-support/SKILL.md): [customer reply](../skills/shopify-support/references/customer-reply.md) | A reply draft, evidence gaps and any escalation needed. |
 | Prepare my end-of-day handover | `end_of_day_handover` | [shopify-va](../skills/shopify-va/SKILL.md): [handover](../skills/shopify-va/references/end-of-day-handover.md) | Drafts ready, verified changes, blocked tasks and next actions. |
+| Compare a competitor’s page | `competitor_review` | [Product research](../skills/shopify-product-research/references/competitor-review.md) | Source-backed comparison and one original test. |
+| Investigate falling earnings | `profit_review` | [Analytics](../skills/shopify-analytics/references/profit-review.md) | Sales and cost comparison with unresolved evidence. |
 | Train a new VA | `va_training` | [shopify-va-training](../skills/shopify-va-training/SKILL.md): [VA training](../skills/shopify-va-training/references/va-training.md) | Instructions, practice tasks, exception cases and a reviewer checklist. |
 
 ## Use a workflow in an ordinary chat
@@ -63,6 +65,8 @@ The required input names match the shared workflow registry:
 | `stock_review` | `stock_scope`, `inventory_records`, `stock_thresholds` |
 | `customer_reply` | `customer_message`, `approved_policies` |
 | `end_of_day_handover` | `task_log` |
+| `competitor_review` | `public_evidence`, `our_offer` |
+| `profit_review` | `periods`, `sales_basis`, `cost_breakdown` |
 | `va_training` | `role_charter`, `current_sops` |
 
 For example, if your task list and client work guide are already in chat/project files, the preparation call can use:

@@ -165,5 +165,5 @@ try {
   }
   await mf.dispose(); mf = undefined;
   await checkFiles(persist);
-  console.log('Workers runtime passed: browser origin protection, real OAuth/PKCE/HMAC flow, 19 skills, 8 complete VA workflows, 20 tools, Node contract parity, detail-read store isolation, durable restart, encrypted persistence, single-use codes, refresh rotation and revocation.');
+  console.log('Workers runtime passed: browser origin protection, real OAuth/PKCE/HMAC flow, 19 skills, 10 complete VA workflows, 20 tools, Node contract parity, detail-read store isolation, durable restart, encrypted persistence, single-use codes, refresh rotation and revocation.');
 } finally { if (mf) await mf.dispose(); await rm(persist, { recursive: true, force: true }); }

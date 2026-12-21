@@ -312,7 +312,7 @@ try {
   }
   const beforePreparation = upstreamCalls.length;
   const workflows = (await rpc(first.tokens.access_token, 'tools/call', { name: 'list_shopify_va_workflows', arguments: {} })).result.structuredContent.workflows;
-  assert.equal(workflows.length, 8); assert.deepEqual(workflows, source.workflows);
+  assert.equal(workflows.length, 10); assert.deepEqual(workflows, source.workflows);
   for (const expected of source.prepared) {
     const actual = (await rpc(first.tokens.access_token, 'tools/call', { name: 'prepare_shopify_va_task', arguments: { workflow_id: expected.workflow_id } })).result;
     assert.equal(actual.isError, undefined); assert.deepEqual(actual.structuredContent, expected);
@@ -429,5 +429,5 @@ try {
   assert.equal((await fromIp('203.0.113.11', '/oauth/public/status')).status, 429, 'The 31st light call exceeds the budget');
   await mf.dispose(); mf = undefined;
   await inspectPersistence(persist);
-  console.log('Public Workers runtime passed: managed public pairing, SDK session identity, owner approval, strict browser/origin protections, 19 skills, 8 workflows, 20 tools, all 15 fixed reads, online staff checks, pagination, restart, client reconnect/disconnect, raw-byte HMAC webhooks, encrypted persistence, two-store uninstall isolation and verified reinstall. Synthetic runtime verification only; native AI clients and real Shopify deliveries remain separate live checks.');
+  console.log('Public Workers runtime passed: managed public pairing, SDK session identity, owner approval, strict browser/origin protections, 19 skills, 10 workflows, 20 tools, all 15 fixed reads, online staff checks, pagination, restart, client reconnect/disconnect, raw-byte HMAC webhooks, encrypted persistence, two-store uninstall isolation and verified reinstall. Synthetic runtime verification only; native AI clients and real Shopify deliveries remain separate live checks.');
 } finally { if (mf) await mf.dispose(); await rm(persist, { recursive: true, force: true }); }

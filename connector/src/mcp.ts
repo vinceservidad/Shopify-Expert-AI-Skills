@@ -7,7 +7,7 @@ import { listWorkflows, prepareWorkflow, WORKFLOW_IDS } from './workflows.js';
 import { customerSummaryVariables, dailyCheckVariables, reportDescriptions, reportQuery, REPORT_IDS, REPORT_PERIODS, summarizeDailyCheck } from './reports.js';
 
 /** Matches package.json; tests fail if they drift. */
-export const CONNECTOR_VERSION = '0.2.8';
+export const CONNECTOR_VERSION = '0.2.9';
 /** Tools the signed-in toolkit server registers; tests compare it with tools/list. */
 export const TOOLKIT_TOOL_COUNT = 20;
 
@@ -37,7 +37,7 @@ function registerSkillsTools(
     inputSchema: z.object({ name: z.string(), resource: z.string().default('SKILL.md') }), annotations: skillAnnotations,
   }, ({ name, resource }) => safe(async () => ({ name, resource, text: await catalog.read(name, resource) })));
   server.registerTool('list_shopify_va_workflows', {
-    description: 'Choose a practical VA job: client setup, daily plan, listing/catalog/stock checks, reply draft, handover or training. Lists input names; does not read a store.',
+    description: 'Choose a practical VA job: client setup, daily plan, listing/catalog/stock checks, reply draft, handover, training, competitor review or profit review. Lists input names; does not read a store.',
     inputSchema: z.object({}).strict(), annotations: localAnnotations,
   }, () => safe(async () => ({ workflows: listWorkflows() })));
   server.registerTool('prepare_shopify_va_task', {
@@ -58,7 +58,7 @@ function registerSkillsTools(
 export function createSkillsOnlyServer(options: { skillsRoot: string; catalog?: SkillCatalog }): McpServer {
   const catalog = options.catalog ?? { list: () => listSkills(options.skillsRoot), read: (name: string, resource?: string) => readSkill(options.skillsRoot, name, resource) };
   const server = new McpServer({ name: 'shopify-va-skills', version: CONNECTOR_VERSION }, {
-    instructions: 'Independent Shopify VA Skills (no-login, read-only). Lists and reads all 19 Shopify skills, their reference files, and 8 VA task guides. '
+    instructions: `Independent Shopify VA Skills (no-login, read-only). Lists and reads all 19 Shopify skills, their reference files, and ${WORKFLOW_IDS.length} VA task guides. `
       + 'Does not connect to or edit any Shopify store. For live read-only Shopify store data, connect the signed-in /mcp endpoint.',
   });
   const result = (data: Record<string, unknown>) => ({ content: [{ type: 'text' as const, text: JSON.stringify(data) }], structuredContent: data });

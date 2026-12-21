@@ -21,18 +21,18 @@ provide the native Codex skills profile. The root `.claude-plugin/` provides
 Claude marketplace metadata for the same canonical skills. Neither root profile
 starts a server. The `plugin/` folder keeps the optional connected-package templates.
 
-## Practical VA workflows in version 0.2.8
+## Practical VA workflows in version 0.2.9
 
-The source and rebuilt package are version 0.2.8. The connector exposes 20
-read-only tools and eight practical workflows. [The workflow guide](va-workflows.md) covers client setup, daily work,
-listing checks, catalog review, stock review, reply drafts, handovers and training.
+The source and rebuilt package are version 0.2.9. The connector exposes 20
+read-only tools and ten practical workflows. [The workflow guide](va-workflows.md) covers client setup, daily work,
+listing checks, catalog review, stock review, reply drafts, handovers, training, competitor comparisons and earnings reviews.
 `list_shopify_va_workflows` lists jobs and input names. `prepare_shopify_va_task`
 returns the owner instructions, workflow guide, missing input names and review
 steps. Input names report availability in the host chat/project, not verified
 facts. This preparer makes no Shopify calls, saves no documents and authorizes no
 external change. New product/order detail tools supply bounded read evidence.
 
-The public-app Worker at `shopify-mcp.mktskills.com` runs the same 0.2.8 build
+The public-app Worker at `shopify-mcp.mktskills.com` runs the same 0.2.9 build
 and reports it at `/health`. Its store sign-in is waiting for Shopify App Store
 review, so it is not open to the public yet. The no-login skills endpoint is
 live and needs no store. The original 0.1.0 development-store Worker was
@@ -70,7 +70,7 @@ download button at a guessed asset, the template folder or an unverified release
 
 ### Download a published package
 
-Download the native [v0.2.8 packages](https://github.com/vinceservidad/Shopify-Expert-AI-Skills/tree/main/releases/v0.2.8) directly from
+Download the native [v0.2.9 packages](https://github.com/vinceservidad/Shopify-Expert-AI-Skills/tree/main/releases/v0.2.9) directly from
 the repository or from [GitHub releases](https://github.com/vinceservidad/Shopify-Expert-AI-Skills/releases).
 Import the chosen package through the host's supported installation flow. Update
 or reimport an existing installation to receive revised skills. A release
@@ -315,7 +315,7 @@ and [distribution rules](https://shopify.dev/docs/apps/launch/distribution).
 | `shopify_read_theme_files` | Up to 10 named theme files; optional `read_themes` |
 | `shopify_customer_summary` | Customer totals and segment count only, never customer records; optional `read_customers` |
 
-Version 0.2.8 uses 15 fixed reads. Store reads use fixed GraphQL operations on API version `2026-07`. User search
+Version 0.2.9 uses 15 fixed reads. Store reads use fixed GraphQL operations on API version `2026-07`. User search
 text is passed as variables. The connector exposes no arbitrary GraphQL tool. Each list page is
 capped at 50. Continue with `endCursor` when `pageInfo.hasNextPage` is true.
 Themes return the first 20, and the daily check returns counts with examples

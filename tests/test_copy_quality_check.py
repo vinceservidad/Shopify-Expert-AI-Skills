@@ -6,18 +6,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 REFERENCE = "references/copy-quality-check.md"
-COPY_SKILLS = (
-    "shopify-analytics",
-    "shopify-creative-strategy",
-    "shopify-email-marketing",
-    "shopify-google-ads",
-    "shopify-meta-ads",
-    "shopify-product-listing",
-    "shopify-product-page",
-    "shopify-seo",
-    "shopify-support",
-    "shopify-va",
-)
+COPY_SKILLS = sorted(path.parent.name for path in (ROOT / "skills").glob("*/SKILL.md"))
 
 
 class CopyQualityCheckTests(unittest.TestCase):
@@ -32,6 +21,8 @@ class CopyQualityCheckTests(unittest.TestCase):
         for name in COPY_SKILLS:
             with self.subTest(skill=name):
                 entry = (ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
+                for method in ("Humanizer", "Hemingway", "Grammarly", "Pangram"):
+                    self.assertIn(method, entry)
                 self.assertIn(f"Before handoff, run [{REFERENCE}]({REFERENCE})", entry)
 
     def test_all_twenty_six_rules_present(self):

@@ -16,7 +16,7 @@ Add this URL as a custom MCP server with no sign-in:
 https://mktskills.com/mcp/shopify-skills
 ```
 
-It serves all 19 Shopify skills, their reference files, and 8 VA task workflows read-only. It never asks for a Shopify login.
+It serves all 19 Shopify skills, their reference files, and 10 VA task workflows read-only. It never asks for a Shopify login. [Compare a rival’s offer or investigate falling earnings](docs/va-workflows.md).
 
 ### 2. One-command CLI installs (all 19 skills)
 
@@ -77,7 +77,7 @@ agy plugin install https://github.com/vinceservidad/Shopify-Expert-AI-Skills
 
 - Live site: https://mktskills.com/shopify-va
 - Start a free Shopify trial: [Shopify affiliate link](https://shopify.pxf.io/vinceservidad). We may earn a commission if you sign up through this link.
-- Standalone ZIPs and `.plugin` packages: [v0.2.8 release](releases/v0.2.8/README.md) (for [Claude Skills ZIP](docs/ai-agent-setup.md#claude-skills) or [ChatGPT Projects](docs/ai-agent-setup.md#chatgpt-projects-or-ordinary-chats))
+- Standalone ZIPs and `.plugin` packages: [v0.2.9 release](releases/v0.2.9/README.md) (for [Claude Skills ZIP](docs/ai-agent-setup.md#claude-skills) or [ChatGPT Projects](docs/ai-agent-setup.md#chatgpt-projects-or-ordinary-chats))
 - Full setup and MCP docs: [Agent setup guide](docs/ai-agent-setup.md) and [Plugin and MCP reference](docs/plugin-and-connector.md)
 
 The Anthropic Plugin Directory listing is under review. Use the CLI, no-login MCP URL, or GitHub plugin commands today.

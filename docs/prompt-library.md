@@ -123,6 +123,18 @@ editing tool failed, record the failure and recovery check; do not claim success
 Do not send the handover or make changes.
 ```
 
+### Compare a competitor’s product page
+
+```text
+Use competitor_review and shopify-product-research. Compare the dated rival excerpt and our approved offer in this chat. Separate observations from guesses. If the screenshot is missing, tell me what you can still compare. Draft one original angle, one test and a stop rule. Make no changes.
+```
+
+### Explain falling earnings
+
+```text
+Use profit_review and shopify-analytics. Our sales rose but earnings fell. Check these two periods and the basis for refunds, shipping, ad spend and product costs. Show each deduction once. State which costs are still unknown and what to verify first. Do not change budgets.
+```
+
 ### Train a new VA
 
 ```text

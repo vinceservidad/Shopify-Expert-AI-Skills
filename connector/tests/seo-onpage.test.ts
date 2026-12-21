@@ -59,8 +59,8 @@ const HUMANIZER_BUZZWORDS =
 const NOT_X_BUT_Y = /\bit'?s not [^.]{1,60}, it'?s\b/i;
 const DASHES = /\u2014|\u2013|&mdash;|&ndash;/;
 
-test('all 120 routes ship unique <=60-char single-Shopify titles and unique 125-155-char clean human meta descriptions', () => {
-  assert.equal(ALL_PATHS.length, 120, '3 guide + 19 skills + 98 references = 120 routes');
+test('all 131 routes ship unique <=60-char single-Shopify titles and unique 125-155-char clean human meta descriptions', () => {
+  assert.equal(ALL_PATHS.length, 131, '3 guide + 19 skills + 109 references = 131 routes');
   const titles = new Set<string>();
   const descriptions = new Set<string>();
 
@@ -202,7 +202,7 @@ test('internal linking: zero raw .md anchors, auto-linked shopify-* skill slugs,
   }
 });
 
-test('crawlable favicon (>=48x48) with zero data:image/png bloat and canonical JSON-LD on all 120 routes', () => {
+test('crawlable favicon (>=48x48) with zero data:image/png bloat and canonical JSON-LD on all 131 routes', () => {
   let canonicalizedCount = 0;
 
   for (const path of ALL_PATHS) {
@@ -221,10 +221,10 @@ test('crawlable favicon (>=48x48) with zero data:image/png bloat and canonical J
     if (canonicalOf(path) !== path) canonicalizedCount++;
   }
 
-  assert.equal(canonicalizedCount, 9, 'all 9 canonicalized copy-quality-check twins verified');
+  assert.equal(canonicalizedCount, 18, 'all 18 canonicalized copy-quality-check twins verified');
 });
 
-test('GEO: llms.txt lists all 89 self-canonical references with 1-line human summaries and FAQ Q3/Q5 carry citable MCP URL, CLI command, and scopes', () => {
+test('GEO: llms.txt lists all 91 self-canonical references with 1-line human summaries and FAQ Q3/Q5 carry citable MCP URL, CLI command, and scopes', () => {
   const llms = renderLlmsTxt(config);
 
   assert.doesNotMatch(llms, DASHES, 'llms.txt must contain zero em/en dashes');
@@ -233,17 +233,17 @@ test('GEO: llms.txt lists all 89 self-canonical references with 1-line human sum
   assert.doesNotMatch(llms, /\): Source:/, 'llms.txt must have zero empty ": Source:" reference lines');
 
   const selfCanonicalRefs = REFERENCE_PATHS.filter(path => canonicalOf(path) === path);
-  assert.equal(selfCanonicalRefs.length, 89, '89 self-canonical reference pages');
+  assert.equal(selfCanonicalRefs.length, 91, '91 self-canonical reference pages');
   const listedRefs = [
     ...llms.matchAll(
       /^- \[([^\]]+)\]\((https:\/\/mktskills\.com\/shopify-va\/skills\/[a-z0-9-]+\/references\/[a-z0-9-]+)\): (.+) Source: (https:\/\/github\.com\/\S+\.md)$/gm,
     ),
   ];
-  assert.equal(listedRefs.length, 89, 'llms.txt must list all 89 self-canonical references');
+  assert.equal(listedRefs.length, 91, 'llms.txt must list all 91 self-canonical references');
   assert.deepEqual(
     listedRefs.map(m => m[2]!.replace('https://mktskills.com', '')).sort(),
     [...selfCanonicalRefs].sort(),
-    'llms.txt reference URLs match the exact 89 self-canonical reference pages',
+    'llms.txt reference URLs match the exact 91 self-canonical reference pages',
   );
   for (const [, , url, summary] of listedRefs) {
     assert.ok(summary!.length >= 120 && summary!.length <= 160, `${url}: summary length ${summary!.length}`);
