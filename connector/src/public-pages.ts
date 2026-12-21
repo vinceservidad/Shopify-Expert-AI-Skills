@@ -44,7 +44,7 @@ const CODEX_MARKETPLACE_CMD = 'codex plugin marketplace add vinceservidad/Shopif
 const CODEX_PLUGIN_CMD = 'codex plugin add shopify-va-toolkit@shopify-skills';
 const RELEASE_VERSION = 'v0.2.9';
 const RELEASE_TAG_URL = `${REPOSITORY}/releases/tag/${RELEASE_VERSION}`;
-const RELEASE_DOWNLOAD_BASE = `${REPOSITORY}/releases/download/${RELEASE_VERSION}`;
+const RELEASE_DOWNLOAD_BASE = `https://raw.githubusercontent.com/vinceservidad/Shopify-Expert-AI-Skills/${RELEASE_VERSION}/releases/${RELEASE_VERSION}`;
 const STARTER_SKILL_ZIP_URL = `${RELEASE_DOWNLOAD_BASE}/shopify-va.zip`;
 const PRODUCT_LISTING_ZIP_URL = `${RELEASE_DOWNLOAD_BASE}/shopify-product-listing.zip`;
 const SOURCE_ZIP = `${REPOSITORY}/archive/refs/heads/main.zip`;
@@ -331,6 +331,8 @@ function openMcpEndpoint(config: PublicPageConfig): string {
 
 function releaseLink(config: PublicPageConfig): string | undefined {
   if (!config.pluginDownloadUrl) return undefined;
+  // Only the tagged skills-only archive is allowed on the raw content host.
+  if (config.pluginDownloadUrl === `${RELEASE_DOWNLOAD_BASE}/shopify-va-toolkit-skills-only.plugin`) return config.pluginDownloadUrl;
   try {
     const url = new URL(config.pluginDownloadUrl);
     return url.protocol === 'https:' && url.hostname === 'github.com' && !url.port && !url.username && !url.password

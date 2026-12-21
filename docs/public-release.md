@@ -99,7 +99,7 @@ The candidate uses `connector/wrangler.public.jsonc` with a separate Worker and 
 | `SHOPIFY_PUBLIC_APP_HANDLE` | The verified App Store handle. An unset handle must not invent an installation URL. |
 | `SHOPIFY_PUBLIC_INSTALL_URL` | Exact official Shopify development-install link while the app is a candidate. This is not a public listing or a replacement for review. |
 | `PUBLIC_LAUNCH_STAGE=candidate` | Default. Public pages state that review and live checks remain pending. Set `public` only after the release gates pass. |
-| `PLUGIN_DOWNLOAD_URL` | Optional actual `github.com/vinceservidad/Shopify-Expert-AI-Skills/releases/download/<tag>/<file>.plugin` asset. Leave unset until published and verified. |
+| `PLUGIN_DOWNLOAD_URL` | Use the exact tagged skills-only archive in the Worker configuration or a verified GitHub Release plugin asset. Leave unset until published and verified. |
 
 Use Shopify-managed installation with `read_products`, `read_inventory`, `read_orders`, and `2026-07`. Register the application URL as the candidate's `/app`. Configure signed compliance topics `customers/data_request`, `customers/redact`, `shop/redact`, plus `app/uninstalled`, using the implemented webhook endpoint. Release the actual Shopify app configuration before browser testing.
 
