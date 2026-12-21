@@ -2,6 +2,15 @@
 
 Run this check on every piece of copy before handoff: product pages, listings, ads, emails, SMS, support replies, SEO text, and client updates. Run it as a separate pass after the draft is written. It sits on top of the skill's truth, claim, and policy checks and never replaces them.
 
+## Final editorial pass
+
+- Humanizer: replace stock phrases with one specific fact the buyer can use. Preserve the merchant’s voice. Keep the headline, body, conditions and next action consistent.
+- Hemingway: split dense sentences, prefer familiar words and name the actor when known. Keep necessary product and policy terms.
+- Grammarly: check grammar, agreement, spelling, clarity, tone and regional conventions. Verify amounts, units, dates, variant names, links and refund status against the source.
+- Pangram: remove repetitive openings, artificial symmetry, filler and decorative formatting. Vary the rhythm where it helps the reader.
+
+Use permitted customer language from redacted notes. Keep paraphrases outside quotation marks. Never invent reviews, guarantees, urgency or proof. Do not copy a rival’s wording. Preserve disclosures and exact approved terms. These are editing principles. Do not upload drafts to outside services, claim a tool ran or promise a detector score.
+
 ## Fix each of these
 
 1. **"It's not X, it's Y."** Just say Y.
@@ -49,7 +58,7 @@ The examples are synthetic. Each fact in the After column needs a real source be
 
 - Keep their voice: their hedges, bluntness, asides, and long spoken sentences.
 - Make the smallest edit that fixes each problem. Do not rewrite lines that pass.
-- Show the edited draft first, then a short "What changed" list with one line per edit.
+- Return the edited draft first. Include a short "What changed" list only when requested, outside the customer-facing text.
 
 ## Limits
 

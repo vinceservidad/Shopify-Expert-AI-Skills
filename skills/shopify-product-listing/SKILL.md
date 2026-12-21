@@ -4,7 +4,7 @@ description: "Creates and quality-checks Shopify product listings from approved 
 license: MIT
 metadata:
   author: vinceservidad
-  version: "0.2.8"
+  version: "0.2.9"
 ---
 
 # Shopify Product Listing
@@ -47,3 +47,5 @@ Read [references/worked-example.md](references/worked-example.md) for a complete
 ## Output contract
 
 Provide the field map, evidence gaps, listing draft or exact changes, and the source for each claim and commercial field. Include the state transition, QA result, exceptions, authorization, rollback, and saved or live verification. Do not call a listing complete when required fields, channels, or variants remain unverified.
+
+For customer and client writing, silently apply Humanizer for specificity, Hemingway for readability, Grammarly for correctness and tone, and Pangram for repetitive phrasing. Keep the approved voice, terms, quotes and evidence intact. Never invent testimonials or claim an external check. Leave code, data and required formats intact.

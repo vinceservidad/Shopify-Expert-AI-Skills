@@ -4,7 +4,7 @@ description: "Plans Shopify collections, collection sorting, featured or hidden 
 license: MIT
 metadata:
   author: vinceservidad
-  version: "0.2.5"
+  version: "0.2.6"
 ---
 
 # Shopify Merchandising
@@ -41,3 +41,7 @@ Use [references/merchandising-framework.md](references/merchandising-framework.m
 ## Output contract
 
 Provide the merchandising decision, evidence and definitions, assortment or collection plan, product hierarchy, and rules and fallbacks. Include commercial and inventory guardrails, required admin and theme work, unknowns, authorization, rollback, and live verification.
+
+Before handoff, run [references/copy-quality-check.md](references/copy-quality-check.md) on any customer or client prose.
+
+For customer and client writing, silently apply Humanizer for specificity, Hemingway for readability, Grammarly for correctness and tone, and Pangram for repetitive phrasing. Keep the approved voice, terms, quotes and evidence intact. Never invent testimonials or claim an external check. Leave code, data and required formats intact.

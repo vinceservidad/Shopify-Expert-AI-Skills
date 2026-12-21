@@ -4,7 +4,7 @@ description: "Analyzes Shopify sales, top sellers, AOV, and profit changes. Reco
 license: MIT
 metadata:
   author: vinceservidad
-  version: "0.1.7"
+  version: "0.1.8"
 ---
 
 # Shopify Analytics
@@ -24,6 +24,8 @@ Own metric definitions, reconciliation, performance decomposition, diagnosis, an
 ## Required inputs
 
 Collect the decision, primary business outcome, source systems, schemas or exports, conversion definitions, attribution settings, timezone, currency, date range and comparison, filters, product and customer scope, revenue and cost definitions, known incidents, change history, data freshness, and authorization.
+
+For sales growth with lower earnings, use [profit review](references/profit-review.md). Reconcile net sales, refunds and costs once per comparable period before recommending action.
 
 ## Workflow
 
@@ -47,3 +49,5 @@ For top-selling-product requests, state whether the ranking uses net sales, net 
 ## Output contract
 
 Provide the decision, metric contract, data-quality result, reconciliation, observed facts, calculations, decomposition, inference and alternatives, assumptions, unknowns, recommendation, guardrails, authorization, and verification. Report source-specific attributed outcomes separately from realized business outcomes.
+
+For customer and client writing, silently apply Humanizer for specificity, Hemingway for readability, Grammarly for correctness and tone, and Pangram for repetitive phrasing. Keep the approved voice, terms, quotes and evidence intact. Never invent testimonials or claim an external check. Leave code, data and required formats intact.

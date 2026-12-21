@@ -4,7 +4,7 @@ description: "Diagnoses and implements scoped Shopify theme code in Liquid, JSON
 license: MIT
 metadata:
   author: vinceservidad
-  version: "0.1.5"
+  version: "0.1.6"
 ---
 
 # Shopify Theme Development
@@ -46,3 +46,7 @@ Read [references/worked-example.md](references/worked-example.md) for a complete
 ## Output contract
 
 Lead with the diagnosis or completed result. Name files and scope, tests run, states checked, limitations, accessibility and performance considerations, authorization, publish state, rollback, and live verification. Distinguish proposed, edited, previewed, uploaded, published, live, and verified states.
+
+Before handoff, run [references/copy-quality-check.md](references/copy-quality-check.md) on any customer or client prose.
+
+For customer and client writing, silently apply Humanizer for specificity, Hemingway for readability, Grammarly for correctness and tone, and Pangram for repetitive phrasing. Keep the approved voice, terms, quotes and evidence intact. Never invent testimonials or claim an external check. Leave code, data and required formats intact.

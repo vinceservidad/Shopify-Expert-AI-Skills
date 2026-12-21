@@ -4,7 +4,7 @@ description: "Builds Shopify VA onboarding, SOPs, practice tasks, quizzes, QA sc
 license: MIT
 metadata:
   author: vinceservidad
-  version: "0.2.6"
+  version: "0.2.7"
 ---
 
 # Shopify VA Training
@@ -44,3 +44,7 @@ For "Train a new VA," use [references/va-training.md](references/va-training.md)
 ## Output contract
 
 Provide the role charter, module plan, SOPs, practice environment, scenarios, knowledge checks, performance rubric, permissions, approval gates, remediation, competency evidence, and review schedule. Do not call a learner production-ready without supervised evidence and owner approval.
+
+Before handoff, run [references/copy-quality-check.md](references/copy-quality-check.md) on any customer or client prose.
+
+For customer and client writing, silently apply Humanizer for specificity, Hemingway for readability, Grammarly for correctness and tone, and Pangram for repetitive phrasing. Keep the approved voice, terms, quotes and evidence intact. Never invent testimonials or claim an external check. Leave code, data and required formats intact.

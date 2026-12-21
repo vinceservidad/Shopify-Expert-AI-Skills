@@ -4,7 +4,7 @@ description: "Handles Shopify orders, payments, fulfillment, order edits, return
 license: MIT
 metadata:
   author: vinceservidad
-  version: "0.2.6"
+  version: "0.2.7"
 ---
 
 # Shopify Order Operations
@@ -40,3 +40,7 @@ Read [references/order-workflows.md](references/order-workflows.md) for common s
 ## Output contract
 
 Provide the order-state summary, verified policy basis, proposed or completed action, money and inventory effects, permissions, authorization, customer notification state, exceptions, and post-action verification. Do not reveal unnecessary personal data in the response.
+
+Before handoff, run [references/copy-quality-check.md](references/copy-quality-check.md) on any customer or client prose.
+
+For customer and client writing, silently apply Humanizer for specificity, Hemingway for readability, Grammarly for correctness and tone, and Pangram for repetitive phrasing. Keep the approved voice, terms, quotes and evidence intact. Never invent testimonials or claim an external check. Leave code, data and required formats intact.

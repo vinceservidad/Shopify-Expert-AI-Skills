@@ -4,7 +4,7 @@ description: "Use when rewriting or auditing a product page, its copy, or produc
 license: MIT
 metadata:
   author: vinceservidad
-  version: "0.1.6"
+  version: "0.1.7"
 ---
 
 # Shopify Product Page
@@ -42,3 +42,5 @@ Use [references/copy-frameworks.md](references/copy-frameworks.md) for message a
 ## Output contract
 
 Return the page objective, truth table, evidence gaps, current issues, proposed information order, copy draft or brief, proof mapping, implementation notes, QA, authorization, and verification. Explain which lines are final facts, merchant-supplied claims, proposed phrasing, or unresolved placeholders.
+
+For customer and client writing, silently apply Humanizer for specificity, Hemingway for readability, Grammarly for correctness and tone, and Pangram for repetitive phrasing. Keep the approved voice, terms, quotes and evidence intact. Never invent testimonials or claim an external check. Leave code, data and required formats intact.

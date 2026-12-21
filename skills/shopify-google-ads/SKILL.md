@@ -4,7 +4,7 @@ description: "Audits Google Ads for Shopify, including ROAS, budgets, search ter
 license: MIT
 metadata:
   author: vinceservidad
-  version: "0.1.6"
+  version: "0.1.7"
 ---
 
 # Shopify Google Ads
@@ -41,3 +41,5 @@ Use [references/campaign-structure.md](references/campaign-structure.md) for str
 ## Output contract
 
 Provide the decision, scope, evidence coverage, facts, calculations, measurement and attribution state, Brand versus acquisition view, query and product findings, economics, diagnosis, unknowns, recommended tests, guardrails, stopping rules, authorization, and verification state.
+
+For customer and client writing, silently apply Humanizer for specificity, Hemingway for readability, Grammarly for correctness and tone, and Pangram for repetitive phrasing. Keep the approved voice, terms, quotes and evidence intact. Never invent testimonials or claim an external check. Leave code, data and required formats intact.

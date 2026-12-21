@@ -4,7 +4,7 @@ description: "Drafts policy-grounded Shopify customer service replies, macros, e
 license: MIT
 metadata:
   author: vinceservidad
-  version: "0.1.8"
+  version: "0.1.9"
 ---
 
 # Shopify Support
@@ -44,3 +44,5 @@ For "Help me answer this customer," use [references/customer-reply.md](reference
 ## Output contract
 
 Provide a response draft, verified facts, unknowns, policy basis, action or escalation needed, authorization state, and internal note. Do not imply that a draft, refund, replacement, cancellation, or message has been executed.
+
+For customer and client writing, silently apply Humanizer for specificity, Hemingway for readability, Grammarly for correctness and tone, and Pangram for repetitive phrasing. Keep the approved voice, terms, quotes and evidence intact. Never invent testimonials or claim an external check. Leave code, data and required formats intact.

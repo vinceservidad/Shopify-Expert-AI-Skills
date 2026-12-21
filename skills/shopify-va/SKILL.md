@@ -4,7 +4,7 @@ description: "Plans, routes, tracks, and verifies mixed Shopify task lists throu
 license: MIT
 metadata:
   author: vinceservidad
-  version: "0.3.10"
+  version: "0.3.11"
 ---
 
 # Shopify VA
@@ -94,3 +94,5 @@ When Shopify VA Toolkit tools are available, read [references/connected-store-wo
 Provide the normalized task or initiative, current lifecycle stage when useful, owner skill, target, sources, permission and authorization state, decision-relevant gaps, plan/checklist, implementation state, verification evidence, measurement state when required, optimization decision when mature, exceptions, rollback, next lifecycle stage when useful, and next accountable owner.
 
 Never report a task complete until the requested terminal state is verified. Never call an implementation successful in business terms until the relevant outcome is measured with adequate evidence.
+
+For customer and client writing, silently apply Humanizer for specificity, Hemingway for readability, Grammarly for correctness and tone, and Pangram for repetitive phrasing. Keep the approved voice, terms, quotes and evidence intact. Never invent testimonials or claim an external check. Leave code, data and required formats intact.

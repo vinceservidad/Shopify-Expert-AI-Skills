@@ -30,6 +30,8 @@ Start at the earliest unresolved stage that can materially change the requested 
 | --- | --- | --- |
 | Mixed routine admin task list | `shopify-va` | Scope, access, priority, stage, or ownership is ambiguous |
 | Morning store check or daily to-do list | `shopify-va` | Store identity is unconfirmed or a count is unavailable |
+| Reverse engineer a rival storefront or offer | `shopify-product-research` | Missing source, unclear offer terms or unsupported proof. Pass approved copy to `shopify-product-page`. |
+| Sales rose but earnings fell | `shopify-analytics` | Reconcile periods, refund basis and costs before proposing changes. |
 | Product opportunity or supplier research | `shopify-product-research` | Legal, regulated, financial, or supplier-verification risk is material |
 | Create or update one product | `shopify-product-listing` | Product truth, price, tax, claims, or publishing approval is missing |
 | Translated listings, market prices, or market availability | `shopify-product-listing` | Translated copy is unapproved, or a restricted product appears in a market |

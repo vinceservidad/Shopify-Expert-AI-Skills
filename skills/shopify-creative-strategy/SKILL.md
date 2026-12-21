@@ -4,7 +4,7 @@ description: "Use when picking a winning ad from CTR, hook rate, or ROAS, or pla
 license: MIT
 metadata:
   author: vinceservidad
-  version: "0.1.6"
+  version: "0.1.7"
 ---
 
 # Shopify Creative Strategy
@@ -41,3 +41,5 @@ Use [references/hooks.md](references/hooks.md) for hook development, [references
 ## Output contract
 
 Provide the creative diagnosis, evidence map, strategic choice, concept matrix, production briefs, test design, metrics, guardrails, learning plan, unknowns, and authorization. Label sourced customer language, paraphrases, and proposed copy separately.
+
+For customer and client writing, silently apply Humanizer for specificity, Hemingway for readability, Grammarly for correctness and tone, and Pangram for repetitive phrasing. Keep the approved voice, terms, quotes and evidence intact. Never invent testimonials or claim an external check. Leave code, data and required formats intact.

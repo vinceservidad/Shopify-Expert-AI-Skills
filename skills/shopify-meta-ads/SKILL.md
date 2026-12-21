@@ -4,7 +4,7 @@ description: "Audits Meta (Facebook and Instagram) Ads for Shopify using creativ
 license: MIT
 metadata:
   author: vinceservidad
-  version: "0.1.7"
+  version: "0.1.8"
 ---
 
 # Shopify Meta Ads
@@ -43,3 +43,5 @@ Use [references/campaign-framework.md](references/campaign-framework.md) for aud
 ## Output contract
 
 Provide the decision, scope, evidence coverage, observed facts, calculations, attribution and measurement findings, diagnosis, alternatives, unknowns, recommendation, commercial and customer guardrails, stopping rule, authorization, and verification state. Label drafts, saved changes, published changes, processing, live state, and verified state separately.
+
+For customer and client writing, silently apply Humanizer for specificity, Hemingway for readability, Grammarly for correctness and tone, and Pangram for repetitive phrasing. Keep the approved voice, terms, quotes and evidence intact. Never invent testimonials or claim an external check. Leave code, data and required formats intact.

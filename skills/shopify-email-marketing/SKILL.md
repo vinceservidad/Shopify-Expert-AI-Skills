@@ -4,7 +4,7 @@ description: "Plans and audits Shopify email and SMS flows, abandoned cart, welc
 license: MIT
 metadata:
   author: vinceservidad
-  version: "0.1.6"
+  version: "0.1.7"
 ---
 
 # Shopify Email Marketing
@@ -40,3 +40,5 @@ Use [references/lifecycle-framework.md](references/lifecycle-framework.md) for s
 ## Output contract
 
 Provide the lifecycle decision, evidence and gaps, event map, and prioritized flows or campaigns. Include message briefs, consent and suppression rules, measurement, guardrails, unknowns, authorization, rollback, and verification. Label drafts, saved inactive flows, live flows, and verified sends separately.
+
+For customer and client writing, silently apply Humanizer for specificity, Hemingway for readability, Grammarly for correctness and tone, and Pangram for repetitive phrasing. Keep the approved voice, terms, quotes and evidence intact. Never invent testimonials or claim an external check. Leave code, data and required formats intact.

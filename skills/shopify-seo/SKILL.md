@@ -4,7 +4,7 @@ description: "Audits and plans Shopify SEO, including technical issues, keyword 
 license: MIT
 metadata:
   author: vinceservidad
-  version: "0.1.6"
+  version: "0.1.7"
 ---
 
 # Shopify SEO
@@ -40,3 +40,5 @@ Use [references/keyword-framework.md](references/keyword-framework.md) for query
 ## Output contract
 
 Provide the decision, scope, sources and dates, technical findings, query-to-page map, and content and internal-link plan. Include assumptions, unknowns, priority, implementation boundary, monitoring, rollback, and verification. Keep observed rankings separate from recommended targets.
+
+For customer and client writing, silently apply Humanizer for specificity, Hemingway for readability, Grammarly for correctness and tone, and Pangram for repetitive phrasing. Keep the approved voice, terms, quotes and evidence intact. Never invent testimonials or claim an external check. Leave code, data and required formats intact.

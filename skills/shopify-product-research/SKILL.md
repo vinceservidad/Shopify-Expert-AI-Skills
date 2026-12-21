@@ -1,10 +1,10 @@
 ---
 name: shopify-product-research
-description: "Researches and validates Shopify product ideas and winning-product claims with demand, competitor, supplier, margin, operations, and risk evidence. Use before listing or sourcing."
+description: "Reviews competitor storefronts and validates Shopify product ideas and winning-product claims with demand, competitor, supplier, margin, operations, and risk evidence. Use before listing or sourcing."
 license: MIT
 metadata:
   author: vinceservidad
-  version: "0.2.3"
+  version: "0.2.4"
 ---
 
 # Shopify Product Research
@@ -24,6 +24,8 @@ Own product-opportunity research, evidence synthesis, commercial screening, supp
 
 Collect market, customer, job-to-be-done, category, price range, business model, channels, demand sources, competitors and alternatives, customer research, product requirements, supplier evidence, landed-cost assumptions, claims and regulatory constraints, inventory and cash capacity, fulfillment, returns, target economics, and authorization.
 
+For a competitor page or offer, use [competitor review](references/competitor-review.md). Trace the visible journey, message and visual hierarchy. Ask for a screenshot before inferring layout. Compare with our verified offer and draft one original test. Skip supplier screening for a page-only review.
+
 ## Workflow
 
 1. Define the client decision, market, customer job, deliverable, constraints, and rejection criteria before collecting evidence.
@@ -40,3 +42,7 @@ Read [references/research-framework.md](references/research-framework.md) for ev
 ## Output contract
 
 Provide the decision, evidence map, customer job, demand evidence, competitor and alternative analysis, differentiated opportunity, economics, supplier questions, risks, assumptions, unknowns, confidence, validation test, budget or authority needed, and stopping rule. Do not present research as proof of future sales.
+
+Before handoff, run [references/copy-quality-check.md](references/copy-quality-check.md) on any customer or client prose.
+
+For customer and client writing, silently apply Humanizer for specificity, Hemingway for readability, Grammarly for correctness and tone, and Pangram for repetitive phrasing. Keep the approved voice, terms, quotes and evidence intact. Never invent testimonials or claim an external check. Leave code, data and required formats intact.

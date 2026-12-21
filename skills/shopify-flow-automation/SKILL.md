@@ -4,7 +4,7 @@ description: "Designs and audits Shopify Flow workflows and store automations wi
 license: MIT
 metadata:
   author: vinceservidad
-  version: "0.1.4"
+  version: "0.1.5"
 ---
 
 # Shopify Flow Automation
@@ -40,3 +40,7 @@ Read [references/automation-patterns.md](references/automation-patterns.md) for 
 ## Output contract
 
 Provide the process decision, verified platform availability, trigger-condition-action diagram, field and dependency map, exception handling, privacy review, test plan, monitoring, authorization, rollback, and verification state. Label unverified task names or fields as unknown.
+
+Before handoff, run [references/copy-quality-check.md](references/copy-quality-check.md) on any customer or client prose.
+
+For customer and client writing, silently apply Humanizer for specificity, Hemingway for readability, Grammarly for correctness and tone, and Pangram for repetitive phrasing. Keep the approved voice, terms, quotes and evidence intact. Never invent testimonials or claim an external check. Leave code, data and required formats intact.

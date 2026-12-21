@@ -4,7 +4,7 @@ description: "Diagnoses Shopify conversion rate drops, cart and checkout frictio
 license: MIT
 metadata:
   author: vinceservidad
-  version: "0.1.5"
+  version: "0.1.6"
 ---
 
 # Shopify CRO
@@ -42,3 +42,7 @@ Use [references/conversion-frameworks.md](references/conversion-frameworks.md) f
 ## Output contract
 
 Provide the decision, funnel scope, evidence, diagnosis tree, calculations, hypotheses, prioritized test plan, guardrails, stopping rules, missing inputs, authorization, and post-launch verification. Preserve strong existing elements and name what must remain unchanged during the test.
+
+Before handoff, run [references/copy-quality-check.md](references/copy-quality-check.md) on any customer or client prose.
+
+For customer and client writing, silently apply Humanizer for specificity, Hemingway for readability, Grammarly for correctness and tone, and Pangram for repetitive phrasing. Keep the approved voice, terms, quotes and evidence intact. Never invent testimonials or claim an external check. Leave code, data and required formats intact.

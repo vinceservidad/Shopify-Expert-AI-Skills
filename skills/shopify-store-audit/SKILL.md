@@ -4,7 +4,7 @@ description: "Audits a whole Shopify store or its growth system across journey, 
 license: MIT
 metadata:
   author: vinceservidad
-  version: "0.2.2"
+  version: "0.2.3"
 ---
 
 # Shopify Store Audit
@@ -75,3 +75,7 @@ Lead with the overall decision and evidence coverage, then provide:
 In growth audit mode, use the output in [references/growth-audit.md](references/growth-audit.md) instead.
 
 Call the audit limited when query, product, measurement, economics, customer, or technical evidence needed for the stated objective is unavailable.
+
+Before handoff, run [references/copy-quality-check.md](references/copy-quality-check.md) on any customer or client prose.
+
+For customer and client writing, silently apply Humanizer for specificity, Hemingway for readability, Grammarly for correctness and tone, and Pangram for repetitive phrasing. Keep the approved voice, terms, quotes and evidence intact. Never invent testimonials or claim an external check. Leave code, data and required formats intact.
