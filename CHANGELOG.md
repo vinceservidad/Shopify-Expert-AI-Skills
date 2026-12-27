@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Added release steps for the guide and connector: checks before a merge, owner approval, live checks and rollback.
 - Added competitor and profit reviews to the read-only connector. All 19 guides now include a final writing review. The new tasks identify missing evidence without reading a store.
 - Declared the Base64 dependency used by Liquid filters so rendering tests work with Ruby 3.4.
 

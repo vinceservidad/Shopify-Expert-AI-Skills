@@ -35,6 +35,36 @@ tests and deployed version `bb17f380`. The first builds from `main` (guide build
 `20b5bf8d`, connector build `c265f487`, December 10, 2026) deployed guide version
 `390f9914` and connector version `c39b6cdf`.
 
+## Release steps
+
+A merge to `main` is the production release. It deploys both Workers in the table
+above, so a guide change also redeploys the connector.
+
+1. Run `bash scripts/ci.sh` on the pull request's head commit. Every stage must
+   report `passed`. A `skipped` or `partial` stage is not a pass, so report it to
+   the owner.
+2. Check that the branch contains the latest `main` and that no build is running
+   on either Worker.
+3. Get the owner's approval, then merge. This repository has no standing approval
+   for releases.
+4. Wait for both checks on the merge commit in GitHub to succeed:
+   `Workers Builds: mkt-skills-shopify-guide` and
+   `Workers Builds: mkt-skills-shopify-preview`. If one fails, that Worker stays
+   on its previous version while the other can already be live. Tell the owner.
+5. Check the live sites. No smoke test runs after a deploy:
+
+   ```bash
+   for url in https://mktskills.com/shopify-va https://mktskills.com/shopify-va/setup https://mktskills.com/shopify-va/privacy https://shopify-mcp.mktskills.com/health; do
+     curl -sS -o /dev/null -w "%{http_code} $url\n" "$url"
+   done
+   ```
+
+   Each must return 200. Then open the page you changed and confirm the change
+   shows. Guide pages can be cached for 5 minutes.
+6. If a live check fails, tell the owner and roll back the affected Worker. In
+   Cloudflare, open Workers & Pages, the Worker, then Deployments, and roll back
+   to the previous version. Run step 5 again.
+
 ## Earlier setup: Cloudflare Artifacts mirror (retired)
 
 > **Retired November 19, 2026.** The `.github/workflows/artifacts-deploy.yml`
