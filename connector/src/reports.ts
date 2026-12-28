@@ -8,9 +8,9 @@ export type ReportPeriod = typeof REPORT_PERIODS[number];
 const REPORTS: Record<ReportId, { description: string; query: (days: ReportPeriod) => string }> = {
   sales_over_time: { description: 'Net sales, orders and average order value by day.',
     query: days => `FROM sales SHOW net_sales, orders, average_order_value TIMESERIES day SINCE -${days}d UNTIL today` },
-  sales_by_product: { description: 'Top 25 products by net sales, with orders and net items sold.',
+  sales_by_product: { description: 'Up to 25 product titles by net sales, with orders and net items sold. Matching titles share a group.',
     query: days => `FROM sales SHOW net_sales, orders, net_items_sold GROUP BY product_title SINCE -${days}d UNTIL today ORDER BY net_sales DESC LIMIT 25` },
-  sales_by_channel: { description: 'Net sales and orders by sales channel.',
+  sales_by_channel: { description: 'Net sales and orders for up to 25 channels ranked by net sales.',
     query: days => `FROM sales SHOW net_sales, orders GROUP BY sales_channel SINCE -${days}d UNTIL today ORDER BY net_sales DESC LIMIT 25` },
   new_vs_returning: { description: 'Net sales and orders from new versus returning customers.',
     query: days => `FROM sales SHOW net_sales, orders GROUP BY new_or_returning_customer SINCE -${days}d UNTIL today` },
@@ -77,15 +77,35 @@ export function summarizeDailyCheck(data: DailyData, options: DailyCheckOptions)
   checks.push({ id: 'out_of_stock', priority: 2, count: outOfStock,
     finding: outOfStock === null ? 'Out-of-stock count was unavailable.' : `${outOfStock}${atLeast(data.outOfStockCount)} active products have total inventory of 0 or less.`,
     examples: [], coverage: 'Count from Shopify. Products that do not track inventory can still show 0.' });
-  const low = data.lowStock?.nodes ?? [];
-  checks.push({ id: 'low_stock', priority: 2, count: low.length,
-    finding: `${low.length} active products have 1 to ${options.lowStockThreshold} units in total${low.length === 20 ? ' (first 20 shown; there may be more)' : ''}.`,
-    examples: low.slice(0, 10).map(node => `${node.title ?? 'Untitled'} (${node.totalInventory ?? '?'})`), coverage: 'Lowest 20 by total inventory across locations.' });
-  const recent = data.recentActive?.nodes ?? [];
-  const noMedia = recent.filter(node => node.mediaCount?.count === 0);
-  checks.push({ id: 'missing_media', priority: 3, count: noMedia.length,
-    finding: `${noMedia.length} of the ${recent.length} most recently updated active products have no images or video.`,
-    examples: noMedia.slice(0, 10).map(node => node.title ?? 'Untitled'), coverage: `Sample of the ${recent.length} most recently updated active products, not the whole catalog.` });
+  const low = data.lowStock?.nodes;
+  if (Array.isArray(low)) {
+    checks.push({ id: 'low_stock', priority: 2, count: low.length,
+      finding: `${low.length === 20 ? 'At least ' : ''}${low.length} active products have positive inventory at or below ${options.lowStockThreshold} units.`,
+      examples: low.slice(0, 10).map(node => `${node.title ?? 'Untitled'} (${node.totalInventory ?? '?'})`),
+      coverage: 'Up to 20 products by total inventory across locations. No pagination.' });
+  } else {
+    checks.push({ id: 'low_stock', priority: 2, count: null, finding: 'Low-stock results were unavailable.',
+      examples: [], coverage: 'No product list was returned.' });
+  }
+
+  const recent = data.recentActive?.nodes;
+  if (Array.isArray(recent)) {
+    const checked = recent.filter(node => typeof node.mediaCount?.count === 'number' && node.mediaCount.count >= 0);
+    const unknown = recent.length - checked.length;
+    const noMedia = checked.filter(node => node.mediaCount?.count === 0);
+    const count = checked.length === 0 && unknown > 0 ? null : noMedia.length;
+    const detail = unknown ? ` Media counts were unavailable for ${unknown} ${unknown === 1 ? 'product' : 'products'}.` : '';
+    checks.push({ id: 'missing_media', priority: 3, count,
+      finding: count === null ? 'Media counts were unavailable for all sampled products.'
+        : recent.length === 0 ? 'The media check returned no recent active products.'
+        : `Missing media on ${count} of ${checked.length} checked active products.${detail}`,
+      examples: noMedia.slice(0, 10).map(node => node.title ?? 'Untitled'),
+      coverage: `Sample of the ${recent.length} most recently updated active products, not the whole catalog.${detail}` });
+  } else {
+    checks.push({ id: 'missing_media', priority: 3, count: null, finding: 'Media results were unavailable.',
+      examples: [], coverage: 'No recent product list was returned.' });
+  }
+
   const drafts = countOf(data.draftCount);
   checks.push({ id: 'draft_products', priority: 3, count: drafts,
     finding: drafts === null ? 'Draft product count was unavailable.' : `${drafts}${atLeast(data.draftCount)} products are still in draft.`,

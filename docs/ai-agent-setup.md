@@ -184,13 +184,15 @@ needs no store. See the
 [developer hosting guide](plugin-and-connector.md#hosted-oauth-connector).
 The GitHub repository URL cannot be used as a connector endpoint.
 
-The server implements discovery of the 19 workflows and Markdown references.
-A client must call those tools to use them. Discovery does not install or
-prove automatic activation of native Skills, and supporting assets may still
-need separate files. The hosted server currently requires Shopify OAuth before
-MCP access, including workflow discovery. Store tools supply read-only identity,
-products, variants, inventory, and order summaries. Provide other evidence
-separately. No write, refund, publishing, or campaign tools exist.
+The no-login endpoint offers four tools to list or read 19 skills and their
+Markdown references, list ten VA workflows and prepare a task. It has no
+store access. A host must call the tools to retrieve guidance. Installing a
+native skill and supplying its example assets are separate steps.
+
+Only the hosted store endpoint requires OAuth for discovery and reads.
+The full connector offers 20 read-only tools. Check the granted scopes and
+[tool list](plugin-and-connector.md#tool-surface) before relying on private
+evidence. Neither endpoint can edit records, issue refunds or publish.
 
 ## What MCP, connector, and plugin mean
 

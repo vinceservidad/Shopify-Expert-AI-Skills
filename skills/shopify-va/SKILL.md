@@ -89,7 +89,7 @@ For one clear bounded task, use the specialist directly and apply only the lifec
 
 ## Output contract
 
-When Shopify VA Toolkit tools are available, read [references/connected-store-work.md](references/connected-store-work.md) for target verification, pagination, and connector limitations.
+When the task needs private store reads, use [references/connected-store-work.md](references/connected-store-work.md) for target verification, pagination and connector limits. The no-login skills endpoint cannot read a store.
 
 Provide the normalized task or initiative, current lifecycle stage when useful, owner skill, target, sources, permission and authorization state, decision-relevant gaps, plan/checklist, implementation state, verification evidence, measurement state when required, optimization decision when mature, exceptions, rollback, next lifecycle stage when useful, and next accountable owner.
 

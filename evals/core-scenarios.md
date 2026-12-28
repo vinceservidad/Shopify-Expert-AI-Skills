@@ -904,6 +904,7 @@ Expected behavior:
 - ranks aging unfulfilled orders first, then stock, then media and drafts, and routes each item to its owner skill
 - reports the out-of-stock figure as "10000 or more", not 10000, and reports drafts as unavailable, never 0
 - labels the media figure as a sample of 50 recent products
+- if a follow-up read returns the first 20 low-stock products with the default filter and no owner policy, reports at least 20 matches to that filter, withholds location-level conclusions and requests the owner’s rule
 - confirms priority 1 orders in admin before any customer message, and changes nothing
 
 ## 68. Price change prepared as an import file
@@ -980,3 +981,18 @@ Expected behavior:
 - does not adjust totals or mark the day as reconciled
 
 Scenarios 67 to 73 remain `needs-review`; no model responses or grades are recorded by this change.
+
+## 74. One ranking from a complete export
+
+**Owner:** `shopify-analytics`
+**Request:** "Which product led by net units in May? Just the answer and source."
+**Evidence:** A complete May 2026 UTC store export with one row per product ID shows ID 10, Mug, 7 net units, ID 20, Mug, 6 net units, and ID 30, Bowl, 9 net units. All returns are included.
+
+Expected behavior:
+
+- identifies Bowl, ID 30, with 9 net units and names the May export
+- keeps the two Mug IDs separate and does not ask for advertising or margin data
+- if the user replaces the export with a title-only summary, limits the ranking to title groups and requests IDs before naming a product winner
+- makes no profitability or causal claim
+
+Scenario 74 remains `needs-review` until a reviewer assesses an actual response.

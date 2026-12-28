@@ -1,7 +1,7 @@
 # Marketing Skills VA Toolkit: plugin and MCP connector
 
-The public display name is **Marketing Skills VA Toolkit**. Existing plugin and server
-identifiers remain **shopify-va-toolkit**. The existing
+The native Claude and Codex plugins display **ShopifySkills**. The plugin and
+full server use **shopify-va-toolkit**. The no-login server uses **shopify-va-skills**. The existing
 `vinceservidad/Shopify-Expert-AI-Skills` repository URL remains the source of truth
 and preserves existing links. It is not a hosted connector URL. This independent
 project is not affiliated with Shopify.
@@ -12,7 +12,7 @@ publish, inventory-change, product-write or campaign tool.
 
 **Using ShopifySkills for research?** Install the native skills-only plugin
 using the [user setup guide](https://github.com/vinceservidad/Shopify-Expert-AI-Skills/blob/main/docs/ai-agent-setup.md#install-shopifyskills-once).
-It contains all 19 workflows and has no Shopify sign-in or MCP requirement.
+It contains all 19 skills and has no Shopify sign-in or MCP requirement.
 This page covers the separate optional connected runtime and hosting. You must
 register the native plugin in a host before it appears in that host's picker.
 
@@ -23,14 +23,13 @@ starts a server. The `plugin/` folder keeps the optional connected-package templ
 
 ## Practical VA workflows in version 0.2.9
 
-The source and rebuilt package are version 0.2.9. The connector exposes 20
-read-only tools and ten practical workflows. [The workflow guide](va-workflows.md) covers client setup, daily work,
-listing checks, catalog review, stock review, reply drafts, handovers, training, competitor comparisons and earnings reviews.
-`list_shopify_va_workflows` lists jobs and input names. `prepare_shopify_va_task`
-returns the owner instructions, workflow guide, missing input names and review
-steps. Input names report availability in the host chat/project, not verified
-facts. This preparer makes no Shopify calls, saves no documents and authorizes no
-external change. New product/order detail tools supply bounded read evidence.
+The 0.2.9 full connector exposes 20 read-only tools. The no-login server
+exposes four of them, covering skill discovery, reading, workflow discovery
+and task preparation. Both list [ten VA workflows](va-workflows.md).
+`prepare_shopify_va_task` accepts declared input names only. Check the actual
+files in the host. Preparing a task makes no Shopify calls and grants no
+permission. The `evidence_tools` entries describe optional store reads on the
+full connector. Keep client files and personal details out of prompt arguments.
 
 The public-app Worker at `shopify-mcp.mktskills.com` runs the same 0.2.9 build
 and reports it at `/health`. Its store sign-in is waiting for Shopify App Store
@@ -44,15 +43,14 @@ directory listing.
 The public candidate adds a free embedded Shopify app and a separate Worker for
 unrelated merchants. It uses Shopify-managed installation, verified App Bridge
 ID tokens, owner-reviewed connection request codes and signed compliance and
-uninstall webhooks. App Home includes the eight guides, bounded store evidence
+uninstall webhooks. App Home includes the ten guides, bounded store evidence
 views, connection status and owner disconnect controls. It does not add store writes,
 scheduled runs, app charges or client-document storage.
 
-The proposed guide is `mktskills.com/shopify-va`. The proposed permanent MCP URL
-is `https://shopify-mcp.mktskills.com/mcp`. Domain purchase/connection, the new
-public app and Shopify approval, incoming support forwarding and native
-ChatGPT/Claude tests remain public release gates. A candidate build must not
-change the original development Worker or claim those addresses are live.
+The guide and the authenticated connector have separate deployments. See
+[Cloudflare Workers deployment](#cloudflare-workers-deployment) for their
+configuration. A reachable endpoint alone does not establish App Store
+approval, a working store grant or client compatibility.
 
 Use [Public release setup and verification](public-release.md) for the separate
 `wrangler.public.jsonc` and `wrangler.guide.jsonc` configurations, public
@@ -294,9 +292,9 @@ and [distribution rules](https://shopify.dev/docs/apps/launch/distribution).
 
 | Tool | Evidence supplied |
 | --- | --- |
-| `list_shopify_skills` | Workflow names and purposes |
+| `list_shopify_skills` | Names and purposes of all 19 skills |
 | `read_shopify_skill` | One skill or its named Markdown reference |
-| `list_shopify_va_workflows` | Eight jobs, owners, required and optional input names |
+| `list_shopify_va_workflows` | Ten jobs, owners, required and optional input names |
 | `prepare_shopify_va_task` | Instructions, missing-input checks and QA; no store calls or context storage |
 | `shopify_connection_status` | Configured store/scopes; not a reachability test |
 | `shopify_get_shop` | Store identity, currency, timezone and primary domain |
@@ -311,18 +309,20 @@ and [distribution rules](https://shopify.dev/docs/apps/launch/distribution).
 | `shopify_get_product_metafields` | One metafield page for a product; values are untrusted store content |
 | `shopify_run_report` | One fixed analytics report from a named list |
 | `shopify_list_discounts` | One discount page with type, status, dates and summary; optional `read_discounts` |
-| `shopify_list_themes` | Store themes with role and last update; optional `read_themes` |
+| `shopify_list_themes` | Up to 20 themes with role and last update, no pagination. Requires optional `read_themes` |
 | `shopify_read_theme_files` | Up to 10 named theme files; optional `read_themes` |
 | `shopify_customer_summary` | Customer totals and segment count only, never customer records; optional `read_customers` |
 
 Version 0.2.9 uses 15 fixed reads. Store reads use fixed GraphQL operations on API version `2026-07`. User search
 text is passed as variables. The connector exposes no arbitrary GraphQL tool. Each list page is
 capped at 50. Continue with `endCursor` when `pageInfo.hasNextPage` is true.
-Themes return the first 20, and the daily check returns counts with examples
-instead of pages.
+Themes return up to 20 results. The daily check returns counts and examples
+without pagination. At 20 low-stock matches, the total is at least 20.
+The media check samples up to 50 recent active products.
 A page is not a complete catalog or reconciled report. Orders follow Shopify's
 permissions/window, and the app does not request `read_all_orders` or customer
-fields. Analytics, ads, support policies and theme files need separate inputs.
+fields. Fixed reports and selected theme files require optional scopes.
+Supply other analytics, ads, support policies and unavailable files separately.
 
 Inventory responses identify locations by ID. The live development-store check
 found that `Location.name` requires an additional scope; the connector omits that

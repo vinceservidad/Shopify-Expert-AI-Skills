@@ -1,7 +1,8 @@
 # Connected store evidence
 
-Use this reference when Shopify VA Toolkit MCP tools are available. The
-connector is optional; the same workflow can use supplied exports and files.
+Use this guide for private store reads on the full connector. The no-login
+endpoint supplies guidance only. If an authorized export or file suffices,
+work from it and record the source and coverage. Skip connection checks.
 
 1. Choose the owner skill. Load only relevant guidance; a skill already loaded
    by the host does not need to be fetched again through MCP.

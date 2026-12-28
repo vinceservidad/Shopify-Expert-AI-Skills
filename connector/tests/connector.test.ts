@@ -6,7 +6,7 @@ import { mkdtemp, readFile, rm, symlink, mkdir, writeFile } from 'node:fs/promis
 import { tmpdir } from 'node:os';
 import { resolve, join } from 'node:path';
 import { Client, StreamableHTTPClientTransport, InMemoryTransport } from '@modelcontextprotocol/client';
-import { CONNECTOR_VERSION, createServer, TOOLKIT_TOOL_COUNT } from '../src/mcp.js';
+import { CONNECTOR_VERSION, createServer, createSkillsOnlyServer, TOOLKIT_TOOL_COUNT } from '../src/mcp.js';
 import { createApp } from '../src/http.js';
 import { readSkill, listSkills } from '../src/catalog.js';
 import { SecretStore } from '../src/store.js';
@@ -129,8 +129,34 @@ test('MCP protocol discovers tools/resources/prompts and validates input without
     assert.equal((await client.listResources()).resources.length, 1);
     const resource = await client.readResource({ uri: 'shopify-skills://catalog' });
     assert.equal(JSON.parse((resource.contents[0] as {text:string}).text).length, 19);
-    assert.equal((await client.listPrompts()).prompts.length, 1);
+    assert.match(client.getInstructions() ?? '', /this .*connector is read-only/i);
+    const prompts = (await client.listPrompts()).prompts;
+    assert.equal(prompts.length, 1);
+    assert.match(prompts[0]?.description ?? '', /redacted summary/);
+    const themeTool = tools.tools.find(tool => tool.name === 'shopify_list_themes')!;
+    const themeLimit = /themes\(first: (\d+)\)/.exec(QUERIES.themes)![1]!;
+    assert.ok(themeTool.description?.includes(themeLimit));
+    assert.match(themeTool.description ?? '', /no pagination/i);
     assert.match(JSON.stringify(await client.getPrompt({ name: 'shopify_va_task', arguments: { skill: 'shopify-va', task: 'Review products' } })), /Review products/);
+  } finally { await client.close(); await server.close(); }
+});
+
+test('skills-only discovery identifies store evidence tools as external to this server', async () => {
+  const server = createSkillsOnlyServer({ skillsRoot: root });
+  const client = new Client({ name: 'skills-only-test', version: '1.0.0' });
+  const [c, s] = InMemoryTransport.createLinkedPair();
+  await server.connect(s); await client.connect(c);
+  try {
+    const { tools } = await client.listTools();
+    const names = new Set(tools.map(tool => tool.name));
+    assert.equal(names.size, 4);
+    for (const name of ['list_shopify_va_workflows', 'prepare_shopify_va_task']) {
+      assert.match(tools.find(tool => tool.name === name)?.description ?? '', /evidence_tools.*separate connector/i);
+    }
+    const result = await client.callTool({ name: 'prepare_shopify_va_task', arguments: { workflow_id: 'stock_review' } });
+    const evidence = result.structuredContent?.evidence_tools as string[];
+    assert.ok(evidence.length > 0 && evidence.every(name => !names.has(name)));
+    assert.equal(result.structuredContent?.inputs_verified, false);
   } finally { await client.close(); await server.close(); }
 });
 

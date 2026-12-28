@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def render_liquid(*args):
-    env = {**os.environ, 'BUNDLE_GEMFILE': str(ROOT / 'Gemfile.theme')}
+    env = {**os.environ, 'BUNDLE_GEMFILE': str(ROOT / 'Gemfile')}
     result = subprocess.run(
         ['bundle', 'exec', 'ruby', str(ROOT / 'scripts/render_theme_fixture.rb'), *args],
         cwd=ROOT, env=env, text=True, capture_output=True, timeout=30, check=True)

@@ -123,7 +123,7 @@ stage_theme() {
     skills/shopify-theme-development/assets/worked-example/theme/assets/skills-variant-picker.js || status=1
   if command -v ruby >/dev/null 2>&1 && command -v bundle >/dev/null 2>&1; then
     setup_python || return 1
-    export BUNDLE_GEMFILE="$root/Gemfile.theme" BUNDLE_PATH="${CI_BUNDLE_PATH:-$root/.ci-bundle}"
+    export BUNDLE_GEMFILE="$root/Gemfile" BUNDLE_PATH="${CI_BUNDLE_PATH:-$root/.ci-bundle}"
     if BUNDLE_FROZEN=true run "theme gems" bundle install --quiet; then
       run "Liquid rendering" python -m unittest discover -s tests/theme || status=1
     else

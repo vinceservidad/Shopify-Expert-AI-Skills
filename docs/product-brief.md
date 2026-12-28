@@ -65,7 +65,7 @@ The canonical [Shopify Store Operating Lifecycle](../skills/shopify-va/reference
 
 ## Actual connector boundary
 
-The repository's custom MCP currently exposes **read-only** Shopify shop, product, variant, inventory, and limited order-summary evidence when connected. It does not expose writes, refunds, publishing, ad changes, or a proven hosted client integration. Read the [plugin and connector documentation](plugin-and-connector.md) before making technical or deployment claims. Official Shopify tools may have their own permissions. Do not assume any are installed or enabled.
+The no-login MCP supplies skills, references and task guides without store access. The full connector supports read-only evidence from a verified store connection, subject to granted scopes. Neither profile can write to a store. Check the [tool list](plugin-and-connector.md#tool-surface) before naming a capability. Verify each integration, target and permission separately.
 
 ## Development priorities
 

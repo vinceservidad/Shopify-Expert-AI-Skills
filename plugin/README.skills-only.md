@@ -17,7 +17,7 @@ Research uses the host's available search tools or supplied evidence; the plugin
 does not add a search engine or require Shopify sign-in.
 
 The package includes native Codex, Claude-compatible, and portable manifests
-for the same 19 workflows. It has no MCP server, credential requirement, or
+for the same 19 skills. It has no MCP server, credential requirement, or
 background process. It does not register itself in a curated app directory;
 installation and directory publication are separate actions.
 
