@@ -4,4 +4,4 @@ source 'https://rubygems.org'
 gem 'liquid', '5.13.0'
 
 # Liquid standard filters require this separately on Ruby 3.4.
-gem 'base64', '0.2.0'
+gem 'base64', '0.3.0'
