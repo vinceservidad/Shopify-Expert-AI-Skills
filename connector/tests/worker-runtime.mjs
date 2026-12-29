@@ -20,7 +20,7 @@ const source = JSON.parse(execFileSync(process.execPath, ['--import', 'tsx', '--
 `], { encoding: 'utf8' }));
 const legacyNames = ['list_shopify_skills', 'read_shopify_skill', 'shopify_connection_status', 'shopify_get_shop',
   'shopify_search_products', 'shopify_get_product_variants', 'shopify_get_inventory_levels', 'shopify_list_order_summaries'];
-const origin = 'https://shopify-va-toolkit.vinceluxxe.workers.dev';
+const origin = 'https://shopify-va-toolkit.vincentservidad.workers.dev';
 const persist = await mkdtemp(join(tmpdir(), 'toolkit-workers-'));
 const key = randomBytes(32).toString('base64');
 let upstreamRedirect = false;
