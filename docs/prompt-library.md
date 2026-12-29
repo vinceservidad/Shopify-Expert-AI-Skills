@@ -4,7 +4,7 @@ Replace the bracketed fields and attach the evidence named in the request. Keep 
 
 ## Practical VA jobs
 
-For each job, attach its owner guide and [workflow reference](va-workflows.md#choose-a-job), then provide the named client files in chat or project files. The 0.2.8 connector can list and prepare these jobs. Workflows run only when you request them.
+For each job, attach its owner guide and [workflow reference](va-workflows.md#choose-a-job), then provide the named client files in chat or project files. Both MCP profiles can list and prepare these ten jobs without reading a store. Workflows run only when you request them.
 
 ### Set up my client's work guide
 
@@ -126,13 +126,23 @@ Do not send the handover or make changes.
 ### Compare a competitor’s product page
 
 ```text
-Use competitor_review and shopify-product-research. Compare the dated rival excerpt and our approved offer in this chat. Separate observations from guesses. If the screenshot is missing, tell me what you can still compare. Draft one original angle, one test and a stop rule. Make no changes.
+Use competitor_review and shopify-product-research.
+Compare [dated rival excerpt and variant] with [our approved offer and source].
+Use [screenshot and device, if available] for layout observations.
+Without visuals, compare only the text. Flag mismatched terms and unknowns.
+Draft one original angle, one test and a stop rule. Make no changes.
 ```
 
 ### Explain falling earnings
 
 ```text
-Use profit_review and shopify-analytics. Our sales rose but earnings fell. Check these two periods and the basis for refunds, shipping, ad spend and product costs. Show each deduction once. State which costs are still unknown and what to verify first. Do not change budgets.
+Use profit_review and shopify-analytics. Check whether sales rose while
+[earnings measure and included costs] fell across [two complete date ranges,
+time zone, currency and channels]. Use [source for gross or net sales and
+refund treatment] and [cost records for products, shipping, ads and fees].
+Flag conflicting sources. Show each deduction once. Keep unknown costs
+unknown and ask for the smallest missing record before ranking causes.
+Withhold a profit verdict without complete expenses. Do not change budgets.
 ```
 
 ### Train a new VA

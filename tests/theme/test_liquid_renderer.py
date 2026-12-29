@@ -44,7 +44,7 @@ class LiquidRendererTests(unittest.TestCase):
         result = subprocess.run(
             ['bundle', 'exec', 'ruby', str(ROOT / 'scripts/render_theme_fixture.rb'),
              '--theme', str(self.theme), '--input', str(input_path), *args],
-            cwd=ROOT, env={**os.environ, 'BUNDLE_GEMFILE': str(ROOT / 'Gemfile.theme')},
+            cwd=ROOT, env={**os.environ, 'BUNDLE_GEMFILE': str(ROOT / 'Gemfile')},
             text=True, capture_output=True, timeout=30)
         if success:
             self.assertEqual(result.returncode, 0, result.stderr)

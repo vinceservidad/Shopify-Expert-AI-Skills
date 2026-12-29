@@ -5,7 +5,7 @@ import { publicContent, PUBLIC_PAGE_CSP } from '../src/public-routes.js';
 import { skillPagePaths } from '../src/public-pages.js';
 import { renderMarkdown } from '../src/public-ui/markdown.js';
 import { SKILL_CATALOG } from '../src/public-ui/skill-groups.js';
-import { SKILL_REFERENCES } from '../src/public-ui/skill-docs.js';
+import { SKILL_DOCS, SKILL_REFERENCES } from '../src/public-ui/skill-docs.js';
 import { collectSkillReferences } from '../worker/build-skill-docs.js';
 import site from '../worker/site.js';
 
@@ -219,6 +219,23 @@ test('llms.txt links every skill and listed reference file to its page here, and
   }
   const full = publicContent('/shopify-va/llms-full.txt', config)!.body as string;
   for (const skill of SKILL_CATALOG) assert.ok(full.includes(`Page: https://mktskills.com/shopify-va/skills/${skill.slug}\nSource: `), skill.slug);
+});
+
+test('each embedded skill links to its own reference pages in both full-text guide routes', () => {
+  for (const path of ['/llms-full.txt', '/shopify-va/llms-full.txt']) {
+    const full = publicContent(path, config)!.body as string;
+    const sections = full.split('\n## Skill: ').slice(1);
+    assert.equal(sections.length, SKILL_DOCS.length);
+    for (const doc of SKILL_DOCS) {
+      const section = sections.find(item => item.split('\n', 1)[0]!.endsWith(`(${doc.slug})`))!;
+      assert.ok(section, doc.slug);
+      const expected = [...doc.body.matchAll(/\]\(references\/([a-z0-9-]+)\.md(#[^\s)]*)?\)/g)]
+        .map(([, file, hash]) => `https://mktskills.com/shopify-va/skills/${doc.slug}/references/${file}${hash ?? ''}`);
+      const actual = [...section.matchAll(/\]\(([^)\s]*\breferences\/[^)\s]+)\)/g)].map(match => match[1]!);
+      assert.deepEqual(actual, expected, doc.slug);
+      for (const href of actual) assert.ok(publicContent(new URL(href).pathname, config), href);
+    }
+  }
 });
 
 test('guide copy on generated pages follows the copy rules: no banned words, em dashes or arrows; no inline script or style', () => {

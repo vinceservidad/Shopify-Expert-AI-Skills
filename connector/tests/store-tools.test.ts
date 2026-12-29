@@ -172,3 +172,25 @@ test('daily store check ranks real counts, labels samples and never invents numb
   assert.equal(call?.query, QUERIES.dailyCheck);
   assert.deepEqual(Object.keys(call!.variables).sort(), ['active', 'drafts', 'lowStock', 'outOfStock', 'payment', 'unfulfilled']);
 });
+
+test('morning checks distinguish missing evidence from a verified empty result', () => {
+  const options = { olderThanHours: 48, lowStockThreshold: 5 };
+  const check = (data: Parameters<typeof summarizeDailyCheck>[0], id: string) =>
+    summarizeDailyCheck(data, options).checks.find(item => item.id === id)!;
+  for (const id of ['low_stock', 'missing_media']) {
+    for (const incomplete of [{}, { lowStock: null, recentActive: null }, { lowStock: {}, recentActive: {} }]) {
+      assert.equal(check(incomplete, id).count, null);
+      assert.match(check(incomplete, id).finding, /unavailable/);
+    }
+    assert.equal(check({ lowStock: { nodes: [] }, recentActive: { nodes: [] } }, id).count, 0);
+  }
+  const limited = check({ lowStock: { nodes: Array.from({ length: 20 }, () => ({ totalInventory: 2 })) } }, 'low_stock');
+  assert.equal(limited.count, 20);
+  assert.match(limited.finding, /^At least 20 /);
+  assert.equal(limited.examples.length, 10);
+  assert.equal(check({ recentActive: { nodes: [{ mediaCount: null }] } }, 'missing_media').count, null);
+  const partial = check({ recentActive: { nodes: [{ mediaCount: { count: 0 } }, {}, { mediaCount: { count: 2 } }] } }, 'missing_media');
+  assert.equal(partial.count, 1);
+  assert.match(partial.finding, /1 of 2 checked/);
+  assert.match(partial.coverage, /unavailable for 1/);
+});

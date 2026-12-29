@@ -39,20 +39,27 @@ You can use uploaded evidence without a store connection. For repeated work, kee
 | Stock review | Item identifiers, quantities and tracking state by location, owner thresholds and exclusions. | Show missing locations/pages or thresholds. Untracked or unknown stock is not zero, and no threshold is assumed. |
 | Customer reply | Sanitized customer question, current policy, brand voice, escalation contact and verified order facts when relevant. | Draft a safe acknowledgment and escalation. Do not promise refunds or delivery dates without supporting facts. |
 | Handover | Work log, draft links, approvals, successful verification evidence, failed actions and unresolved tasks. | Keep unsupported completion claims unverified and assign the next check. A failed external edit stays failed or blocked. |
+| Competitor review | Dated public evidence and our approved offer. Include a screenshot and device for visual claims. | Withhold layout findings without visuals and comparisons without our offer. |
+| Earnings review | Two complete periods, sales and refund basis, cost records and a named earnings measure. | Hold comparisons until the inputs align. Keep missing costs unknown. |
 | VA training | Assigned task, approved SOP/policies, sanitized normal and exception examples, reviewer and criteria. | Prepare practice only where possible. An exercise or quiz does not certify expertise or authorize access. |
 
 ## Using the connector
 
-The plugin/connector source is **0.2.8** with **20 read-only tools**. The public-app Worker runs the same build, but its store sign-in is waiting for Shopify App Store review. The original 0.1.0 development-store Worker was retired on 2026-12-11. Until public sign-in opens, use the local connector for store data.
+The no-login endpoint supplies guidance without store access. The full
+connector adds read-only evidence with a separate authorized connection.
+See [setup and sign-in availability](ai-agent-setup.md#connect-an-actual-shopify-store).
 
-With the connector connected, the AI can use:
+Both profiles provide the following workflow tools.
 
-- **`list_shopify_va_workflows`** to find the eight jobs, their required input names and expected results.
+- **`list_shopify_va_workflows`** to find the ten jobs, their required input names and expected results.
 - **`prepare_shopify_va_task`** with a `workflow_id` and optional `provided_input_keys`. These keys are only declared names from the workflow's input list, such as the name for the client brief. The tool returns instructions, missing inputs, relevant guides and review steps. It makes no Shopify calls, stores no client documents and does not verify that the declared files contain complete or correct facts. Supply their contents separately in chat/project files.
+
+The following store reads require the full connector and permission.
+
 - **`shopify_get_product_details`** to read description, media information and search details. Use existing variant and inventory reads for SKU, price and stock evidence. Product/media results can be incomplete; check coverage before claiming a full review.
 - **`shopify_get_order_details`** to read financial and fulfillment status, cancellation state and one page of product line items. It excludes customer identities, addresses and payment details. Follow line-item pagination or label coverage partial. A missing/unavailable order is not proof that the order does not exist, and fulfillment status does not verify a delivery date or refund action.
 
-Store permissions remain `read_products`, `read_inventory` and `read_orders`. See the [connector setup guide](plugin-and-connector.md) for tool contracts and optional configuration.
+The three base scopes are `read_products`, `read_inventory` and `read_orders`. See the [tool list](plugin-and-connector.md#tool-surface) for additional reads and optional scopes.
 
 The required input names match the shared workflow registry:
 

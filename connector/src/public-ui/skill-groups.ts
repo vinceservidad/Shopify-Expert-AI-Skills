@@ -46,8 +46,8 @@ export const SKILL_CATALOG: readonly SkillCatalogEntry[] = [
     slug: 'shopify-product-page',
     name: 'Product Pages',
     category: 'Catalog',
-    summary: 'Spots what stops mobile shoppers from buying and rewrites unclear product copy.',
-    prompt: 'Review my Shopify product page on mobile. Point out what stops buyers from adding to cart and draft clearer copy.',
+    summary: 'Checks mobile product pages for visible obstacles and rewrites unclear copy.',
+    prompt: 'Review my mobile product page or screenshot. Separate visible issues from hypotheses about cart adds. Ask for any missing view and draft copy using approved facts.',
   },
   {
     slug: 'shopify-merchandising',
@@ -145,7 +145,7 @@ export const SKILL_CATALOG: readonly SkillCatalogEntry[] = [
     name: 'Store Audit',
     category: 'Store & Theme',
     summary: 'Checks checkout, installed apps, tracking, and review spam before a launch, migration, or Black Friday sale.',
-    prompt: 'Run a store review and launch check on checkout, apps, tracking, and mobile speed. Rank the top five fixes.',
+    prompt: 'Run a store review and launch check on checkout, apps, tracking, and mobile speed. Rank up to five fixes supported by the evidence.',
   },
   {
     slug: 'shopify-analytics',

@@ -91,7 +91,7 @@ const BOTTLENECKS: readonly BottleneckRow[] = [
     problem: 'Shoppers view products but don\'t buy',
     fixFirst: 'Product Pages',
     checkNext: 'Conversion Rate (CRO), Store Audit',
-    prompt: 'Review this Shopify product page on mobile. List the top three issues stopping buyers and draft clearer copy.',
+    prompt: 'Review the mobile page or screenshot I supplied. List up to three visible obstacles, separate likely effects from observed facts, and draft clearer copy from approved claims. Flag anything you cannot see.',
   },
   {
     problem: 'Split shipments, shipping errors, or stuck 3PL orders',
@@ -1827,12 +1827,18 @@ ${referenceSections}
 `;
 }
 
-/** Push a skill's own headings two levels down (outside code fences) so each skill nests under its "## Skill:" heading. */
-function demoteHeadings(markdown: string): string {
+/** Nest each skill under its own heading and keep references usable outside its source directory. */
+function formatSkillForLlms(markdown: string, slug: string): string {
   let fence = false;
   return markdown.split('\n').map(line => {
-    if (/^\s*(```|~~~)/.test(line)) fence = !fence;
-    return !fence && /^#{1,4} /.test(line) ? `##${line}` : line;
+    if (/^\s*(```|~~~)/.test(line)) {
+      fence = !fence;
+      return line;
+    }
+    if (fence) return line;
+    const nested = /^#{1,4} /.test(line) ? `##${line}` : line;
+    return nested.replace(/\]\(references\/([a-z0-9-]+)\.md(#[^\s)]*)?\)/g,
+      (_, file: string, hash = '') => `](${referenceUrl(slug, file)}${hash})`);
   }).join('\n');
 }
 
@@ -1846,7 +1852,7 @@ Page: ${skillUrl(doc.slug)}
 Source: ${sourceFile(`skills/${doc.slug}/SKILL.md`)}
 When to use: ${doc.description}
 
-${demoteHeadings(doc.body)}`).join('\n\n');
+${formatSkillForLlms(doc.body, doc.slug)}`).join('\n\n');
   const faq = FAQ_ITEMS.map(item => `### ${item.question}\n\n${item.answer}`).join('\n\n');
   return `${llmsHeading}
 

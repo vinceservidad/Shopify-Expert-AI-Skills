@@ -29,12 +29,11 @@ The runner deliberately handles only these synthetic cases. It rejects productio
 
 ## Run browser checks
 
-Browser and Ruby Liquid dependencies are separate from the lightweight packaging dependencies. Use Ruby 3.3 with Bundler 4.0.16 for the actual-source rendering path:
+Browser and Ruby Liquid dependencies are separate from the lightweight packaging dependencies. From the repository root, use Ruby 3.3 with Bundler 4.0.16 for the actual-source rendering path:
 
 ```bash
 python -m pip install -r requirements-browser.txt
 python -m playwright install chromium
-export BUNDLE_GEMFILE=Gemfile.theme
 bundle install
 python -m unittest discover -s tests/theme -v
 python -m unittest discover -s tests/browser -p 'check_*.py' -v

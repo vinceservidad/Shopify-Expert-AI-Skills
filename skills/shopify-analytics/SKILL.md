@@ -23,11 +23,15 @@ Own metric definitions, reconciliation, performance decomposition, diagnosis, an
 
 ## Required inputs
 
-Collect the decision, primary business outcome, source systems, schemas or exports, conversion definitions, attribution settings, timezone, currency, date range and comparison, filters, product and customer scope, revenue and cost definitions, known incidents, change history, data freshness, and authorization.
+Collect only what can change the answer. For a single metric or ranking, confirm the measure, source, scope, period, timezone, relevant units or currency, freshness and coverage. Check authorization before accessing private data. For comparisons and diagnoses, add the business decision, comparison period, definitions, filters, relevant costs, attribution, tracking and change history as needed.
 
 For sales growth with lower earnings, use [profit review](references/profit-review.md). Reconcile net sales, refunds and costs once per comparable period before recommending action.
 
 ## Workflow
+
+For a bounded metric or ranking, validate the relevant inputs and calculation, then answer directly. Reconcile other systems or investigate causes only when the question or conflicting evidence requires it.
+
+For a performance diagnosis or a reconciled report, use the applicable steps below.
 
 1. Define the client decision, report cutoff, metric contract, source map, population, grain, compatible periods, timezone, currency, and comparison.
 2. Validate source completeness, freshness, duplicates, nulls, timestamps, identities, event quality, and status treatment before aggregating or joining. Paginate connected reads or label them partial; a sample cannot establish store totals.
@@ -48,6 +52,8 @@ For top-selling-product requests, state whether the ranking uses net sales, net 
 
 ## Output contract
 
-Provide the decision, metric contract, data-quality result, reconciliation, observed facts, calculations, decomposition, inference and alternatives, assumptions, unknowns, recommendation, guardrails, authorization, and verification. Report source-specific attributed outcomes separately from realized business outcomes.
+For a metric or ranking, lead with the result and include its definition, source, period, scope, calculation where relevant, and material limits. A title group may combine multiple products. Confirm identifiers before naming a unique product winner.
+
+For a diagnosis, also report the decision, reconciliation, decomposition, explanations and alternatives, assumptions, unknowns, recommendation, guardrails, authorization and verification. Report source-specific attributed outcomes separately from realized business outcomes.
 
 For customer and client writing, silently apply Humanizer for specificity, Hemingway for readability, Grammarly for correctness and tone, and Pangram for repetitive phrasing. Keep the approved voice, terms, quotes and evidence intact. Never invent testimonials or claim an external check. Leave code, data and required formats intact.

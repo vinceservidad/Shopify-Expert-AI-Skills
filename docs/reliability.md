@@ -24,7 +24,8 @@ ZIP support, so you do not need a separate `zip` executable. On Windows,
 activate the virtual environment with the appropriate shell command and call
 `python scripts/validate_repository.py` or
 `python scripts/package_skill.py shopify-analytics` directly. CI
-(`scripts/ci.sh` on Cloudflare Workers Builds) runs on Linux only. Windows is untested.
+runs locally with `bash scripts/ci.sh`. Workers Builds reruns the connector
+typecheck and tests before deployment. Windows is untested.
 
 ## Repository structure
 
@@ -43,7 +44,7 @@ scripts/                   # validation, packaging and example checks
 tests/                     # tooling and sample-data checks
 evals/                     # model responses, rubrics and recorded results
 docs/                      # usage, setup and technical guides
-.github/workflows/         # automated repository checks
+scripts/ci.sh              # local CI, including packaging and connector checks
 ```
 
 For the first task, use [the beginner walkthrough](getting-started.md).

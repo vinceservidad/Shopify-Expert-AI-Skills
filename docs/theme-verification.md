@@ -18,10 +18,9 @@ Local verification on September 6, 2026, used Ruby 3.3.12, Liquid 5.13.0, Playwr
 
 ## Reproduce
 
-Use Ruby 3.3 and Python with the repository's pinned requirements. The Ruby dependency and checksum lock are [Gemfile.theme](../Gemfile.theme) and [Gemfile.theme.lock](../Gemfile.theme.lock).
+From the repository root, use Ruby 3.3 and Python with the pinned requirements. The Ruby dependencies and checksum lock are in [Gemfile](../Gemfile) and [Gemfile.lock](../Gemfile.lock).
 
 ```sh
-export BUNDLE_GEMFILE=Gemfile.theme
 bundle install
 python -m pip install -r requirements-dev.txt -r requirements-browser.txt
 python -m playwright install chromium
